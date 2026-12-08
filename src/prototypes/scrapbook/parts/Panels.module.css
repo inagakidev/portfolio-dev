@@ -1,0 +1,338 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.lead {
+  margin: 0;
+  font-family: var(--sb-serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hand {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-family: var(--sb-hand);
+  font-weight: 500;
+  font-size: 1.15em;
+  color: var(--sb-purple);
+  transform: rotate(-3deg);
+}
+
+/* Skills: fichas presas com fita. */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.6rem 1.2rem;
+  margin: 0;
+  padding: 0.6rem 0 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem 1rem 1rem;
+  border: 1.4px solid var(--sb-line);
+  border-radius: 6px;
+  background: var(--sb-paper-hi);
+  box-shadow: 4px 5px 0 var(--sb-lav);
+  transform: rotate(var(--tilt));
+}
+
+.card__tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  color: var(--sb-tape);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.card__icon {
+  font-size: 1.3rem;
+  color: var(--sb-purple);
+}
+
+.card__name {
+  font-family: var(--sb-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.card__text {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--sb-ink-soft);
+}
+
+.card__slot {
+  margin-top: auto;
+  padding: 0.35rem 0.55rem;
+  border: 1.2px dashed var(--sb-line-soft);
+  border-radius: 6px;
+  font-family: var(--sb-mono);
+  font-size: 0.68rem;
+  color: var(--sb-ink-soft);
+}
+
+/* Trajetória: linha ondulada ligando os carimbos. */
+.journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin: 0;
+  padding: 2.4rem 0 0;
+  list-style: none;
+}
+
+.journey::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  right: 10%;
+  top: 2.4rem;
+  height: 44px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22C25 6 50 6 75 22s50 16 75 0 35-14 50-6' fill='none' stroke='%239b7fe0' stroke-width='3' stroke-dasharray='8 7' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.stop__stamp {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.6rem;
+  border: 2px solid var(--sb-red);
+  border-radius: 50%;
+  background: var(--sb-window);
+  color: var(--sb-red);
+  font-family: var(--sb-mono);
+  font-size: 0.85rem;
+  transform: rotate(-8deg);
+}
+
+.stop:nth-child(even) .stop__stamp {
+  border-color: var(--sb-purple);
+  color: var(--sb-purple);
+  transform: rotate(6deg);
+}
+
+.stop__when {
+  align-self: flex-start;
+  padding: 0.15rem 0.5rem;
+  border: 1.2px dashed var(--sb-line-soft);
+  border-radius: 999px;
+  font-family: var(--sb-mono);
+  font-size: 0.68rem;
+  color: var(--sb-ink-soft);
+}
+
+.stop__title {
+  font-family: var(--sb-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.stop__text {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--sb-ink-soft);
+}
+
+/* Processo: post-its em zigue-zague com setas. */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2.2rem;
+  margin: 0;
+  padding: 0.6rem 0 0;
+  list-style: none;
+}
+
+.note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 150px;
+  padding: 1rem 0.85rem;
+  background: var(--sb-note);
+  color: var(--sb-note-ink);
+  box-shadow: 0 10px 18px -12px rgba(20, 8, 40, 0.45);
+  transform: rotate(var(--tilt));
+}
+
+.note:nth-child(even) {
+  margin-top: 2.4rem;
+  background: var(--sb-note-alt);
+}
+
+.note__num {
+  font-family: var(--sb-hand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sb-purple-ink);
+}
+
+.note__title {
+  font-family: var(--sb-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.note__hand {
+  margin-top: auto;
+  font-family: var(--sb-hand);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: var(--sb-purple-ink);
+}
+
+.note__arrow {
+  position: absolute;
+  top: 40%;
+  left: 100%;
+  width: 40px;
+  color: var(--sb-ink);
+}
+
+/* Estudos: mural com alfinetes. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1.6rem 1.2rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1.4px solid var(--sb-line);
+  border-radius: 10px;
+  background:
+    radial-gradient(var(--sb-cork-dot) 1px, transparent 1.4px) 0 0 / 9px 9px,
+    var(--sb-cork);
+  list-style: none;
+}
+
+.pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.3rem 1rem 1rem;
+  border: 1.2px solid var(--sb-line-soft);
+  background: var(--sb-paper-hi);
+  box-shadow: 0 12px 18px -12px rgba(20, 8, 40, 0.5);
+  transform: rotate(var(--tilt));
+}
+
+.pin__dot {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sb-red);
+  box-shadow:
+    inset -2px -2px 0 rgba(0, 0, 0, 0.25),
+    0 3px 4px rgba(0, 0, 0, 0.25);
+  transform: translateX(-50%);
+}
+
+.pin__icon {
+  font-size: 1.6rem;
+  color: var(--sb-purple);
+}
+
+.pin__name {
+  font-family: var(--sb-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.pin__text {
+  font-size: 0.85rem;
+  color: var(--sb-ink-soft);
+}
+
+.pin__more {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sb-mono);
+  font-size: 0.75rem;
+  color: var(--sb-ink-soft);
+}
+
+.pin__spark {
+  width: 10px;
+  color: var(--sb-purple);
+}
+
+@media (max-width: 900px) {
+  .journey {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .journey::before {
+    display: none;
+  }
+
+  .flow {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+
+  .note:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .note__arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .journey {
+    grid-template-columns: 1fr;
+    padding-top: 0.5rem;
+    padding-left: 1.2rem;
+    border-left: 2px dashed var(--sb-lav-deep);
+  }
+
+  .flow {
+    grid-template-columns: 1fr;
+  }
+
+  .note {
+    min-height: 0;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+  }
+}

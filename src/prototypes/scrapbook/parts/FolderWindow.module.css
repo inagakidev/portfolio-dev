@@ -1,0 +1,319 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--sb-scrim);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: fade-in 0.35s ease-out;
+}
+
+.overlay[data-state='closed'] {
+  animation: fade-out 0.3s ease-in forwards;
+}
+
+/* A janela sai da pasta: começa pequena no centro dela e cresce até o meio. */
+.window {
+  position: fixed;
+  z-index: 51;
+  left: 50%;
+  top: 50%;
+  width: min(1000px, 94vw);
+  height: min(86svh, 640px);
+  display: flex;
+  flex-direction: column;
+  border: 1.6px solid var(--sb-line);
+  border-radius: 16px;
+  background: var(--sb-window);
+  color: var(--sb-ink);
+  box-shadow: 0 40px 80px -30px rgba(20, 8, 40, 0.55);
+  transform: translate(-50%, -50%);
+  animation: window-in 0.55s var(--sb-spring);
+  overflow: hidden;
+}
+
+.window[data-state='closed'] {
+  animation: window-out 0.32s ease-in forwards;
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--from-x)), calc(-50% + var(--from-y))) scale(0.25)
+      rotate(-3deg);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes window-out {
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--from-x)), calc(-50% + var(--from-y))) scale(0.25)
+      rotate(-3deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+  height: 100%;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.75rem 0.6rem 1.1rem;
+  border-bottom: 1.6px solid var(--sb-line);
+  background: var(--sb-folder-back);
+}
+
+.bar__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.bar__dots span {
+  width: 12px;
+  height: 12px;
+  border: 1.4px solid var(--sb-line);
+  border-radius: 50%;
+}
+
+.bar__dots span:first-child {
+  background: var(--sb-purple);
+  border-color: var(--sb-purple);
+}
+
+.bar__title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--sb-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.bar__num {
+  font-family: var(--sb-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--sb-purple);
+  letter-spacing: 0.15em;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1.4px solid var(--sb-line);
+  border-radius: 999px;
+  background: var(--sb-paper-hi);
+  color: var(--sb-ink);
+  font-family: var(--sb-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.close:hover {
+  background: var(--sb-ink);
+  color: var(--sb-paper);
+}
+
+.close:focus-visible,
+.tab:focus-visible {
+  outline: 3px solid var(--sb-purple);
+  outline-offset: 2px;
+}
+
+/* Abas: as quatro pastas em pé, a ativa sai um pouco para a direita. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 0 1rem 0.9rem;
+  border-right: 1.6px solid var(--sb-line);
+  background: var(--sb-folder);
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.6rem;
+  min-height: 56px;
+  padding: 0.5rem 0.7rem;
+  border: 1.4px solid transparent;
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  background: none;
+  color: var(--sb-ink-soft);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--sb-spring),
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.tab__art {
+  grid-row: 1 / 3;
+  width: 40px;
+  height: auto;
+}
+
+.tab__num {
+  font-family: var(--sb-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.15em;
+  color: var(--sb-purple);
+}
+
+.tab__label {
+  font-family: var(--sb-serif);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.tab:hover {
+  color: var(--sb-ink);
+  transform: translateX(4px);
+}
+
+.tab[data-state='active'] {
+  margin-right: -1.6px;
+  border-color: var(--sb-line);
+  background: var(--sb-window);
+  color: var(--sb-ink);
+  transform: translateX(6px);
+}
+
+.content {
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  background:
+    radial-gradient(var(--sb-dot) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--sb-window);
+}
+
+.content[data-state='active'] {
+  animation: sheet-in 0.45s var(--sb-spring);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-0.6deg);
+  }
+}
+
+.content:focus-visible {
+  outline: 3px solid var(--sb-purple);
+  outline-offset: -3px;
+}
+
+/* Celular: a janela vira uma folha que ocupa a tela; abas em quatro colunas. */
+@media (max-width: 720px) {
+  .window {
+    width: 100vw;
+    max-height: none;
+    height: 100svh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .tabs {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .bar__title {
+    font-size: 1rem;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+    padding: 0.6rem 0.6rem 0;
+    border-right: 0;
+    border-bottom: 1.6px solid var(--sb-line);
+  }
+
+  .tab {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 0.15rem;
+    padding: 0.45rem 0.2rem;
+    border-right: 1.4px solid transparent;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    text-align: center;
+  }
+
+  .tab__art {
+    grid-row: auto;
+    width: 30px;
+  }
+
+  .tab__num {
+    display: none;
+  }
+
+  .tab__label {
+    font-size: 0.74rem;
+  }
+
+  .tab:hover {
+    transform: none;
+  }
+
+  .tab[data-state='active'] {
+    margin-right: 0;
+    margin-bottom: -1.6px;
+    border-right-color: var(--sb-line);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .window,
+  .content[data-state='active'] {
+    animation: none;
+  }
+
+  .overlay[data-state='closed'],
+  .window[data-state='closed'] {
+    animation: fade-out 0.01s forwards;
+  }
+
+  .tab {
+    transition: none;
+  }
+}

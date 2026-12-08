@@ -1,0 +1,150 @@
+/* Tokens do protótipo "Japanese Digital Scrapbook". O escuro tem paleta
+   própria (carvão + lavanda + magenta), não é o claro invertido. */
+:root {
+  color-scheme: light;
+  --sb-paper: #f4ece1;
+  --sb-paper-hi: #fffaf3;
+  --sb-ink: #17131a;
+  --sb-ink-soft: #564c5c;
+  --sb-line: #17131a;
+  --sb-line-soft: rgba(23, 19, 26, 0.28);
+  --sb-rule: rgba(107, 63, 196, 0.18);
+  --sb-purple: #6b3fc4;
+  --sb-purple-ink: #4a2a91;
+  --sb-purple-fill: #5b32b0;
+  --sb-on-purple: #ffffff;
+  --sb-lav: #cdb9ef;
+  --sb-lav-soft: #e9dff8;
+  --sb-lav-deep: #9b7fe0;
+  --sb-red: #c2002f;
+  --sb-pink: #f19cb6;
+  --sb-snow: #fffaf3;
+  --sb-sticker: #fffaf3;
+  --sb-brush: #17131a;
+  --sb-tape: rgba(184, 160, 232, 0.72);
+  --sb-folder: #efe7fa;
+  --sb-folder-back: #d9c9f2;
+  --sb-folder-shadow: 0 16px 26px -16px rgba(60, 30, 110, 0.45);
+  --sb-folder-shadow-hi: 0 26px 36px -18px rgba(60, 30, 110, 0.55);
+  --sb-window: #fbf6ee;
+  --sb-dot: rgba(107, 63, 196, 0.16);
+  --sb-scrim: rgba(30, 18, 44, 0.38);
+  --sb-note: #fff3a8;
+  --sb-note-alt: #f6d9e6;
+  --sb-note-ink: #17131a;
+  --sb-cork: #e7d8c3;
+  --sb-cork-dot: rgba(120, 84, 40, 0.2);
+  --sb-polaroid: #fffdf8;
+  --sb-polaroid-ink: #17131a;
+  --sb-checker: #17131a;
+  --sb-noise-opacity: 0.35;
+
+  /* Variáveis que o galho de sakura do site espera. */
+  --c-red-soft: #e5789a;
+  --c-rose: #f6c6d3;
+
+  --sb-serif: 'Fraunces', 'Zen Old Mincho', Georgia, serif;
+  --sb-hand: 'Caveat', 'Segoe Print', cursive;
+  --sb-mono: 'DM Mono', ui-monospace, monospace;
+  --sb-sans: 'Archivo', system-ui, sans-serif;
+  --sb-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --sb-paper: #121015;
+  --sb-paper-hi: #1e1923;
+  --sb-ink: #f3ede6;
+  --sb-ink-soft: #b9afbf;
+  --sb-line: #d9cfe6;
+  --sb-line-soft: rgba(217, 207, 230, 0.3);
+  --sb-rule: rgba(183, 156, 255, 0.18);
+  --sb-purple: #b89cff;
+  --sb-purple-ink: #4a2a91;
+  --sb-purple-fill: #8a63f0;
+  --sb-on-purple: #120d1a;
+  --sb-lav: #3d2d5c;
+  --sb-lav-soft: #2b2140;
+  --sb-lav-deep: #6d52b5;
+  --sb-red: #ff4f86;
+  --sb-pink: #ff6fa5;
+  --sb-snow: #d9cfe6;
+  --sb-sticker: #f3ede6;
+  --sb-brush: #2a1d3f;
+  --sb-tape: rgba(140, 104, 230, 0.6);
+  --sb-folder: #221b2c;
+  --sb-folder-back: #32274a;
+  --sb-folder-shadow: 0 16px 28px -14px rgba(0, 0, 0, 0.7);
+  --sb-folder-shadow-hi: 0 24px 40px -16px rgba(140, 90, 255, 0.35);
+  --sb-window: #19151e;
+  --sb-dot: rgba(183, 156, 255, 0.14);
+  --sb-scrim: rgba(5, 3, 8, 0.6);
+  --sb-note: #f5e98f;
+  --sb-note-alt: #f3c3da;
+  --sb-cork: #2a2230;
+  --sb-cork-dot: rgba(255, 255, 255, 0.06);
+  --sb-polaroid: #efe7dc;
+  --sb-checker: #d9cfe6;
+  --sb-noise-opacity: 0.5;
+
+  --c-red-soft: #ff6fa5;
+  --c-rose: #8d3d63;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+  background: var(--sb-paper);
+  color: var(--sb-ink);
+  font-family: var(--sb-sans);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+
+/* Textura de papel por cima de tudo, sem pegar cliques. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--sb-noise-opacity);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme='dark'] body::after {
+  mix-blend-mode: screen;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--sb-purple-fill);
+  color: var(--sb-on-purple);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

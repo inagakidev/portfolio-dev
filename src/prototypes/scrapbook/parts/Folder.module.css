@@ -1,0 +1,196 @@
+.folder {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 26px 0 0;
+  border: 0;
+  background: none;
+  color: var(--sb-ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.5s var(--sb-spring);
+}
+
+/* Fundo da pasta com a aba. */
+.back {
+  position: absolute;
+  inset: 26px 8px 6px;
+  border: 1.6px solid var(--sb-line);
+  border-radius: 14px;
+  background: var(--sb-folder-back);
+}
+
+.back::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  bottom: 100%;
+  width: 38%;
+  height: 22px;
+  border: 1.6px solid var(--sb-line);
+  border-bottom: 0;
+  border-radius: 11px 11px 0 0;
+  background: var(--sb-folder-back);
+  transition: transform 0.5s var(--sb-spring);
+}
+
+/* Folha de papel que espia de dentro. */
+.sheet {
+  position: absolute;
+  left: 20px;
+  right: 22px;
+  top: 30px;
+  height: 46px;
+  border: 1.2px solid var(--sb-line-soft);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(transparent 0 9px, var(--sb-rule) 9px 10px) 0 12px / 100% 100%
+      no-repeat,
+    var(--sb-paper-hi);
+  transform: rotate(-1.5deg);
+  transition: transform 0.5s var(--sb-spring);
+}
+
+.front {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: 20px;
+  padding: 1.6rem 1.1rem 1.1rem;
+  border: 1.6px solid var(--sb-line);
+  border-radius: 14px;
+  background: var(--sb-folder);
+  box-shadow: var(--sb-folder-shadow);
+  transition:
+    transform 0.5s var(--sb-spring),
+    box-shadow 0.5s var(--sb-spring);
+}
+
+/* Bolinhas de janela, como num app de desktop. */
+.chrome {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  display: flex;
+  gap: 5px;
+}
+
+.chrome span {
+  width: 11px;
+  height: 11px;
+  border: 1.4px solid var(--sb-line);
+  border-radius: 50%;
+}
+
+.chrome span:last-child {
+  background: var(--sb-purple);
+  border-color: var(--sb-purple);
+}
+
+.art {
+  width: clamp(76px, 7vw, 108px);
+  height: auto;
+  transition: transform 0.5s var(--sb-spring);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.num {
+  font-family: var(--sb-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--sb-purple);
+}
+
+.title {
+  font-family: var(--sb-serif);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.15;
+}
+
+.text {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--sb-ink-soft);
+}
+
+.cta {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border: 1.4px solid var(--sb-line);
+  border-radius: 999px;
+  background: var(--sb-paper-hi);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+/* Hover e foco: a pasta endireita e sobe, a aba anda, a folha sai um pouco. */
+.folder:hover,
+.folder:focus-visible,
+.folder--open {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.folder:hover .back::before,
+.folder:focus-visible .back::before,
+.folder--open .back::before {
+  transform: translateX(10px);
+}
+
+.folder:hover .sheet,
+.folder:focus-visible .sheet,
+.folder--open .sheet {
+  transform: rotate(1deg) translateY(-22px);
+}
+
+.folder:hover .front,
+.folder:focus-visible .front {
+  box-shadow: var(--sb-folder-shadow-hi);
+}
+
+.folder:hover .art {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.folder:hover .cta,
+.folder:focus-visible .cta {
+  background: var(--sb-purple-fill);
+  border-color: var(--sb-purple-fill);
+  color: var(--sb-on-purple);
+}
+
+.folder:focus-visible {
+  outline: none;
+}
+
+.folder:focus-visible .front {
+  outline: 3px solid var(--sb-purple);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder,
+  .back::before,
+  .sheet,
+  .front,
+  .art {
+    transition: none;
+  }
+}

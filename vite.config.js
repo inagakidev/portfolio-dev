@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -5,6 +6,11 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
+      // Site + protótipo da seção Sobre (página separada, fora da navegação).
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        sobre: resolve(import.meta.dirname, 'prototipo-sobre.html'),
+      },
       output: {
         codeSplitting: {
           groups: [
