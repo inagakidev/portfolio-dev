@@ -17,6 +17,7 @@ export function initProjectAnimations(container) {
     container.querySelectorAll('[data-project]').forEach((project) => {
       const title = project.querySelector('[data-anim="title"]');
       const num = project.querySelectorAll('[data-anim="num"]');
+      const ghost = project.querySelector('[data-anim="ghost"]');
       const image = project.querySelector('[data-anim="image"]');
       const panels = project.querySelectorAll('[data-anim="shoji-panel"]');
       const text = project.querySelector('[data-anim="text"]');
@@ -37,6 +38,13 @@ export function initProjectAnimations(container) {
           { xPercent: 24, opacity: 0 },
           { xPercent: 0, opacity: 1, duration: 0.9, stagger: 0.06 },
           '-=0.7',
+        )
+        // O número grande é marca d'água: entra deslizando, mas fica clarinho.
+        .fromTo(
+          ghost,
+          { xPercent: 18, opacity: 0 },
+          { xPercent: 0, opacity: 0.1, duration: 1.1 },
+          '<',
         )
         .fromTo(image, { scale: 1.07 }, { scale: 1, duration: 1.1 }, '-=0.8')
         .fromTo(
