@@ -126,16 +126,6 @@
   overflow: hidden;
 }
 
-.reveal__ring {
-  position: absolute;
-  right: -12vw;
-  bottom: -18vw;
-  width: min(58vw, 720px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(250, 248, 244, 0.25);
-  border-radius: 50%;
-}
-
 .reveal__inner {
   position: relative;
   width: 100%;
