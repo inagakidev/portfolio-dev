@@ -1,4 +1,5 @@
 import {
+  SiClaude,
   SiCss,
   SiGit,
   SiGithub,
@@ -29,6 +30,9 @@ export const aboutSkills = [
   { id: 'sql', name: 'SQL', Icon: PiDatabase },
   { id: 'git', name: 'Git', Icon: SiGit },
   { id: 'github', name: 'GitHub', Icon: SiGithub },
+  { id: 'php', name: 'PHP', Icon: SiPhp },
+  { id: 'laravel', name: 'Laravel', Icon: SiLaravel },
+  { id: 'claude', name: 'Claude', Icon: SiClaude },
 ];
 
 export const aboutJourney = ['marketing', 'transition', 'learning', 'next'];
