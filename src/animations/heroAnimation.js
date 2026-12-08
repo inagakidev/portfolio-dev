@@ -1,18 +1,22 @@
 import { gsap } from '../lib/gsap';
 
-export function initHeroAnimation({ section, cover, circle, circleWrap, reveal, nav = {} }) {
+// Progresso do scroll a partir do qual o índice (pasta) abre sozinho.
+const REVEAL_OPEN_AT = 0.7;
+
+export function initHeroAnimation({
+  section,
+  cover,
+  circle,
+  circleWrap,
+  reveal,
+  nav = {},
+  onRevealChange,
+}) {
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    const ghost = cover.querySelector('[data-ghost]');
     intro
-      .fromTo(
-        ghost,
-        { yPercent: 10, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 1.6, ease: 'power2.out' },
-        0,
-      )
       .fromTo(
         cover.querySelectorAll('[data-hero-label]'),
         { opacity: 0 },
@@ -20,10 +24,22 @@ export function initHeroAnimation({ section, cover, circle, circleWrap, reveal, 
         0.15,
       )
       .fromTo(
-        cover.querySelectorAll('[data-hero-fade]:not([data-ghost])'),
+        cover.querySelectorAll('[data-hero-fade]'),
         { yPercent: 26, opacity: 0 },
         { yPercent: 0, opacity: 1, duration: 1.15, stagger: 0.12 },
-        '-=0.85',
+        0.3,
+      )
+      .fromTo(
+        cover.querySelector('[data-hero-name="left"]'),
+        { x: -80 },
+        { x: 0, duration: 1.5 },
+        0.3,
+      )
+      .fromTo(
+        cover.querySelector('[data-hero-name="right"]'),
+        { x: 80 },
+        { x: 0, duration: 1.5 },
+        0.42,
       )
       .fromTo(
         circle,
@@ -63,13 +79,21 @@ export function initHeroAnimation({ section, cover, circle, circleWrap, reveal, 
       return Math.max((maxD * 1.06) / (size / 2), 2.4);
     };
 
+    let revealOpen = false;
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
         start: 'top top',
         end: () => `+=${window.innerHeight}`,
         scrub: 0.6,
-        onUpdate: (self) => nav.onUpdate?.(self.progress),
+        onUpdate: (self) => {
+          nav.onUpdate?.(self.progress);
+          const open = self.progress >= REVEAL_OPEN_AT;
+          if (open !== revealOpen) {
+            revealOpen = open;
+            onRevealChange?.(open);
+          }
+        },
         onLeave: () => nav.onLeave?.(),
         onLeaveBack: () => nav.onLeaveBack?.(),
       },

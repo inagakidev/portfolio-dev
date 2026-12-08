@@ -5,6 +5,7 @@ import ja from './locales/ja';
 import { SUPPORTED_LANGUAGES } from './index';
 import { projects } from '../data/projects';
 import { stack } from '../data/stack';
+import { indexEntries } from '../data/sections';
 import { sections } from '../data/sections';
 import { contactLinks } from '../data/profile';
 
@@ -73,6 +74,7 @@ describe('dados com tradução', () => {
     ]),
     ...stack.groups.map(({ id }) => `stack.groups.${id}`),
     ...sections.flatMap(({ id }) => [`${id}.eyebrow`, `nav.${id}`]),
+    ...indexEntries.map(({ labelKey }) => labelKey),
     ...contactLinks.map(({ id }) => `contact.${id}`),
   ];
 

@@ -6,6 +6,7 @@ export const profile = {
     last: 'Inagaki',
     monogram: 'AI',
   },
+  kana: { first: 'アマンダ', last: 'イナガキ' },
   roleJp: 'フロントエンド開発者',
   year: 2026,
   heroJp: '創る',
