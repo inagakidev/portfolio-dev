@@ -23,7 +23,7 @@ function ProjectItem({ project, index }) {
       data-project
       id={project.id}
     >
-      <div className={styles.project__ghost} data-anim="num" aria-hidden="true">
+      <div className={styles.project__ghost} data-anim="ghost" aria-hidden="true">
         {project.number}
       </div>
 
@@ -39,13 +39,29 @@ function ProjectItem({ project, index }) {
             ))}
           </h3>
         </div>
-        <span className={`jp ${styles.project__jp}`} aria-hidden="true">
+        <span className={`jp ${styles.project__jp}`} data-anim="num" aria-hidden="true">
           {project.jp}
         </span>
       </header>
 
       <div className={styles.project__body}>
         <div className={styles.project__media} data-anim="image">
+          {project.links.url && (
+            <a
+              href={project.links.url}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.project__preview}
+              tabIndex={-1}
+              aria-hidden="true"
+              data-cursor
+            >
+              <span className={styles.project__badge}>
+                {t('projects.visit')}
+                <TbArrowUpRight />
+              </span>
+            </a>
+          )}
           {project.image && (
             <ResponsiveImage
               image={project.image}

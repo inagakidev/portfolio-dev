@@ -25,7 +25,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: clamp(4.5rem, 12vh, 8rem);
+  gap: clamp(3.2rem, 9vh, 5.5rem);
 }
 
 .project {
@@ -39,10 +39,10 @@
   right: 0;
   font-family: var(--font-serif);
   font-weight: 900;
-  font-size: clamp(7rem, 22vw, 17rem);
+  font-size: clamp(6rem, 16vw, 13rem);
   line-height: 1;
   color: var(--c-red);
-  opacity: 0.09;
+  opacity: 0.1;
   pointer-events: none;
   user-select: none;
   z-index: 0;
@@ -54,7 +54,7 @@
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0.4rem 1.5rem;
-  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
 }
 
 .project__eyebrow {
@@ -77,7 +77,7 @@
 .project__title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(2.6rem, 8vw, 7rem);
+  font-size: clamp(2.4rem, 6.4vw, 5.4rem);
   line-height: 0.98;
   letter-spacing: 0.015em;
   color: var(--c-ink);
@@ -88,10 +88,12 @@
 }
 
 .project__jp {
-  align-self: end;
-  justify-self: end;
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0.2rem;
   color: var(--c-red-soft);
-  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  letter-spacing: 0.3em;
 }
 
 .project__body {
@@ -123,6 +125,55 @@
   width: 100%;
   height: auto;
   display: block;
+  transition: scale 0.8s var(--ease-out);
+}
+
+/* O print inteiro leva ao site; no hover ele aproxima e aparece o selo. */
+.project__preview {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--c-ink) 0%, transparent);
+  transition: background 0.5s var(--ease-out);
+}
+
+.project__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8em 1.4em;
+  border-radius: 999px;
+  background: var(--c-red-fill);
+  color: var(--c-on-red);
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 0 10px;
+  scale: 0.9;
+  transition:
+    opacity 0.4s var(--ease-out),
+    translate 0.5s var(--ease-out),
+    scale 0.5s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .project__media:hover .project__img {
+    scale: 1.045;
+  }
+
+  .project__media:hover .project__preview {
+    background: color-mix(in srgb, var(--c-ink) 16%, transparent);
+  }
+
+  .project__media:hover .project__badge {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
 }
 
 .shoji {
@@ -200,7 +251,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--c-ink);
-  border: 1px solid rgba(28, 22, 19, 0.3);
+  border: 1px solid color-mix(in srgb, var(--c-ink) 30%, transparent);
   border-radius: 999px;
   padding: 0.5em 1.1em;
 }
@@ -226,7 +277,7 @@
 
 @media (max-width: 600px) {
   .project__ghost {
-    font-size: clamp(5rem, 22vw, 8rem);
+    font-size: clamp(4.5rem, 22vw, 7rem);
     top: -0.8rem;
     right: -2vw;
   }
@@ -240,15 +291,16 @@
     grid-template-columns: 1fr;
     gap: 0.2rem 0;
   }
-
-  .project__jp {
-    justify-self: start;
-  }
 }
 
-/* Abas em forma de pasta: Desenvolvimento / Marketing */
+/* Abas em forma de pasta: Desenvolvimento / Marketing.
+   Papel branco com borda fina e sombra vermelha deslocada, como os cartões
+   do Sobre; a aba ativa é branca e emenda no painel. */
 .tabs {
+  position: relative;
+  z-index: 1;
   display: flex;
+  align-items: flex-end;
   gap: 6px;
   padding-left: clamp(0.8rem, 2vw, 1.5rem);
 }
@@ -273,11 +325,16 @@
     color 0.3s;
 }
 
+.tab:hover {
+  color: var(--c-ink);
+}
+
 .tab :global(.jp) {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.1rem;
   letter-spacing: 0;
+  color: var(--c-red);
 }
 
 @media (max-width: 600px) {
@@ -291,46 +348,33 @@
   }
 }
 
+/* A aba ativa desce 1px por cima da borda do painel para emendar nele. */
 .tab[data-state='active'] {
-  background: var(--c-blush);
+  margin-bottom: -1px;
+  padding-bottom: calc(0.8rem + 1px);
+  background: var(--c-paper);
   color: var(--c-ink);
+  box-shadow: 0 0 0 1px var(--c-line);
+  clip-path: inset(-2px -2px 0 -2px);
 }
 
-.tab[data-tab='marketing'] {
-  background: var(--c-rose);
-  color: var(--c-red-deep);
-}
-
-.tab[data-tab='marketing'][data-state='active'] {
-  background: var(--c-red-fill);
-  color: var(--c-on-red);
-}
-
-/* No escuro, a aba ativa vira vinho com linha e texto em destaque. */
-:global([data-theme='dark']) .tab[data-tab='marketing'][data-state='active'] {
-  background: #2a0f16;
-  color: var(--c-red);
-  box-shadow: inset 0 2px 0 var(--c-red);
-}
-
+/* Por dentro: o recorte que emenda a aba no painel cortaria o contorno de fora. */
 .tab:focus-visible {
   outline: 3px solid var(--c-red);
-  outline-offset: 3px;
+  outline-offset: -6px;
 }
 
 .panel {
   border-radius: 0 20px 20px 20px;
   padding: clamp(1.5rem, 4vw, 3.5rem);
-  background: var(--c-blush);
+  background: var(--c-paper);
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    8px 8px 0 color-mix(in srgb, var(--c-red) 16%, transparent);
 }
 
 .panel[data-state='inactive'] {
   display: none;
-}
-
-.panel[data-panel='marketing'] {
-  background: var(--c-paper);
-  box-shadow: inset 0 0 0 2px var(--c-red);
 }
 
 .panel:focus-visible {
