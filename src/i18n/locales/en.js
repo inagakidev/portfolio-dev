@@ -92,16 +92,6 @@ const en = {
         cta: 'Take a look',
       },
     },
-    usedIn: 'used in',
-    skills: {
-      html: 'Semantic, accessible structure.',
-      css: 'Layout, typography, and motion.',
-      js: 'Interaction and behavior.',
-      python: 'Logic and automation.',
-      sql: 'Querying and organizing data.',
-      git: 'Versioning every step.',
-      github: 'Where projects live and get shared.',
-    },
     journey: {
       marketing: {
         title: 'Digital marketing',

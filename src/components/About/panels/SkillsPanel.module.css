@@ -1,0 +1,138 @@
+/* Ferramentas soltas no painel: só ícone e nome, sem caixas nem linhas. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1.8rem, 4vw, 3rem) clamp(1.4rem, 4vw, 3.2rem);
+  padding: clamp(1rem, 3vw, 2.4rem) 0;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: 6.5rem;
+  /* entra em sequência e depois faz uma onda suave, um após o outro */
+  animation:
+    popIn 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both,
+    wave 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 80ms), calc(0.9s + var(--i) * 0.22s);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.6);
+  }
+}
+
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-7px);
+  }
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 50%;
+  background: var(--c-paper);
+  box-shadow: 0 14px 24px -16px rgba(28, 22, 19, 0.45);
+  isolation: isolate;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.4s ease;
+}
+
+/* Tinta vermelha que se espalha do centro no hover. */
+.badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--c-red-fill);
+  transform: scale(0);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--c-ink);
+  transition:
+    color 0.3s ease,
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.name {
+  font-family: var(--font-condensed);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+  transition:
+    color 0.3s ease,
+    letter-spacing 0.4s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .skill:hover {
+    animation-play-state: paused;
+  }
+
+  .skill:hover .badge {
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 20px 28px -16px rgba(188, 0, 45, 0.5);
+  }
+
+  .skill:hover .badge::before {
+    transform: scale(1);
+  }
+
+  .skill:hover .icon {
+    color: var(--c-on-red);
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .skill:hover .name {
+    color: var(--c-red);
+    letter-spacing: 0.28em;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    gap: 1.8rem 0.6rem;
+  }
+
+  .skill {
+    width: calc(33% - 0.6rem);
+  }
+
+  .badge {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .icon {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill {
+    animation: none;
+  }
+}

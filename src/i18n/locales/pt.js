@@ -92,16 +92,6 @@ const pt = {
         cta: 'Descobrir',
       },
     },
-    usedIn: 'usado em',
-    skills: {
-      html: 'Estrutura semântica e acessível.',
-      css: 'Layout, tipografia e movimento.',
-      js: 'Interação e comportamento.',
-      python: 'Lógica e automações.',
-      sql: 'Consultar e organizar dados.',
-      git: 'Versionar cada passo.',
-      github: 'Onde os projetos vivem e são compartilhados.',
-    },
     journey: {
       marketing: {
         title: 'Marketing digital',
