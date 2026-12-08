@@ -112,6 +112,18 @@ const ja = {
       php: { name: 'PHP', text: 'Webバックエンドの基礎。' },
     },
     studyingMore: '＋ほかにも探っていること',
+    github: {
+      eyebrow: 'GitHub',
+      fallbackTitle: 'コントリビューション',
+      title_one: '過去1年間のコントリビューション：{{count}}',
+      title_other: '過去1年間のコントリビューション：{{count}}',
+      loading: 'コントリビューションを読み込み中…',
+      error: 'いまはコントリビューションを読み込めませんでした。GitHubで直接見てみてください。',
+      cell_one: '{{date}}：{{count}}件',
+      cell_other: '{{date}}：{{count}}件',
+      less: '少',
+      more: '多',
+    },
   },
   projects: {
     eyebrow: '作品',

@@ -126,6 +126,18 @@ const pt = {
       php: { name: 'PHP', text: 'A base do back-end na web.' },
     },
     studyingMore: '+ outros assuntos em exploração',
+    github: {
+      eyebrow: 'No GitHub',
+      fallbackTitle: 'Minhas contribuições',
+      title_one: '{{count}} contribuição no último ano',
+      title_other: '{{count}} contribuições no último ano',
+      loading: 'Carregando contribuições…',
+      error: 'Não deu para carregar as contribuições agora. Dá uma olhada direto no GitHub.',
+      cell_one: '{{count}} contribuição em {{date}}',
+      cell_other: '{{count}} contribuições em {{date}}',
+      less: 'Menos',
+      more: 'Mais',
+    },
   },
   projects: {
     eyebrow: 'Projetos',

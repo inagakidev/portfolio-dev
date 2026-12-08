@@ -8,6 +8,7 @@ import SectionHead from '../ui/SectionHead';
 import AboutCollage from './AboutCollage';
 import AboutFolder from './AboutFolder';
 import AboutWindow from './AboutWindow';
+import GithubContributions from './GithubContributions';
 import styles from './About.module.css';
 
 // Tempo da capa da pasta abrindo antes de a janela aparecer.
@@ -106,6 +107,8 @@ export default function About() {
             ))}
           </ul>
         </div>
+
+        <GithubContributions />
       </div>
 
       <AboutWindow

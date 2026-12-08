@@ -123,6 +123,18 @@ const en = {
       php: { name: 'PHP', text: 'The basis of the web back end.' },
     },
     studyingMore: '+ other subjects I am exploring',
+    github: {
+      eyebrow: 'On GitHub',
+      fallbackTitle: 'My contributions',
+      title_one: '{{count}} contribution in the last year',
+      title_other: '{{count}} contributions in the last year',
+      loading: 'Loading contributions…',
+      error: 'Could not load contributions right now. Take a look straight on GitHub.',
+      cell_one: '{{count}} contribution on {{date}}',
+      cell_other: '{{count}} contributions on {{date}}',
+      less: 'Less',
+      more: 'More',
+    },
   },
   projects: {
     eyebrow: 'Selected Work',
