@@ -1,0 +1,249 @@
+/* Trajetória como barra de progresso.
+   Cada etapa desenha o próprio marcador e o trilho até a próxima;
+   --fill diz quanto desse trilho já foi percorrido (1, 0.45 ou 0). */
+.journey {
+  --m: 2.6rem;
+  --gap: 1.6rem;
+  --base: color-mix(in srgb, var(--c-red) 18%, transparent);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  padding-top: 2.4rem;
+}
+
+.stop {
+  position: relative;
+}
+
+.track {
+  position: relative;
+  height: var(--m);
+  margin-bottom: 1.1rem;
+}
+
+/* ---------- Marcador ---------- */
+.marker {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--m);
+  height: var(--m);
+  border-radius: 50%;
+  background: var(--c-paper);
+  color: var(--c-red);
+  box-shadow: inset 0 0 0 1.5px var(--c-red);
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  animation: pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+
+.stop[data-status='done'] .marker,
+.stop[data-status='current'] .marker {
+  background: var(--c-red-fill);
+  color: var(--c-on-red);
+  box-shadow: none;
+}
+
+/* Etapa atual: um anel que pulsa em volta. */
+.stop[data-status='current'] .marker::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-red);
+  animation: ring 2s var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 0.3s + 0.6s);
+}
+
+.check {
+  width: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 16;
+  animation: draw 0.4s ease-out both;
+  animation-delay: calc(var(--i) * 0.3s + 0.35s);
+}
+
+/* ---------- Trilho ---------- */
+.bar {
+  position: absolute;
+  top: calc(var(--m) / 2 - 1px);
+  left: calc(var(--m) + 8px);
+  right: calc(-1 * var(--gap) + 8px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--base);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c-red);
+  clip-path: inset(0 calc(100% - var(--fill) * 100%) 0 0);
+  animation: grow 0.8s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.3s + 0.25s);
+}
+
+/* Etiqueta "agora" sobre a etapa atual. */
+.now {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 9px);
+  left: calc(var(--m) / 2);
+  translate: -50% 0;
+  padding: 0.25em 0.7em;
+  border-radius: 6px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--font-condensed);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: tag 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.3s + 0.5s);
+}
+
+.now::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 5px solid transparent;
+  border-top-color: var(--c-ink);
+}
+
+/* ---------- Texto ---------- */
+.title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.text {
+  margin-top: 0.4rem;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--c-ink-soft);
+}
+
+.stop[data-status='next'] .title {
+  color: var(--c-ink-soft);
+}
+
+.title,
+.text {
+  animation: rise 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.3s + 0.15s);
+}
+
+/* ---------- Animações ---------- */
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+@keyframes ring {
+  from {
+    opacity: 0.8;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 16;
+  }
+}
+
+@keyframes grow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes growY {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes tag {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- Tablet e mobile: trilho na vertical ---------- */
+@media (max-width: 860px) {
+  .journey {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0;
+  }
+
+  .stop {
+    padding-left: calc(var(--m) + 1.1rem);
+    min-height: calc(var(--m) + 1rem);
+  }
+
+  .track {
+    position: static;
+    height: 0;
+    margin: 0;
+  }
+
+  .bar {
+    top: calc(var(--m) + 6px);
+    bottom: calc(-1 * var(--gap) + 6px);
+    left: calc(var(--m) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .fill {
+    clip-path: inset(0 0 calc(100% - var(--fill) * 100%) 0);
+    animation-name: growY;
+  }
+
+  .now {
+    top: 0.1rem;
+    bottom: auto;
+    left: auto;
+    right: 0;
+    translate: none;
+  }
+
+  .now::after {
+    display: none;
+  }
+
+  .title {
+    padding-right: 4.5rem;
+  }
+}
