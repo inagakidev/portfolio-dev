@@ -1,4 +1,5 @@
 import { useMemo, useRef } from 'react';
+import { TbArrowRight } from 'react-icons/tb';
 import { useTranslation } from 'react-i18next';
 import { profile } from '../../data/profile';
 import CircleTransition from '../CircleTransition/CircleTransition';
@@ -56,7 +57,7 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
             <a href="#projects" className="btn btn--solid">
               <span className="btn__fill" />
               {t('hero.viewWork')}
-              <span aria-hidden="true">→</span>
+              <TbArrowRight aria-hidden="true" />
             </a>
             <a href="#contact" className="btn btn--outline">
               <span className="btn__fill" />

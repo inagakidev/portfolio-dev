@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
-import { TbArrowUpRight } from 'react-icons/tb';
+import { TbArrowUp, TbArrowUpRight } from 'react-icons/tb';
 import { contactLinks, profile } from '../../data/profile';
 import { initContactAnimations } from '../../animations/sectionAnimations';
 import { useAnimation } from '../../hooks/useAnimation';
@@ -69,7 +69,7 @@ export default function Contact() {
 
           <button type="button" className={styles.backTop} onClick={scrollToTop}>
             <span className={styles.backTop__arrow} aria-hidden="true">
-              ↑
+              <TbArrowUp />
             </span>
             <span className="eyebrow">{t('contact.backToTop')}</span>
           </button>

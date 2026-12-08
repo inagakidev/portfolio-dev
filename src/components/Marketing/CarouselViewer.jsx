@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TbArrowLeft, TbArrowRight } from 'react-icons/tb';
 import { useTranslation } from 'react-i18next';
 import { TONES, useLocalize } from './localize';
 import styles from './Marketing.module.css';
@@ -69,7 +70,7 @@ export default function CarouselViewer({ project, startAt = 0 }) {
             onKeyDown={onKeyDown}
             aria-label={t('projects.marketing.prev')}
           >
-            ←
+            <TbArrowLeft aria-hidden="true" />
           </button>
           <div className={styles.stack}>
             <span className={styles.stack__sheet} aria-hidden="true" />
@@ -85,7 +86,7 @@ export default function CarouselViewer({ project, startAt = 0 }) {
             onKeyDown={onKeyDown}
             aria-label={t('projects.marketing.next')}
           >
-            →
+            <TbArrowRight aria-hidden="true" />
           </button>
         </div>
         <p className="visually-hidden" aria-live="polite">

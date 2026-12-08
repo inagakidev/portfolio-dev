@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TbArrowRight } from 'react-icons/tb';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useTranslation } from 'react-i18next';
 import { visibleMarketingProjects } from '../../data/marketing';
@@ -82,7 +83,7 @@ export default function MarketingDrawer() {
             <button type="button" className="btn btn--solid" onClick={() => setOpenAt(0)}>
               <span className="btn__fill" />
               {t('projects.marketing.openProject')}
-              <span aria-hidden="true">→</span>
+              <TbArrowRight aria-hidden="true" />
             </button>
           </Dialog.Trigger>
         </div>

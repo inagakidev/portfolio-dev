@@ -79,7 +79,6 @@ export default function CircleTransition({ sectionRef, nav, children }) {
       </div>
 
       <div ref={revealRef} className={styles.reveal}>
-        <span className={styles.reveal__ring} data-reveal-el />
         <div className={styles.reveal__inner}>
           <div className={styles.reveal__head}>
             <p className={`eyebrow ${styles.reveal__label}`} data-reveal-el>

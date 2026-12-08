@@ -236,35 +236,66 @@
   }
 }
 
-/* Celular: a pasta vira uma lista de etiquetas, sem física. */
+/* Celular: a mesma pasta num palco mais alto. As peças descem (topo +240
+   de 800) e as etiquetas abrem em leque acima dela, uma por linha. */
 @media (max-width: 720px) {
   .stage {
-    aspect-ratio: auto;
     width: 100%;
+    aspect-ratio: 640 / 800;
+    justify-self: center;
   }
 
-  .tab,
-  .back,
-  .sheet,
+  .tab {
+    top: 64.5%;
+    height: 4.2%;
+  }
+
+  .back {
+    top: 67.5%;
+    height: 27.3%;
+  }
+
+  .sheet {
+    top: 69.2%;
+    height: 9.8%;
+  }
+
   .front {
-    display: none;
+    top: 73%;
+    height: 24.5%;
   }
 
-  .papers,
-  .papers[hidden] {
-    position: static;
+  .paper {
+    --x: 30%;
+    --y: 71%;
   }
 
-  .list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
+  .paper[data-entry='about'] {
+    --ox: 4%;
+    --oy: 5%;
+    --r: -5deg;
   }
 
-  .paper,
-  .papers[data-state] .paper {
-    position: static;
-    opacity: 1;
-    transform: none;
+  .paper[data-entry='dev'] {
+    --ox: 16%;
+    --oy: 19%;
+    --r: 4deg;
+  }
+
+  .paper[data-entry='marketing'] {
+    --ox: 2%;
+    --oy: 33%;
+    --r: 3deg;
+  }
+
+  .paper[data-entry='contact'] {
+    --ox: 28%;
+    --oy: 47%;
+    --r: -4deg;
+  }
+
+  .paper__link {
+    gap: 0.6rem;
+    padding: 0.75rem 1.2rem;
   }
 }

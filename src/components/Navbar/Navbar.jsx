@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { TbArrowRight, TbArrowUpRight } from 'react-icons/tb';
 import { useTranslation } from 'react-i18next';
 import { gsap } from '../../lib/gsap';
 import { indexEntries } from '../../data/sections';
@@ -347,7 +348,7 @@ export default function Navbar({ theme = 'ink', hidden = false, solid = false })
                 .map(({ id, href }) => (
                   <li key={id}>
                     <a href={href} target="_blank" rel="noreferrer">
-                      {t(`contact.${id}`)} <span aria-hidden="true">↗</span>
+                      {t(`contact.${id}`)} <TbArrowUpRight aria-hidden="true" />
                     </a>
                   </li>
                 ))}
@@ -355,7 +356,7 @@ export default function Navbar({ theme = 'ink', hidden = false, solid = false })
             <div className={styles.foot__row}>
               <LanguageSwitcher />
               <a className={styles.cta} href="#contact" onClick={navigate('#contact')}>
-                {t('hero.contact')} <span aria-hidden="true">→</span>
+                {t('hero.contact')} <TbArrowRight aria-hidden="true" />
               </a>
             </div>
           </div>
