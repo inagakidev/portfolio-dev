@@ -241,7 +241,7 @@
 }
 
 .postit__list li::before {
-  content: '✓ ';
+  content: '\2713\FE0E  ';
 }
 
 .vertical {
