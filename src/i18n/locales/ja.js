@@ -14,6 +14,10 @@ const ja = {
     backToTop: 'トップへ戻る',
   },
   nav: {
+    close: '閉じる',
+    index: '索引',
+    here: '現在地',
+    socials: 'SNS',
     langLabel: '言語',
     navigation: 'ナビゲーション',
     about: '私について',

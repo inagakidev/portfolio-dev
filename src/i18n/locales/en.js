@@ -14,6 +14,10 @@ const en = {
     backToTop: 'Back to top',
   },
   nav: {
+    close: 'Close',
+    index: 'Index',
+    here: 'you are here',
+    socials: 'Social',
     langLabel: 'Language',
     navigation: 'Navigation',
     about: 'About',

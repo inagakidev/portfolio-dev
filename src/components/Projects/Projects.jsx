@@ -126,7 +126,13 @@ function useTabFromHash(sectionRef) {
       const next = TAB_HASHES[window.location.hash];
       if (!next) return;
       setTab(next);
-      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Rola depois do refresh do ScrollTrigger que a troca de aba dispara:
+      // o refresh restaura a posição e cortaria uma rolagem já em andamento.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() =>
+          sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        ),
+      );
     };
     sync();
     window.addEventListener('hashchange', sync);

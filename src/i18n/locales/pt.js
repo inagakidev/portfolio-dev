@@ -14,6 +14,10 @@ const pt = {
     backToTop: 'Voltar ao topo',
   },
   nav: {
+    close: 'Fechar',
+    index: 'Índice',
+    here: 'você está aqui',
+    socials: 'Redes',
     langLabel: 'Idioma',
     navigation: 'Navegação',
     about: 'Sobre',

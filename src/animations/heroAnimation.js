@@ -82,7 +82,10 @@ export function initHeroAnimation({
         end: () => `+=${window.innerHeight}`,
         scrub: 0.6,
         onUpdate: (self) => {
-          nav.onUpdate?.(self.progress);
+          // Fora do hero (um refresh do ScrollTrigger também chama onUpdate)
+          // a navbar volta ao normal em vez de ficar escondida.
+          if (self.isActive) nav.onUpdate?.(self.progress);
+          else nav.onLeave?.();
           const open = self.progress >= REVEAL_OPEN_AT;
           if (open !== revealOpen) {
             revealOpen = open;
