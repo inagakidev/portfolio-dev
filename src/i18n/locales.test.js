@@ -4,7 +4,13 @@ import pt from './locales/pt';
 import ja from './locales/ja';
 import { SUPPORTED_LANGUAGES } from './index';
 import { projects } from '../data/projects';
-import { stack } from '../data/stack';
+import {
+  aboutFolders,
+  aboutJourney,
+  aboutProcess,
+  aboutSkills,
+  aboutStudying,
+} from '../data/about';
 import { indexEntries } from '../data/sections';
 import { sections } from '../data/sections';
 import { contactLinks } from '../data/profile';
@@ -72,7 +78,15 @@ describe('dados com tradução', () => {
       `projects.list.${id}.category`,
       `projects.list.${id}.description`,
     ]),
-    ...stack.groups.map(({ id }) => `stack.groups.${id}`),
+    ...aboutFolders.flatMap(({ id }) => [
+      `about.folders.${id}.title`,
+      `about.folders.${id}.short`,
+      `about.folders.${id}.desc`,
+    ]),
+    ...aboutSkills.map(({ id }) => `about.skills.${id}`),
+    ...aboutJourney.flatMap((id) => [`about.journey.${id}.title`, `about.journey.${id}.text`]),
+    ...aboutProcess.map((id) => `about.process.${id}`),
+    ...aboutStudying.map(({ id }) => `about.studying.${id}`),
     ...sections.flatMap(({ id }) => [`${id}.eyebrow`, `nav.${id}`]),
     ...indexEntries.map(({ labelKey }) => labelKey),
     ...contactLinks.map(({ id }) => `contact.${id}`),

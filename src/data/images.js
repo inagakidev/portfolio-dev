@@ -5,6 +5,11 @@ import portraitWebp1024 from '../assets/images/optimized/amanda-perfil-1024.webp
 import ensoWebp800 from '../assets/images/optimized/enso-sakura-800.webp';
 import ensoWebp1600 from '../assets/images/optimized/enso-sakura-1600.webp';
 
+import kitsuneWebp from '../assets/images/optimized/mascara-kitsune.webp';
+import sakuraToriiWebp from '../assets/images/optimized/arvore-sakura-torii.webp';
+import manekiWebp from '../assets/images/optimized/maneki-neko.webp';
+import sensuWebp from '../assets/images/optimized/leque-sensu.webp';
+
 import mrBeaglesFallback from '../assets/images/optimized/mr-beagles-1600.jpg';
 import mrBeaglesAvif800 from '../assets/images/optimized/mr-beagles-800.avif';
 import mrBeaglesAvif1600 from '../assets/images/optimized/mr-beagles-1600.avif';
@@ -48,4 +53,13 @@ export const projectImages = {
     avif: `${sixtAvif800} 800w, ${sixtAvif1600} 1600w`,
     webp: `${sixtWebp800} 800w, ${sixtWebp1600} 1600w`,
   },
+};
+
+// Ilustrações da colagem do About (vetores da Amanda em src/assets/images/
+// original-svg, exportados em WebP transparente com 2x do tamanho exibido).
+export const collageImages = {
+  sakuraTorii: { src: sakuraToriiWebp, width: 760, height: 747 },
+  sensu: { src: sensuWebp, width: 360, height: 652 },
+  maneki: { src: manekiWebp, width: 400, height: 564 },
+  kitsune: { src: kitsuneWebp, width: 400, height: 601 },
 };

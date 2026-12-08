@@ -1,0 +1,332 @@
+.hand {
+  font-family: var(--font-hand);
+  color: var(--c-red);
+}
+
+.num {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--c-red);
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.skill {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.1rem 1.1rem 1rem;
+  background: var(--c-paper);
+  border-radius: 12px;
+  animation: itemIn 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.skill:hover {
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+
+.skill__icon {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.1rem;
+  color: var(--c-ink);
+  transition: color 0.3s ease;
+}
+
+.skill:hover .skill__icon {
+  color: var(--c-red);
+}
+
+.skill__name {
+  font-family: var(--font-condensed);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.skill__text {
+  margin-top: 0.3rem;
+  font-weight: 300;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--c-ink-soft);
+}
+
+.skill__used {
+  margin-top: 0.4rem;
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+}
+
+.skill__used .hand {
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Trajetória: fio vermelho com pontos ---------- */
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
+  padding-top: 2.4rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--c-red);
+  opacity: 0.5;
+}
+
+.stop {
+  position: relative;
+  animation: itemIn 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+.stop__dot {
+  position: absolute;
+  top: calc(-2.4rem + 1px);
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--c-red);
+  box-shadow: 0 0 0 4px var(--c-blush);
+}
+
+.stop[data-next] .stop__dot {
+  background: var(--c-blush);
+  box-shadow:
+    inset 0 0 0 1.5px var(--c-red),
+    0 0 0 4px var(--c-blush);
+}
+
+.stop__title {
+  margin-top: 0.6rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.stop__text {
+  margin-top: 0.4rem;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--c-ink-soft);
+}
+
+/* ---------- Processo ---------- */
+.process {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.step {
+  position: relative;
+  animation: itemIn 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+.step:nth-child(even) {
+  margin-top: 1.6rem;
+}
+
+.step__title {
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.step__arrow {
+  position: absolute;
+  top: 0.4rem;
+  right: -1.9rem;
+  width: 34px;
+  fill: none;
+  stroke: var(--c-red);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+.step:nth-child(even) .step__arrow {
+  top: -0.6rem;
+  transform: scaleY(-1);
+}
+
+.loop {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.2rem;
+  font-size: 1.2rem;
+}
+
+.loop svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Estudando: cartões presos no mural ---------- */
+.pins {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  padding-top: 0.6rem;
+}
+
+.pin {
+  --tilt: -1.5deg;
+  position: relative;
+  padding: 1.6rem 1.1rem 1.2rem;
+  background: var(--c-paper);
+  border-radius: 4px;
+  box-shadow: 0 18px 30px -24px rgba(28, 22, 19, 0.5);
+  transform: rotate(var(--tilt));
+  transition: transform 0.4s var(--ease-out);
+  animation: itemIn 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+.pin:nth-child(even) {
+  --tilt: 1.6deg;
+}
+
+.pin:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.pin__head {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--c-red-fill);
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.pin__icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--c-ink);
+}
+
+.pin__name {
+  margin-top: 0.7rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.pin__text {
+  margin-top: 0.3rem;
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--c-ink-soft);
+}
+
+.more {
+  margin-top: 1.8rem;
+  font-size: 1.2rem;
+}
+
+/* ---------- Tablet e mobile ---------- */
+@media (max-width: 860px) {
+  .timeline,
+  .pins {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .timeline::before {
+    display: none;
+  }
+
+  .stop__dot {
+    top: -1.4rem;
+  }
+
+  .process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.6rem;
+  }
+
+  .step:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .step__arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 0 0 1.8rem;
+    row-gap: 1.6rem;
+  }
+
+  .timeline::before {
+    display: block;
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .stop__dot {
+    top: 0.3rem;
+    left: -1.8rem;
+  }
+
+  .process,
+  .pins {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

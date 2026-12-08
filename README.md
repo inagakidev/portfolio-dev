@@ -18,6 +18,14 @@ O projeto nasceu da vontade de criar algo que não parecesse um portfólio gené
 - Custom cursor
 - Tema com cores do Japão
 
+## Sobre (scrapbook)
+
+A seção Sobre é uma colagem: polaroid com fita e carimbo, e quatro pastas
+(Skills, Trajetória, Processo, Estudando) que abrem uma janela com abas.
+Estrutura e ícones ficam em `src/data/about.js`; os textos, em
+`about.*` nos locales. "Usado em" mostra só projetos reais de
+`src/data/projects.js`.
+
 ## Tech Stack
 
 - React 19
@@ -61,7 +69,6 @@ src/
 │   ├── Navbar/      # Navbar, menu overlay e seletor de idioma
 │   ├── Hero/        # Capa + CircleTransition (transição do círculo)
 │   ├── About/
-│   ├── Skills/
 │   ├── Projects/
 │   ├── Contact/
 │   ├── ScrollProgress/

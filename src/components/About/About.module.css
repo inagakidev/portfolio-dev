@@ -9,9 +9,9 @@
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
   gap: clamp(2rem, 6vw, 5.5rem);
-  align-items: start;
+  align-items: center;
 }
 
 .text {
@@ -25,353 +25,55 @@
 }
 
 .para {
-  max-width: 56ch;
+  max-width: 46ch;
   color: var(--c-ink-soft);
   font-weight: 300;
-  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
   line-height: 1.75;
 }
 
-/* design + estratégia + código = 意味 */
-.equation {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.equation__group {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.equation__term {
-  padding: 0.65rem 1.3rem;
-  border: 1.5px solid var(--c-ink);
-  font-family: var(--font-hand);
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-}
-
-.equation__group:nth-child(1) .equation__term {
-  border-radius: 52% 48% 55% 45% / 50% 55% 45% 50%;
-  transform: rotate(-2deg);
-}
-
-.equation__group:nth-child(2) .equation__term {
-  border-radius: 45% 55% 48% 52% / 55% 45% 55% 45%;
-  transform: rotate(1.5deg);
-}
-
-.equation__group:nth-child(3) .equation__term {
-  border-radius: 55% 45% 50% 50% / 45% 55% 50% 50%;
-  transform: rotate(-1deg);
-}
-
-.equation__op {
-  font-family: var(--font-hand);
-  font-size: 1.6rem;
+.para strong {
+  font-weight: 500;
   color: var(--c-red);
 }
 
-.equation__result {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
-  background: var(--c-red-fill);
-  color: var(--c-on-red);
-  font-family: var(--font-hand);
-  font-size: 1.1rem;
-  transform: rotate(-3deg);
-}
-
-.equation__result :global(.jp) {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.5rem;
-}
-
-/* No escuro, o resultado vira contorno: sem bloco vermelho sobre o preto. */
-:global([data-theme='dark']) .equation__result {
-  background: transparent;
-  color: var(--c-red);
-  box-shadow: inset 0 0 0 1.5px var(--c-red);
-}
-
-.quote {
-  max-width: 34em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.quote p {
-  font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  line-height: 1.5;
-}
-
-.quote cite {
-  font-size: 1.15rem;
-  color: var(--c-red);
-}
-
-/* Colagem: coordenadas em % da largura do quadro. */
-.board {
+/* ---------- Pastas ---------- */
+.explore {
   position: relative;
-  width: 100%;
-  aspect-ratio: 440 / 560;
-  /* o post-it passa da borda de baixo do quadro */
-  margin-bottom: clamp(5rem, 24%, 8rem);
+  margin-top: clamp(3rem, 7vh, 5rem);
 }
 
-.me {
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-size: 1.3rem;
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0 0 1.4rem clamp(0.5rem, 2vw, 1.5rem);
+  font-size: 1.35rem;
   color: var(--c-red);
-  transform: rotate(-6deg);
+  transform: rotate(-3deg);
+  transform-origin: 0 50%;
 }
 
-.arrow {
-  position: absolute;
-  left: 5%;
-  top: 5%;
-  width: 14.5%;
+.hint svg {
+  width: 42px;
+  margin-top: 0.5rem;
   fill: none;
   stroke: var(--c-red);
   stroke-width: 1.8;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.polaroid {
-  position: absolute;
-  left: 16%;
-  top: 7%;
-  width: 72.7%;
-  margin: 0;
-  padding: 3.6% 3.6% 13%;
-  /* papel de foto: continua claro nos dois temas */
-  background: var(--c-polaroid);
-  color: #1c1613;
-  box-shadow: 0 30px 60px -30px rgba(28, 22, 19, 0.5);
-  transform: rotate(2.5deg);
-}
-
-.tape {
-  position: absolute;
-  left: 50%;
-  top: -4%;
-  width: 40%;
-  height: 8%;
-  translate: -50% 0;
-  background: rgba(188, 0, 45, 0.42);
-  transform: rotate(-4deg);
-}
-
-.polaroid__photo {
-  aspect-ratio: 288 / 330;
-  overflow: hidden;
-  background: var(--g-red);
-}
-
-.polaroid__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.polaroid figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 4%;
-  text-align: center;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
-}
-
-.hanko {
-  position: absolute;
-  left: 4.5%;
-  top: 66%;
-  width: 21%;
-  aspect-ratio: 1;
+.folders {
   display: grid;
-  place-items: center;
-  border: 2.5px solid var(--c-red);
-  border-radius: 50%;
-  background: var(--c-hanko-bg);
-  color: var(--c-red);
-  rotate: -12deg;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.8rem);
 }
 
-.hanko :global(.jp) {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-}
-
-.postit {
-  position: absolute;
-  right: -4%;
-  top: 77%;
-  width: 52%;
-  padding: 1rem 1.15rem;
-  background: var(--c-blush);
-  box-shadow: 0 16px 30px -20px rgba(28, 22, 19, 0.4);
-  rotate: 4deg;
-  font-family: var(--font-hand);
-}
-
-.postit__title {
-  color: var(--c-red);
-  font-size: 1.1rem;
-  margin-bottom: 0.35rem;
-}
-
-.postit__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-.postit__list li::before {
-  content: '\2713\FE0E  ';
-}
-
-.vertical {
-  position: absolute;
-  right: -9%;
-  top: 2%;
-  writing-mode: vertical-rl;
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  letter-spacing: 0.5em;
-  color: var(--c-red);
-}
-
-/* 道具: as ferramentas */
-.tools {
-  margin-top: clamp(3rem, 7vh, 4.5rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-}
-
-.tools__title {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  font-family: var(--font-hand);
-  font-weight: 400;
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
-}
-
-.tools__title :global(.jp) {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: var(--c-red);
-}
-
-.tools__groups {
-  display: grid;
-  border-top: 1px solid var(--c-line);
-}
-
-/* Uma linha por grupo: rótulo numa coluna fixa, ferramentas alinhadas ao lado. */
-.tools__group {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--c-line);
-}
-
-.tools__label {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  margin: 0;
-  font-family: var(--font-condensed);
-  font-size: 0.78rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--c-ink);
-}
-
-.tools__num {
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
-  letter-spacing: 0;
-  color: var(--c-red);
-}
-
-.tools__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.tool {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  height: 2.6rem;
-  padding: 0 1rem 0 0.8rem;
-  background: var(--c-paper);
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--c-line);
-  transition:
-    box-shadow 0.3s,
-    translate 0.3s var(--ease-out);
-}
-
-.tool:hover {
-  translate: 0 -2px;
-  box-shadow: inset 0 0 0 1px var(--brand);
-}
-
-.tool__icon {
-  width: 1.15rem;
-  height: 1.15rem;
-  flex: none;
-  color: var(--c-ink);
-  transition: color 0.3s;
-}
-
-.tool:hover .tool__icon {
-  color: var(--brand);
-}
-
-.tool__name {
-  font-family: var(--font-condensed);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--c-ink);
-}
-
-@media (max-width: 720px) {
-  .tools__group {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.8rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tool,
-  .tool__icon {
-    transition: none;
+@media (max-width: 1100px) {
+  .folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
   }
 }
 
@@ -380,27 +82,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .board {
-    max-width: 440px;
-    margin: 1rem auto 0;
-  }
-
-  .vertical {
-    display: none;
+  .top > :last-child {
+    width: min(78%, 400px);
+    margin: 2.5rem auto 0;
   }
 }
 
-@media (max-width: 480px) {
-  .board {
-    margin-bottom: 42%;
-  }
-
-  .postit {
-    width: 62%;
-    right: 0;
-  }
-
-  .postit__list {
-    font-size: 0.9rem;
+@media (max-width: 600px) {
+  .folders {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.4rem;
   }
 }
