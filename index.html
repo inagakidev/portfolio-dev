@@ -3,13 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
       content="Amanda Inagaki — Front-end developer. A Japanese editorial portfolio crafted with React and motion design."
     />
     <meta name="author" content="Amanda Inagaki" />
     <meta name="theme-color" content="#ffffff" />
+    <!-- Aplica o tema antes da primeira pintura (escolha salva ou a do sistema),
+         para o site não "piscar" claro ao abrir no escuro. Ver src/theme/theme.js. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark')
+            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+          if (t === 'dark')
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0b0b');
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://inagakilanding.com.br/" />
     <meta property="og:title" content="Amanda Inagaki — Portfolio" />

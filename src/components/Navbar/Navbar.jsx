@@ -7,7 +7,8 @@ import { prefersReducedMotion } from '../../utils/motion';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import SakuraBranch from '../Decorative/SakuraBranch';
 import LanguageSwitcher from './LanguageSwitcher';
-import { RxHamburgerMenu, RxCross1 } from 'react-icons/rx';
+import { RxHamburgerMenu, RxCross1, RxMoon, RxSun } from 'react-icons/rx';
+import { useTheme } from '../../hooks/useTheme';
 import styles from './Navbar.module.css';
 
 // Atraso entre fechar o menu e rolar até a seção escolhida.
@@ -15,6 +16,7 @@ const MENU_SCROLL_DELAY = 250;
 
 export default function Navbar({ theme = 'ink', hidden = false, solid = false }) {
   const { t } = useTranslation();
+  const { theme: colorTheme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const wasOpenRef = useRef(false);
   const burgerRef = useRef(null);
@@ -171,6 +173,18 @@ export default function Navbar({ theme = 'ink', hidden = false, solid = false })
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <RxCross1 /> : <RxHamburgerMenu />}
+          </button>
+
+          <button
+            className={styles.themeToggle}
+            type="button"
+            aria-label={t('common.darkTheme')}
+            aria-pressed={colorTheme === 'dark'}
+            title={t('common.darkTheme')}
+            onClick={toggleTheme}
+          >
+            <RxMoon className={styles.themeToggle__moon} aria-hidden="true" />
+            <RxSun className={styles.themeToggle__sun} aria-hidden="true" />
           </button>
 
           <LanguageSwitcher />

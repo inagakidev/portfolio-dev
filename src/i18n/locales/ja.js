@@ -10,6 +10,7 @@ const ja = {
     menu: 'メニュー',
     menuOpen: 'メニューを開く',
     menuClose: 'メニューを閉じる',
+    darkTheme: 'ダークテーマ',
     backToTop: 'トップへ戻る',
   },
   nav: {

@@ -24,14 +24,14 @@
 }
 
 .nav--solid {
-  background-color: rgba(255, 255, 255, 0.86);
+  background-color: var(--c-nav-glass);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 1px 0 rgba(28, 22, 19, 0.06);
 }
 
 .nav--paper {
-  color: var(--c-paper);
+  color: var(--c-on-red);
 }
 
 .brand {
@@ -56,7 +56,7 @@
 }
 
 .nav--paper .brand em {
-  color: var(--c-paper);
+  color: var(--c-on-red);
 }
 
 /* Logo: a menina kitsune (vetor da Amanda), a mesma do favicon. */
@@ -155,7 +155,47 @@
 }
 
 .nav--paper .lang__btn--active::before {
-  background: var(--c-paper);
+  background: var(--c-on-red);
+}
+
+/* Botão de tema: lua no claro, sol no escuro; o ícone gira ao trocar. */
+.themeToggle {
+  position: relative;
+  z-index: 1001;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  opacity: 0.85;
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--ease-out);
+}
+
+.themeToggle:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.themeToggle__moon,
+.themeToggle__sun {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+
+.themeToggle__sun,
+.themeToggle[aria-pressed='true'] .themeToggle__moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.themeToggle[aria-pressed='true'] .themeToggle__sun {
+  opacity: 1;
+  transform: none;
 }
 
 .burger {
@@ -303,7 +343,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand:hover .brand__logo {
+  .brand:hover .brand__logo,
+  .themeToggle:hover {
     transform: none;
+  }
+
+  .themeToggle__moon,
+  .themeToggle__sun {
+    transition: none;
   }
 }

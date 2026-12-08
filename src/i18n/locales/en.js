@@ -10,6 +10,7 @@ const en = {
     menu: 'Menu',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
+    darkTheme: 'Dark theme',
     backToTop: 'Back to top',
   },
   nav: {

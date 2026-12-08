@@ -10,6 +10,7 @@ const pt = {
     menu: 'Menu',
     menuOpen: 'Abrir menu',
     menuClose: 'Fechar menu',
+    darkTheme: 'Tema escuro',
     backToTop: 'Voltar ao topo',
   },
   nav: {
