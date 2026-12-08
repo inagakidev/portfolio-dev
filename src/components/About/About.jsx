@@ -1,13 +1,11 @@
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
-import { profile } from '../../data/profile';
 import { aboutFolders } from '../../data/about';
 import { initAboutAnimations } from '../../animations/sectionAnimations';
 import { useAnimation } from '../../hooks/useAnimation';
 import { prefersReducedMotion } from '../../utils/motion';
-import ResponsiveImage from '../ui/ResponsiveImage';
 import SectionHead from '../ui/SectionHead';
-import SakuraBranch from '../Decorative/SakuraBranch';
+import AboutCollage from './AboutCollage';
 import AboutFolder from './AboutFolder';
 import AboutWindow from './AboutWindow';
 import styles from './About.module.css';
@@ -24,48 +22,6 @@ function offsetFromCenter(el) {
     x: Math.round(r.left + r.width / 2 - window.innerWidth / 2),
     y: Math.round(r.top + r.height / 2 - window.innerHeight / 2),
   };
-}
-
-function Portrait() {
-  const { t } = useTranslation();
-
-  return (
-    <div className={styles.board}>
-      <p className={`${styles.hand} ${styles.me}`} aria-hidden="true">
-        {t('about.me')}
-      </p>
-      <svg className={styles.arrow} viewBox="0 0 64 56" aria-hidden="true">
-        <path d="M6 6 C 18 28, 36 42, 56 46 M44 36 L56 46 L42 52" />
-      </svg>
-
-      <figure className={styles.polaroid} data-anim="pin">
-        <span className={styles.tape} aria-hidden="true" />
-        <span className={`${styles.tape} ${styles['tape--corner']}`} aria-hidden="true" />
-        <div className={styles.polaroid__photo}>
-          <ResponsiveImage
-            image={profile.portrait}
-            alt={t('about.portraitAlt')}
-            className={styles.polaroid__img}
-            sizes="(max-width: 720px) 70vw, 320px"
-          />
-        </div>
-        <figcaption className={styles.hand}>
-          {t('about.caption')}
-          <svg className={styles.heart} viewBox="0 0 24 22" aria-hidden="true">
-            <path d="M12 20 C 4 14 1.5 9.5 3 6 C 4.6 2.4 9.6 2.2 12 6.4 C 14.4 2.2 19.4 2.4 21 6 C 22.5 9.5 20 14 12 20 Z" />
-          </svg>
-        </figcaption>
-      </figure>
-
-      <SakuraBranch className={styles.sakura} />
-
-      <span className={styles.hanko} aria-hidden="true" data-anim="pin">
-        <span className="jp" lang="ja">
-          愛
-        </span>
-      </span>
-    </div>
-  );
 }
 
 export default function About() {
@@ -124,7 +80,7 @@ export default function About() {
             </p>
           </div>
 
-          <Portrait />
+          <AboutCollage />
         </div>
 
         <div className={styles.explore}>

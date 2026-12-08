@@ -66,6 +66,27 @@ export const initAboutAnimations = withMotion((section) => {
     });
   });
 
+  // Profundidade no scroll: cada peça da colagem anda num ritmo; as do fundo
+  // ficam para trás e as da frente avançam (data-depth em AboutCollage).
+  section.querySelectorAll('[data-depth]').forEach((el) => {
+    const depth = Number(el.dataset.depth) || 0;
+    if (!depth) return;
+    gsap.fromTo(
+      el,
+      { y: depth * 3 },
+      {
+        y: depth * -3,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el.parentElement,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      },
+    );
+  });
+
   // As pastas chegam em sequência, como papéis pousando na mesa.
   gsap.from(section.querySelectorAll('[data-anim="folder"]'), {
     y: 40,

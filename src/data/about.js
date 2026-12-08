@@ -14,12 +14,12 @@ import { PiDatabase } from 'react-icons/pi';
 import { projects } from './projects';
 
 // Estrutura das pastas do About. Os textos ficam no i18n (about.*);
-// aqui só ids, ordem, ícones e o kanji de cada pasta.
+// aqui só ids, ordem, ícones, o kanji e o desenho (FolderArt) de cada pasta.
 export const aboutFolders = [
-  { id: 'skills', kanji: '技' },
-  { id: 'journey', kanji: '道' },
-  { id: 'process', kanji: '工' },
-  { id: 'studying', kanji: '学' },
+  { id: 'skills', kanji: '技', illustration: 'laptop' },
+  { id: 'journey', kanji: '道', illustration: 'torii' },
+  { id: 'process', kanji: '工', illustration: 'notebook' },
+  { id: 'studying', kanji: '学', illustration: 'books' },
 ].map((folder, i) => ({ ...folder, number: String(i + 1).padStart(2, '0') }));
 
 // "Usado em" só mostra projetos reais de data/projects.js.
