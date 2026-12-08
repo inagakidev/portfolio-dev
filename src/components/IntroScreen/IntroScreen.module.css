@@ -10,7 +10,7 @@
   top: 0;
   bottom: 0;
   width: 50%;
-  background: var(--c-red);
+  background: var(--c-surface-red);
 }
 
 .panelLeft {
@@ -26,7 +26,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: var(--c-paper);
+  color: var(--c-on-red);
   font-size: clamp(4rem, 20vw, 12rem);
   font-weight: 600;
   line-height: 1;

@@ -96,7 +96,7 @@
 }
 
 .front:focus-visible {
-  outline: 3px solid var(--c-paper);
+  outline: 3px solid var(--c-on-red);
   outline-offset: 4px;
 }
 
@@ -207,7 +207,7 @@
 }
 
 .paper__link:focus-visible {
-  outline: 3px solid var(--c-paper);
+  outline: 3px solid var(--c-on-red);
   outline-offset: 4px;
 }
 

@@ -1,27 +1,27 @@
 .contact {
-  background: var(--c-red);
-  color: var(--c-paper);
+  background: var(--c-surface-red);
+  color: var(--c-on-red);
   overflow: hidden;
   --section-py: 0;
 }
 
 .contact :global(.section-head__num) {
-  color: var(--c-paper);
-  border-color: var(--c-paper);
+  color: var(--c-on-red);
+  border-color: var(--c-on-red);
   opacity: 0.6;
 }
 
 .contact :global(.section-head__num)::before {
-  border-color: var(--c-paper);
+  border-color: var(--c-on-red);
 }
 
 .contact :global(.section-head__line) {
-  background: var(--c-paper);
+  background: var(--c-on-red);
   opacity: 0.6;
 }
 
 .contact :global(.section-head__label) :global(.eyebrow) {
-  color: var(--c-paper);
+  color: var(--c-on-red);
   opacity: 1;
 }
 
@@ -74,7 +74,7 @@
   align-items: center;
   gap: clamp(0.9rem, 2vw, 1.8rem);
   padding: clamp(0.85rem, 2.2vh, 1.3rem) 0.2rem;
-  color: var(--c-paper);
+  color: var(--c-on-red);
   transition:
     background-color 0.35s var(--ease-out),
     color 0.35s var(--ease-out);
@@ -85,7 +85,7 @@
 }
 
 .links__item:focus-visible {
-  outline: 2px solid var(--c-paper);
+  outline: 2px solid var(--c-on-red);
   outline-offset: -2px;
   border-radius: 4px;
 }
@@ -156,13 +156,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
-  color: var(--c-paper);
+  color: var(--c-on-red);
   font-size: 0.75rem;
   padding: 0.5rem 0;
 }
 
 .backTop:focus-visible {
-  outline: 2px solid var(--c-paper);
+  outline: 2px solid var(--c-on-red);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -182,7 +182,7 @@
 }
 
 .backTop:hover .backTop__arrow {
-  background: var(--c-paper);
+  background: var(--c-on-red);
   color: var(--c-red);
   transform: translateY(-4px);
 }
@@ -205,4 +205,10 @@
   .backTop {
     margin-left: auto;
   }
+}
+
+/* No escuro: vinho quase preto, com o brilho e a linha vermelha no topo. */
+:global([data-theme='dark']) .contact {
+  background: radial-gradient(ellipse at 85% 10%, #3d0c18, transparent 55%), var(--c-surface-red);
+  box-shadow: inset 0 2px 0 var(--c-red-fill);
 }

@@ -10,6 +10,26 @@
   --c-blush: #f5ebe5;
   --c-rose: #e8d5cf;
 
+  /* Papéis do vermelho. --c-red é destaque (texto, linhas); --c-red-fill
+     preenche peças pequenas (botões, selos) e --c-on-red é o texto sobre ele.
+     --c-surface-red e --g-red são as áreas grandes (contato, capítulo, disco). */
+  --c-red-fill: #bc002d;
+  --c-on-red: #ffffff;
+  --c-surface-red: #bc002d;
+  --g-red: radial-gradient(
+    circle at 32% 28%,
+    var(--c-red-soft),
+    var(--c-red) 48%,
+    var(--c-red-deep) 100%
+  );
+
+  /* Superfícies e linhas que dependem do tema */
+  --c-nav-glass: rgba(255, 255, 255, 0.86);
+  --c-line: rgba(28, 22, 19, 0.14);
+  --c-line-soft: rgba(28, 22, 19, 0.08);
+  --c-polaroid: #ffffff;
+  --c-hanko-bg: rgba(255, 255, 255, 0.6);
+
   --font-serif: 'Zen Old Mincho', 'Noto Serif JP', Georgia, 'Times New Roman', serif;
   --font-sans: 'Archivo', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
   --font-condensed: 'Oswald', 'Arial Narrow', sans-serif;
@@ -33,6 +53,42 @@
   --space-8: 4rem;
   --space-9: 5rem;
   --space-10: 6rem;
+}
+
+/* Tema escuro. Regra de UX: o vermelho vira destaque, nunca fundo de área
+   grande, porque vermelho saturado colado no preto vibra e cansa a vista.
+   Contrastes (WCAG): --c-red 6.6:1 no fundo; branco sobre --c-red-fill 5.6:1;
+   --c-ink 16:1 e --c-ink-soft 7.3:1. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --c-red: #ff5c74;
+  --c-red-soft: #ff7a8c;
+  --c-red-deep: #ff8a9b;
+  --c-ink: #efe7df;
+  --c-ink-soft: #a99c95;
+  --c-paper: #0e0b0b;
+  --c-paper-deep: #171111;
+  --c-blush: #1b1313;
+  --c-rose: #2a1519;
+
+  --c-red-fill: #c8102e;
+  --c-on-red: #ffffff;
+  --c-surface-red: #160a0d;
+  --g-red: radial-gradient(circle at 32% 28%, #5a0f1f, #260b11 55%, #140a0c);
+
+  --c-nav-glass: rgba(14, 11, 11, 0.82);
+  --c-line: rgba(239, 231, 223, 0.14);
+  --c-line-soft: rgba(239, 231, 223, 0.08);
+  --c-polaroid: #efe7df;
+  --c-hanko-bg: rgba(14, 11, 11, 0.9);
+}
+
+/* Troca de tema: o tema novo entra num círculo que cresce a partir do botão
+   (ver useTheme). Sem View Transitions, a troca é instantânea. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 *,
@@ -97,8 +153,12 @@ ol {
 }
 
 ::selection {
-  background: var(--c-red);
-  color: var(--c-paper);
+  background: var(--c-red-fill);
+  color: var(--c-on-red);
+}
+
+[data-theme='dark'] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 :focus-visible {
@@ -155,8 +215,8 @@ ol {
   top: -100px;
   left: var(--gutter);
   z-index: 2000;
-  background: var(--c-red);
-  color: var(--c-paper);
+  background: var(--c-red-fill);
+  color: var(--c-on-red);
   padding: 0.8em 1.4em;
   font-family: var(--font-condensed);
   letter-spacing: 0.2em;
@@ -223,8 +283,8 @@ ol {
 }
 
 .btn--solid {
-  background: var(--c-red);
-  color: var(--c-paper);
+  background: var(--c-red-fill);
+  color: var(--c-on-red);
 }
 
 .btn--solid .btn__fill {
@@ -242,11 +302,11 @@ ol {
 }
 
 .btn--outline .btn__fill {
-  background: var(--c-red);
+  background: var(--c-red-fill);
 }
 
 .btn--outline:hover {
-  color: var(--c-paper);
+  color: var(--c-on-red);
   transform: translateY(-2px);
 }
 

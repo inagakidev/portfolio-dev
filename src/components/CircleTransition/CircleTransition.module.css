@@ -41,6 +41,25 @@
   height: 100%;
 }
 
+/* No escuro, um sol vermelho atrás do ensō faz o anel e o tronco pretos
+   aparecerem em silhueta. É arte, não fundo de texto. */
+:global([data-theme='dark']) .scene::before {
+  content: '';
+  position: absolute;
+  left: 29.9%;
+  top: 22.2%;
+  width: 67.6%;
+  height: 68.7%;
+  border-radius: 50%;
+  z-index: -1;
+  background: radial-gradient(circle at 40% 35%, #d40f2f, #a3001d 60%, #6a0013);
+  box-shadow: 0 0 140px 10px rgba(200, 0, 40, 0.28);
+}
+
+:global([data-theme='dark']) .circle {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 92, 116, 0.55);
+}
+
 .circleWrap {
   position: absolute;
   left: 35.05%;
@@ -54,12 +73,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 32% 28%,
-    var(--c-red-soft),
-    var(--c-red) 48%,
-    var(--c-red-deep) 100%
-  );
+  background: var(--g-red);
   opacity: 0;
   transform-origin: 50% 50%;
   will-change: transform;
@@ -101,13 +115,8 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: radial-gradient(
-    circle at 32% 28%,
-    var(--c-red-soft),
-    var(--c-red) 46%,
-    var(--c-red-deep) 100%
-  );
-  color: var(--c-paper);
+  background: var(--g-red);
+  color: var(--c-on-red);
   display: flex;
   flex-direction: column;
   justify-content: center;
