@@ -1,0 +1,250 @@
+/* Processo como ciclo: os passos ficam numa linha, um destaque percorre
+   um por um e a volta tracejada leva do último de novo ao primeiro. */
+.cycle {
+  --n: 3.4rem;
+  --gap: 1.4rem;
+  --beat: 1.5s;
+  --loop: calc(var(--steps) * var(--beat));
+  --base: color-mix(in srgb, var(--c-red) 22%, var(--c-blush));
+  position: relative;
+  padding: 0 1.8rem 3.4rem;
+}
+
+.process {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: rise 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+/* Trilho até o próximo passo, com um brilho que passa junto do destaque. */
+.step:not(:last-child)::before,
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--n) / 2 - 1px);
+  left: calc(50% + var(--n) / 2);
+  width: calc(100% + var(--gap) - var(--n));
+  height: 2px;
+  border-radius: 2px;
+  background: var(--base);
+}
+
+.step:not(:last-child)::after {
+  background: var(--c-red);
+  clip-path: inset(0 100% 0 0);
+  animation: flow var(--loop) linear infinite;
+  animation-delay: calc(0.8s + var(--i) * var(--beat));
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--n);
+  height: var(--n);
+  border-radius: 50%;
+  background: var(--c-paper);
+  color: var(--c-red);
+  box-shadow:
+    inset 0 0 0 1.5px var(--c-red),
+    0 0 0 6px var(--c-blush);
+  font-size: 1.5rem;
+  animation: light var(--loop) var(--ease-out) infinite;
+  animation-delay: calc(0.8s + var(--i) * var(--beat));
+}
+
+.num {
+  margin-top: 0.9rem;
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--c-red);
+}
+
+.title {
+  margin-top: 0.25rem;
+  max-width: 12ch;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+/* Volta tracejada: sai do último passo, desce, passa por baixo e entra no primeiro. */
+.loop {
+  position: absolute;
+  top: calc(var(--n) / 2 - 1px);
+  left: 0;
+  right: 0;
+  bottom: 1.3rem;
+  border: 1.5px dashed color-mix(in srgb, var(--c-red) 45%, transparent);
+  border-radius: 1.4rem;
+  pointer-events: none;
+}
+
+/* Ponta da seta entrando no primeiro passo. */
+.loop::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: calc(1.8rem - 14px);
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid var(--c-red);
+  border-right: 1.5px solid var(--c-red);
+  rotate: 45deg;
+}
+
+.note {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.9rem;
+  background: var(--c-blush);
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--c-red);
+  white-space: nowrap;
+}
+
+.note svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: spin calc(var(--loop) / 2) linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Cada passo fica aceso por uma batida (1/steps do ciclo). */
+@keyframes light {
+  0%,
+  22% {
+    background: var(--c-paper);
+    color: var(--c-red);
+    scale: 1;
+  }
+  4%,
+  16% {
+    background: var(--c-red-fill);
+    color: var(--c-on-red);
+    scale: 1.1;
+  }
+}
+
+@keyframes flow {
+  0%,
+  8% {
+    clip-path: inset(0 100% 0 0);
+  }
+  18% {
+    clip-path: inset(0 0 0 0);
+  }
+  26%,
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: -360deg;
+  }
+}
+
+/* ---------- Tablet e mobile: passos na vertical ---------- */
+@media (max-width: 860px) {
+  .cycle {
+    padding: 0 0 0 0.4rem;
+  }
+
+  .process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: var(--n) minmax(0, 1fr);
+    column-gap: 1.1rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .node {
+    grid-row: span 2;
+  }
+
+  .num {
+    margin-top: 0;
+    align-self: end;
+  }
+
+  .title {
+    max-width: none;
+    align-self: start;
+  }
+
+  .step:not(:last-child)::before,
+  .step:not(:last-child)::after {
+    top: calc(var(--n) + 4px);
+    left: calc(var(--n) / 2 - 1px);
+    width: 2px;
+    height: calc(var(--gap) - 8px);
+  }
+
+  .step:not(:last-child)::after {
+    animation-name: flowY;
+  }
+
+  .loop {
+    display: none;
+  }
+
+  .note {
+    position: static;
+    translate: none;
+    margin-top: 1.4rem;
+    padding: 0;
+    background: none;
+  }
+}
+
+@keyframes flowY {
+  0%,
+  8% {
+    clip-path: inset(0 0 100% 0);
+  }
+  18% {
+    clip-path: inset(0 0 0 0);
+  }
+  26%,
+  100% {
+    clip-path: inset(100% 0 0 0);
+  }
+}
