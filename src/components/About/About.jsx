@@ -45,9 +45,12 @@ function Tools() {
         {t('about.toolsTitle')}
       </h3>
       <div className={styles.tools__groups}>
-        {stack.groups.map((group) => (
+        {stack.groups.map((group, i) => (
           <div key={group.id} className={styles.tools__group}>
-            <p className="eyebrow">{t(`stack.groups.${group.id}`)}</p>
+            <p className={styles.tools__label}>
+              <span className={styles.tools__num}>{String(i + 1).padStart(2, '0')}</span>
+              {t(`stack.groups.${group.id}`)}
+            </p>
             <ul className={styles.tools__list}>
               {group.tools.map(({ name, Icon, color }) => (
                 <li
