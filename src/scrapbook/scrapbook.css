@@ -1,0 +1,103 @@
+/* Tokens do protótipo "Japanese Digital Scrapbook". Ficam na classe
+   .scrapbook (página, seção e janelas em portal) para não mexer no site.
+   Contrastes de texto (WCAG AA): tinta 16:1, tinta suave 8:1, roxo 6.4:1
+   sobre o papel claro; no escuro, tinta 15:1 e lavanda 8.7:1. */
+.scrapbook {
+  --sb-paper: #f3ede3;
+  --sb-paper-2: #ebe3d6;
+  --sb-card: #fbf8f2;
+  --sb-ink: #17131b;
+  --sb-ink-soft: #4b4452;
+  --sb-lav: #cdbcf2;
+  --sb-lav-soft: #ebe3fa;
+  --sb-lav-deep: #9a80dc;
+  --sb-purple: #6338c9;
+  --sb-red: #b8132f;
+  --sb-accent-2: #e8577a;
+  --sb-brush: #1d1822;
+  --sb-line: rgba(23, 19, 27, 0.2);
+  --sb-shadow: rgba(58, 36, 92, 0.28);
+  --sb-tape: rgba(184, 160, 236, 0.62);
+  --sb-polaroid: #fdfbf7;
+  --sb-checker: #1d1822;
+  --sb-noise-alpha: 0.06;
+
+  --sb-serif: 'Fraunces', 'Zen Old Mincho', Georgia, serif;
+  --sb-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --sb-hand: 'Caveat', 'Zen Kurenaido', cursive;
+  --sb-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --sb-jp: 'Zen Old Mincho', 'Noto Serif JP', serif;
+
+  /* Cores que o SakuraBranch e o foco global usam, trazidas para a paleta. */
+  --c-red-soft: #ef9db6;
+  --c-rose: #f6cad8;
+  --c-paper: var(--sb-card);
+  --focus-ring: 0 0 0 3px var(--sb-paper), 0 0 0 5px var(--sb-purple);
+}
+
+/* Escuro com identidade própria: carvão com papel lavanda "aceso",
+   magenta no lugar do vermelho e brilhos que piscam devagar. */
+[data-theme='dark'] .scrapbook {
+  --sb-paper: #131115;
+  --sb-paper-2: #1b181f;
+  --sb-card: #201c27;
+  --sb-ink: #f2ece5;
+  --sb-ink-soft: #bdb4c4;
+  --sb-lav: #5a4592;
+  --sb-lav-soft: #2b2340;
+  --sb-lav-deep: #8d72dc;
+  --sb-purple: #bda4ff;
+  --sb-red: #ff4f86;
+  --sb-accent-2: #ff6fae;
+  --sb-brush: #3a2c58;
+  --sb-line: rgba(242, 236, 229, 0.16);
+  --sb-shadow: rgba(0, 0, 0, 0.6);
+  --sb-tape: rgba(160, 130, 240, 0.42);
+  --sb-polaroid: #ece6dd;
+  --sb-checker: #bda4ff;
+  --sb-noise-alpha: 0.07;
+
+  --c-red-soft: #ff7fae;
+  --c-rose: #c45a8b;
+}
+
+.scrapbook-page {
+  min-height: 100svh;
+  color: var(--sb-ink);
+  font-family: var(--sb-sans);
+  background-color: var(--sb-paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.35  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 15% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgba(190, 160, 120, 0.12), transparent 70%);
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+[data-theme='dark'] .scrapbook-page {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 1  0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(80% 60% at 78% 20%, rgba(120, 80, 220, 0.14), transparent 70%),
+    radial-gradient(70% 60% at 0% 100%, rgba(255, 79, 134, 0.06), transparent 70%);
+}
+
+html:has(.scrapbook-page),
+html:has(.scrapbook-page) body {
+  background: #f3ede3;
+}
+
+html[data-theme='dark']:has(.scrapbook-page),
+html[data-theme='dark']:has(.scrapbook-page) body {
+  background: #131115;
+}
+
+.scrapbook ::selection {
+  background: var(--sb-purple);
+  color: var(--sb-paper);
+}
+
+.scrapbook .skip-link,
+.skip-link {
+  background: var(--sb-purple, #6338c9);
+}

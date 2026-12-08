@@ -18,6 +18,18 @@ O projeto nasceu da vontade de criar algo que não parecesse um portfólio gené
 - Custom cursor
 - Tema com cores do Japão
 
+## Protótipo: About Me · Japanese Digital Scrapbook
+
+Uma proposta nova para a seção Sobre, em `about.html` (`npm run dev` e abrir
+`/about.html`). Fica separada do site até ser aprovada.
+
+- Conteúdo em `src/data/scrapbook.js` (textos entre colchetes são espaços
+  reservados: datas, projetos e objetivos a preencher)
+- Componentes em `src/components/Scrapbook/` (pastas, janela, painéis,
+  polaroid e ilustrações SVG)
+- Cores claro/escuro em `src/scrapbook/scrapbook.css` (tokens `--sb-*`)
+- A foto vem de `profile.portrait`; para trocar, passe outra imagem ao `Polaroid`
+
 ## Tech Stack
 
 - React 19
