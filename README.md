@@ -23,8 +23,13 @@ O projeto nasceu da vontade de criar algo que não parecesse um portfólio gené
 A seção Sobre é uma colagem: polaroid com fita e carimbo, e quatro pastas
 (Skills, Trajetória, Processo, Estudando) que abrem uma janela com abas.
 Estrutura e ícones ficam em `src/data/about.js`; os textos, em
-`about.*` nos locales. "Usado em" mostra só projetos reais de
-`src/data/projects.js`.
+`about.*` nos locales. A etapa atual da Trajetória é `aboutJourneyNow`.
+
+Abaixo das pastas fica o calendário de contribuições do GitHub do perfil em
+`src/data/profile.js`. Os dados vêm de um serviço público, sem token
+(`github-contributions-api.jogruber.de`), buscados só quando o bloco chega
+perto da tela e guardados por uma hora na sessão. Se o serviço falhar, o
+bloco mostra um aviso com o link do perfil.
 
 ## Tech Stack
 

@@ -79,7 +79,10 @@ describe('dados com tradução', () => {
     ]),
     ...aboutJourney.flatMap((id) => [`about.journey.${id}.title`, `about.journey.${id}.text`]),
     ...aboutProcess.map((id) => `about.process.${id}`),
-    ...aboutStudying.map(({ id }) => `about.studying.${id}`),
+    ...aboutStudying.flatMap(({ id }) => [
+      `about.studying.${id}.name`,
+      `about.studying.${id}.text`,
+    ]),
     ...sections.flatMap(({ id }) => [`${id}.eyebrow`, `nav.${id}`]),
     ...indexEntries.map(({ labelKey }) => labelKey),
     ...contactLinks.map(({ id }) => `contact.${id}`),

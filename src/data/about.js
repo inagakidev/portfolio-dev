@@ -8,10 +8,8 @@ import {
   SiLaravel,
   SiPhp,
   SiPython,
-  SiReact,
-  SiTailwindcss,
 } from 'react-icons/si';
-import { PiDatabase } from 'react-icons/pi';
+import { PiCube, PiCursorClick, PiDatabase, PiRobot } from 'react-icons/pi';
 
 // Estrutura das pastas do About. Os textos ficam no i18n (about.*);
 // aqui só ids, ordem, ícones, o kanji e o desenho (FolderArt) de cada pasta.
@@ -40,10 +38,10 @@ export const aboutJourney = ['marketing', 'transition', 'learning', 'next'];
 export const aboutProcess = ['understand', 'research', 'plan', 'build', 'test'];
 
 export const aboutStudying = [
-  { id: 'react', name: 'React', Icon: SiReact },
-  { id: 'tailwind', name: 'Tailwind CSS', Icon: SiTailwindcss },
-  { id: 'php', name: 'PHP', Icon: SiPhp },
-  { id: 'laravel', name: 'Laravel', Icon: SiLaravel },
+  { id: 'product', Icon: PiCube },
+  { id: 'ux', Icon: PiCursorClick },
+  { id: 'agents', Icon: PiRobot },
+  { id: 'php', Icon: SiPhp },
 ];
 
 // Etapa em que a Amanda está agora: as anteriores contam como feitas.

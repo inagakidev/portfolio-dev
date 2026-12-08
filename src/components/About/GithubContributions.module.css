@@ -1,0 +1,261 @@
+/* Calendário de contribuições do GitHub no estilo do site:
+   quadradinhos em tons de vermelho em vez do verde, num cartão de papel. */
+.github {
+  position: relative;
+  margin-top: clamp(3.5rem, 8vh, 5.5rem);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.4rem 1.2rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.kanji {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 14px;
+  background: var(--c-blush);
+  color: var(--c-red);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.9rem;
+  rotate: -4deg;
+}
+
+.eyebrow {
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--c-red);
+}
+
+.title {
+  margin-top: 0.2rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.titleLoading {
+  color: var(--c-ink-soft);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55em 1.1em;
+  border: 1.5px solid var(--c-ink);
+  border-radius: 999px;
+  color: var(--c-ink);
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.link svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.3s var(--ease-out);
+}
+
+.link:hover {
+  background: var(--c-red-fill);
+  border-color: var(--c-red-fill);
+  color: var(--c-on-red);
+}
+
+.link:hover svg {
+  translate: 2px -2px;
+}
+
+.link:focus-visible,
+.scroll:focus-visible {
+  outline: 3px solid var(--c-red);
+  outline-offset: 3px;
+}
+
+.card {
+  padding: clamp(1rem, 2.6vw, 1.8rem) clamp(1rem, 2.6vw, 1.8rem) 1.1rem;
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  background: var(--c-paper);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--c-red) 16%, transparent);
+}
+
+.scroll {
+  overflow-x: auto;
+  border-radius: 6px;
+  scrollbar-width: thin;
+}
+
+.calendar {
+  --gap: 3px;
+  display: grid;
+  grid-template-columns: auto repeat(var(--weeks), minmax(10px, 1fr));
+  grid-template-rows: auto repeat(7, auto);
+  gap: var(--gap);
+  min-width: 640px;
+}
+
+.month,
+.weekday {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--c-ink-soft);
+  white-space: nowrap;
+}
+
+.month {
+  grid-row: 1;
+  padding-bottom: 0.3rem;
+  text-transform: capitalize;
+}
+
+.weekday {
+  grid-column: 1;
+  align-self: center;
+  padding-right: 0.5rem;
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.cell {
+  display: block;
+  aspect-ratio: 1;
+  min-width: 10px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--c-ink) 7%, transparent);
+}
+
+.cell[data-level='1'] {
+  background: color-mix(in srgb, var(--c-red) 28%, transparent);
+}
+
+.cell[data-level='2'] {
+  background: color-mix(in srgb, var(--c-red) 50%, transparent);
+}
+
+.cell[data-level='3'] {
+  background: color-mix(in srgb, var(--c-red) 76%, transparent);
+}
+
+.cell[data-level='4'] {
+  background: var(--c-red);
+}
+
+/* Carregando: o ano vazio respira devagar. */
+.calendar:not([data-ready]) .cell {
+  animation: breathe 1.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--w) * 30ms);
+}
+
+/* Pronto: os quadradinhos aparecem semana a semana, da esquerda pra direita. */
+.calendar[data-ready] .cell {
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--w) * 14ms);
+  transition: scale 0.2s var(--ease-out);
+}
+
+.calendar[data-ready] .cell:hover {
+  scale: 1.45;
+  box-shadow: 0 0 0 1.5px var(--c-ink);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 0.9rem;
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--c-ink-soft);
+}
+
+.legend .cell {
+  width: 11px;
+  min-width: 0;
+}
+
+.legend span:first-child {
+  margin-right: 0.3rem;
+}
+
+.legend span:last-child {
+  margin-left: 0.3rem;
+}
+
+.tip {
+  position: absolute;
+  z-index: 5;
+  translate: -50% calc(-100% - 8px);
+  padding: 0.35em 0.75em;
+  border-radius: 6px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 5px solid transparent;
+  border-top-color: var(--c-ink);
+}
+
+.error {
+  padding: 1.4rem;
+  border: 1px dashed var(--c-line);
+  border-radius: 18px;
+  color: var(--c-ink-soft);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 600px) {
+  .head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .link {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
