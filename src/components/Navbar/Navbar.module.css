@@ -59,16 +59,16 @@
   color: var(--c-paper);
 }
 
-.brand__seal {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  color: var(--c-red);
-  letter-spacing: 0;
+/* Logo: a menina kitsune (vetor da Amanda), a mesma do favicon. */
+.brand__logo {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex: none;
   transition: transform 0.6s var(--ease-out);
-  line-height: 1;
 }
 
-.brand:hover .brand__seal {
+.brand:hover .brand__logo {
   transform: rotate(360deg);
 }
 
@@ -76,10 +76,6 @@
   outline: 2px solid var(--c-red);
   outline-offset: 4px;
   border-radius: 4px;
-}
-
-.nav--paper .brand__seal {
-  color: var(--c-paper);
 }
 
 .nav__right {
@@ -303,5 +299,11 @@
 @media (max-width: 480px) {
   .brand__name {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand__logo {
+    transform: none;
   }
 }

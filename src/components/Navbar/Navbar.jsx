@@ -154,7 +154,7 @@ export default function Navbar({ theme = 'ink', hidden = false, solid = false })
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          <span className={styles.brand__seal}>愛</span>
+          <img className={styles.brand__logo} src="/logo.svg" alt="" width="38" height="38" />
           <span className={styles.brand__name}>
             AMANDA <em>INAGAKI</em>
           </span>
