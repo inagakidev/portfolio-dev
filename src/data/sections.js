@@ -13,6 +13,11 @@ export const sectionsById = Object.fromEntries(sections.map((section) => [sectio
 export const indexEntries = [
   { id: 'about', href: '#about', labelKey: 'nav.about', jp: '私' },
   { id: 'dev', href: '#projects-dev', labelKey: 'index.dev', jp: '開発' },
-  { id: 'marketing', href: '#projects-marketing', labelKey: 'index.marketing', jp: '広告' },
+  {
+    id: 'marketing',
+    href: '#projects-marketing',
+    labelKey: 'index.marketing',
+    jp: 'マーケティング',
+  },
   { id: 'contact', href: '#contact', labelKey: 'nav.contact', jp: '連絡' },
 ].map((entry, i) => ({ ...entry, number: String(i + 1).padStart(2, '0') }));

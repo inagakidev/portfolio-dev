@@ -180,7 +180,7 @@
     inset 0 0 0 1px rgba(232, 213, 207, 0.6);
 }
 
-.folder__front .jp {
+.folder__front :global(.jp) {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.1rem;
@@ -250,7 +250,7 @@
   color: var(--c-red);
 }
 
-.dialog__eyebrow .jp {
+.dialog__eyebrow :global(.jp) {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1rem;

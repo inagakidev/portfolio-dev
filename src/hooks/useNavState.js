@@ -22,16 +22,25 @@ export function useNavState() {
     return () => trigger.kill();
   }, []);
 
+  // Fundo só quando o About encosta na navbar (o vermelho do reveal já saiu).
+  useEffect(() => {
+    const trigger = ScrollTrigger.create({
+      trigger: '#about',
+      start: 'top 80px',
+      onEnter: () => setSolid(true),
+      onLeaveBack: () => setSolid(false),
+    });
+    return () => trigger.kill();
+  }, []);
+
   const onHeroProgress = useCallback((progress) => {
     setHidden(progress >= HERO_HIDE_AT);
-    setSolid(false);
     setTheme(progress >= HERO_PAPER_AT ? 'paper' : 'ink');
   }, []);
 
   const onHeroLeave = useCallback(() => {
     setTheme('ink');
     setHidden(false);
-    setSolid(true);
   }, []);
 
   return { theme, hidden, solid, onHeroProgress, onHeroLeave };

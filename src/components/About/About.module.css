@@ -86,7 +86,7 @@
   transform: rotate(-3deg);
 }
 
-.equation__result .jp {
+.equation__result :global(.jp) {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.5rem;
@@ -204,7 +204,7 @@
   rotate: -12deg;
 }
 
-.hanko .jp {
+.hanko :global(.jp) {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: clamp(1.8rem, 3vw, 2.5rem);
@@ -268,7 +268,7 @@
   font-size: clamp(1.15rem, 1.6vw, 1.35rem);
 }
 
-.tools__title .jp {
+.tools__title :global(.jp) {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.5rem;

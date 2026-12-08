@@ -15,7 +15,7 @@
   white-space: nowrap;
 }
 
-.cover__kicker .jp {
+.cover__kicker :global(.jp) {
   color: var(--c-red);
   font-size: 0.95rem;
 }

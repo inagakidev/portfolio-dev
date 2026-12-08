@@ -113,7 +113,7 @@ function ProjectItem({ project, index }) {
 const TAB_HASHES = { '#projects-dev': 'dev', '#projects-marketing': 'marketing' };
 const TABS = [
   { id: 'dev', jp: '開発' },
-  { id: 'marketing', jp: '広告' },
+  { id: 'marketing', jp: 'マーケティング' },
 ];
 
 // Os links do índice (#projects-dev, #projects-marketing) escolhem a aba e
