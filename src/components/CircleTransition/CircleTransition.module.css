@@ -256,14 +256,15 @@
 }
 
 @media (max-width: 720px) {
+  /* O texto fica centrado no espaço que sobra acima do círculo. */
   .cover {
-    justify-content: flex-start;
-    padding-top: calc(var(--nav-h) + 5vh);
-    padding-bottom: 6vh;
+    justify-content: center;
+    padding-top: var(--nav-h);
+    padding-bottom: calc(var(--circle) + 5vh + 1rem);
   }
 
   .stage {
-    --circle: min(64vw, 300px);
+    --circle: min(76vw, 340px, 42svh);
   }
 
   .circleWrap {

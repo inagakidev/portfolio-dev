@@ -115,6 +115,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 440 / 560;
+  /* o post-it passa da borda de baixo do quadro */
+  margin-bottom: clamp(5rem, 24%, 8rem);
 }
 
 .me {
@@ -210,8 +212,8 @@
 
 .postit {
   position: absolute;
-  right: -2%;
-  top: 59%;
+  right: -4%;
+  top: 77%;
   width: 52%;
   padding: 1rem 1.15rem;
   background: var(--c-blush);
@@ -370,9 +372,13 @@
 }
 
 @media (max-width: 480px) {
+  .board {
+    margin-bottom: 42%;
+  }
+
   .postit {
-    width: 60%;
-    right: -4%;
+    width: 62%;
+    right: 0;
   }
 
   .postit__list {

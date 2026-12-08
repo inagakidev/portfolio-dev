@@ -38,18 +38,4 @@ export const stack = {
     },
     { id: 'design', tools: [{ name: 'Figma', Icon: SiFigma, color: '#F24E1E' }] },
   ],
-  marquee: [
-    'HTML',
-    'CSS',
-    'JavaScript',
-    'TypeScript',
-    'React',
-    'Next.js',
-    'Node.js',
-    'Git',
-    'GitHub',
-    'Figma',
-    'GSAP',
-    'Vite',
-  ],
 };

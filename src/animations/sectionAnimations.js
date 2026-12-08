@@ -76,14 +76,6 @@ export const initAboutAnimations = withMotion((section) => {
   });
 });
 
-export const initMarqueeAnimation = withMotion((strip) => {
-  gsap.to(strip.querySelector('[data-anim="marquee"]'), {
-    xPercent: -50,
-    ease: 'none',
-    scrollTrigger: { trigger: strip, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-  });
-});
-
 export const initContactAnimations = withMotion((section) => {
   revealHeadings(section);
   revealRows(section, { y: 36, start: 'top 90%', delay: (i) => i * 0.08 });
