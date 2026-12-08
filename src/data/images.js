@@ -2,6 +2,9 @@ import portraitFallback from '../assets/images/optimized/amanda-perfil-512.png';
 import portraitWebp512 from '../assets/images/optimized/amanda-perfil-512.webp';
 import portraitWebp1024 from '../assets/images/optimized/amanda-perfil-1024.webp';
 
+import ensoWebp800 from '../assets/images/optimized/enso-sakura-800.webp';
+import ensoWebp1600 from '../assets/images/optimized/enso-sakura-1600.webp';
+
 import mrBeaglesFallback from '../assets/images/optimized/mr-beagles-1600.jpg';
 import mrBeaglesAvif800 from '../assets/images/optimized/mr-beagles-800.avif';
 import mrBeaglesAvif1600 from '../assets/images/optimized/mr-beagles-1600.avif';
@@ -19,6 +22,15 @@ export const portraitImage = {
   width: 512,
   height: 768,
   webp: `${portraitWebp512} 512w, ${portraitWebp1024} 1024w`,
+};
+
+// Árvore de sakura com o ensō (vetor da Amanda), exportada em WebP com fundo transparente.
+// O anel interno tem centro em (63.71%, 56.60%) e raio de 28.66% da largura.
+export const ensoImage = {
+  src: ensoWebp800,
+  width: 1600,
+  height: 1574,
+  webp: `${ensoWebp800} 800w, ${ensoWebp1600} 1600w`,
 };
 
 export const projectImages = {

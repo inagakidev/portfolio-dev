@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { initHeroAnimation } from '../../animations/heroAnimation';
+import { ensoImage } from '../../data/images';
 import { profile } from '../../data/profile';
 import ResponsiveImage from '../ui/ResponsiveImage';
 import RevealFolder from '../RevealFolder/RevealFolder';
@@ -9,6 +10,7 @@ import styles from './CircleTransition.module.css';
 export default function CircleTransition({ sectionRef, nav, children }) {
   const { t } = useTranslation();
   const coverRef = useRef(null);
+  const sceneRef = useRef(null);
   const circleWrapRef = useRef(null);
   const circleRef = useRef(null);
   const revealRef = useRef(null);
@@ -18,6 +20,7 @@ export default function CircleTransition({ sectionRef, nav, children }) {
     const ctx = initHeroAnimation({
       section: sectionRef.current,
       cover: coverRef.current,
+      scene: sceneRef.current,
       circle: circleRef.current,
       circleWrap: circleWrapRef.current,
       reveal: revealRef.current,
@@ -33,27 +36,45 @@ export default function CircleTransition({ sectionRef, nav, children }) {
         {children}
       </div>
 
-      <div ref={circleWrapRef} className={styles.circleWrap} aria-hidden="true">
-        <div ref={circleRef} className={styles.circle}>
-          <span className={styles.circle__ring} data-circle-fade />
-          <span className={styles.circle__ringSm} data-circle-fade />
-          <p className={`jp ${styles.circle__label}`} lang="ja" data-circle-fade>
-            花 · {profile.year}
-          </p>
-        </div>
-        <div className={styles.circle__face} data-circle-fade>
+      {/* A cena: árvore com o ensō e a foto dentro do anel. No scroll, o anel se enche
+          de vermelho e o disco cresce até cobrir a tela, abrindo o capítulo seguinte. */}
+      <div ref={sceneRef} className={styles.scene} aria-hidden="true">
+        <span className={styles.scene__tree} data-scene-in data-circle-fade>
+          <ResponsiveImage
+            image={ensoImage}
+            alt=""
+            className={styles.scene__treeImg}
+            sizes="(max-width: 860px) 90vw, 56vw"
+            loading="eager"
+          />
+        </span>
+        <div ref={circleWrapRef} className={styles.circleWrap}>
+          <div ref={circleRef} className={styles.circle} />
           {profile.portrait ? (
-            <ResponsiveImage
-              image={profile.portrait}
-              alt=""
-              className={styles.circle__img}
-              sizes="(max-width: 720px) 60vw, 480px"
-              loading="eager"
-              fetchPriority="high"
-            />
-          ) : (
-            <span className={styles.circle__monogram}>{profile.name.monogram}</span>
-          )}
+            <div className={styles.portrait} data-scene-in data-circle-fade>
+              {/* Duas cópias: uma recortada no círculo e outra só com a metade de
+                  cima, para a cabeça sair do anel por entre as flores. */}
+              <div className={styles.portrait__clip}>
+                <ResponsiveImage
+                  image={profile.portrait}
+                  alt=""
+                  className={styles.portrait__img}
+                  sizes="(max-width: 860px) 60vw, 420px"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </div>
+              <div className={styles.portrait__pop}>
+                <ResponsiveImage
+                  image={profile.portrait}
+                  alt=""
+                  className={styles.portrait__img}
+                  sizes="(max-width: 860px) 60vw, 420px"
+                  loading="eager"
+                />
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
 

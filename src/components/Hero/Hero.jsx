@@ -65,6 +65,10 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
           </div>
         </div>
 
+        <p className={`jp ${styles.vertical}`} lang="ja" aria-hidden="true" data-hero-label>
+          私はアマンダです
+        </p>
+
         <div className={styles.scrollHint} data-hero-label>
           <span className="eyebrow">{t('hero.scroll')}</span>
           <span className={styles.scrollHint__line} aria-hidden="true" />

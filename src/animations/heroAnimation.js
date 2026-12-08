@@ -6,6 +6,7 @@ const REVEAL_OPEN_AT = 0.7;
 export function initHeroAnimation({
   section,
   cover,
+  scene,
   circle,
   circleWrap,
   reveal,
@@ -42,21 +43,15 @@ export function initHeroAnimation({
         0.42,
       )
       .fromTo(
-        circle,
-        { scale: 0.55, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.35, ease: 'power4.out' },
-        '-=1.15',
-      )
-      .fromTo(
-        circleWrap.querySelector('[data-circle-fade]:last-child'),
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' },
-        '-=0.8',
+        scene.querySelectorAll('[data-scene-in]'),
+        { opacity: 0, y: 28, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.4, stagger: 0.18, ease: 'power3.out' },
+        0.1,
       );
   });
 
   mm.add('(prefers-reduced-motion: reduce)', () => {
-    gsap.set(circle, { scale: 1, opacity: 1 });
+    gsap.set(circle, { scale: 1, opacity: 0 });
     gsap.set(cover, { opacity: 1, pointerEvents: 'auto' });
     gsap.set(reveal, { opacity: 0, display: 'none', pointerEvents: 'none' });
     nav.onLeave?.();
@@ -113,12 +108,20 @@ export function initHeroAnimation({
         },
         0.12,
       )
+      // o anel se enche de vermelho, a foto e a árvore se dissolvem e o disco cresce
+      .to(circle, { opacity: 1, duration: 0.08 }, 0.03)
       .to(
-        circleWrap.querySelectorAll('[data-circle-fade]'),
-        { opacity: 0, scale: 1.12, duration: 0.2, stagger: 0.04 },
-        0.16,
+        scene.querySelectorAll('[data-circle-fade]'),
+        {
+          opacity: 0,
+          scale: 1.06,
+          duration: 0.22,
+          stagger: { each: 0.05, from: 'end' },
+          ease: 'power1.in',
+        },
+        0.14,
       )
-      .to(circle, { scale: coverScale, duration: 0.52, ease: 'power2.inOut' }, 0.08)
+      .to(circle, { scale: coverScale, duration: 0.5, ease: 'power2.inOut' }, 0.1)
       .to(reveal, { opacity: 1, duration: 0.12, ease: 'power1.inOut' }, 0.62)
       .set(reveal, { pointerEvents: 'none' }, 0.58)
       .set(reveal, { pointerEvents: 'auto' }, 0.66)
