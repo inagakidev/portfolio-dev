@@ -92,7 +92,6 @@ const pt = {
         cta: 'Descobrir',
       },
     },
-    skillsHint: 'passe o mouse ou toque para virar',
     skills: {
       html: 'Estrutura semântica e acessível.',
       css: 'Layout, tipografia e movimento.',
