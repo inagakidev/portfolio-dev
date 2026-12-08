@@ -92,6 +92,7 @@ const en = {
         cta: 'Take a look',
       },
     },
+    journeyNow: 'now',
     journey: {
       marketing: {
         title: 'Digital marketing',

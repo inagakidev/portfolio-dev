@@ -87,6 +87,7 @@ const ja = {
         cta: 'のぞく',
       },
     },
+    journeyNow: 'いま',
     journey: {
       marketing: {
         title: 'デジタルマーケティング',

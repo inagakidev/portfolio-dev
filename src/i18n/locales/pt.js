@@ -92,6 +92,7 @@ const pt = {
         cta: 'Descobrir',
       },
     },
+    journeyNow: 'agora',
     journey: {
       marketing: {
         title: 'Marketing digital',

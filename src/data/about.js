@@ -45,3 +45,6 @@ export const aboutStudying = [
   { id: 'php', name: 'PHP', Icon: SiPhp },
   { id: 'laravel', name: 'Laravel', Icon: SiLaravel },
 ];
+
+// Etapa em que a Amanda está agora: as anteriores contam como feitas.
+export const aboutJourneyNow = 'learning';
