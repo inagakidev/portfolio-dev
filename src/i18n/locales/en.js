@@ -114,10 +114,13 @@ const en = {
     },
     processNote: 'and the cycle starts again',
     studying: {
-      react: 'Components, state, and hooks.',
-      tailwind: 'Utilities and visual consistency.',
-      php: 'The basis of the web back end.',
-      laravel: 'Routes, MVC, and APIs.',
+      product: {
+        name: 'Product',
+        text: 'Discovery, prioritization, and the why behind each release.',
+      },
+      ux: { name: 'UX', text: 'Research, flows, and interfaces that make sense.' },
+      agents: { name: 'AI agents', text: 'Building and orchestrating agents that get tasks done.' },
+      php: { name: 'PHP', text: 'The basis of the web back end.' },
     },
     studyingMore: '+ other subjects I am exploring',
   },

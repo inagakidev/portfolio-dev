@@ -117,10 +117,13 @@ const pt = {
     },
     processNote: 'e o ciclo recomeça',
     studying: {
-      react: 'Componentes, estado e hooks.',
-      tailwind: 'Utilitários e consistência visual.',
-      php: 'A base do back-end na web.',
-      laravel: 'Rotas, MVC e APIs.',
+      product: { name: 'Produto', text: 'Descoberta, priorização e o porquê de cada entrega.' },
+      ux: { name: 'UX', text: 'Pesquisa, fluxos e interfaces que fazem sentido.' },
+      agents: {
+        name: 'Agentes de IA',
+        text: 'Como criar e orquestrar agentes que resolvem tarefas.',
+      },
+      php: { name: 'PHP', text: 'A base do back-end na web.' },
     },
     studyingMore: '+ outros assuntos em exploração',
   },
