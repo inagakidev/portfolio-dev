@@ -53,7 +53,7 @@ export const initAboutAnimations = withMotion((section) => {
     );
   });
 
-  // Polaroid, carimbo e post-it "pousam" na mesa com uma rotação leve.
+  // Polaroid e carimbo "pousam" na mesa com uma rotação leve.
   section.querySelectorAll('[data-anim="pin"]').forEach((el, i) => {
     gsap.from(el, {
       y: 50,
@@ -66,13 +66,15 @@ export const initAboutAnimations = withMotion((section) => {
     });
   });
 
-  gsap.from(section.querySelectorAll('[data-anim="tool"]'), {
-    y: 30,
+  // As pastas chegam em sequência, como papéis pousando na mesa.
+  gsap.from(section.querySelectorAll('[data-anim="folder"]'), {
+    y: 40,
+    rotate: (i) => (i % 2 ? 3 : -3),
     opacity: 0,
-    duration: 0.7,
-    stagger: 0.05,
-    ease: 'back.out(1.6)',
-    scrollTrigger: { trigger: section.querySelector('[data-anim="tools"]'), start: 'top 90%' },
+    duration: 0.8,
+    stagger: 0.1,
+    ease: 'back.out(1.4)',
+    scrollTrigger: { trigger: section.querySelector('[data-anim="folder"]'), start: 'top 90%' },
   });
 });
 
