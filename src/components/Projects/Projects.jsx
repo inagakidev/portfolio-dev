@@ -1,9 +1,12 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import * as Tabs from '@radix-ui/react-tabs';
 import { useTranslation, Trans } from 'react-i18next';
 import { TbArrowUpRight } from 'react-icons/tb';
 import { projects } from '../../data/projects';
 import { initProjectAnimations } from '../../animations/projectAnimations';
 import { useAnimation } from '../../hooks/useAnimation';
+import { ScrollTrigger } from '../../lib/gsap';
+import MarketingDrawer from '../Marketing/MarketingDrawer';
 import SakuraBlossom from '../Decorative/SakuraBlossom';
 import ResponsiveImage from '../ui/ResponsiveImage';
 import SectionHead from '../ui/SectionHead';
@@ -107,10 +110,43 @@ function ProjectItem({ project, index }) {
   );
 }
 
+const TAB_HASHES = { '#projects-dev': 'dev', '#projects-marketing': 'marketing' };
+const TABS = [
+  { id: 'dev', jp: '開発' },
+  { id: 'marketing', jp: 'マーケティング' },
+];
+
+// Os links do índice (#projects-dev, #projects-marketing) escolhem a aba e
+// rolam até a seção.
+function useTabFromHash(sectionRef) {
+  const [tab, setTab] = useState(() => TAB_HASHES[window.location.hash] ?? 'dev');
+
+  useEffect(() => {
+    const sync = () => {
+      const next = TAB_HASHES[window.location.hash];
+      if (!next) return;
+      setTab(next);
+      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, [sectionRef]);
+
+  return [tab, setTab];
+}
+
 export default function Projects() {
   const { t } = useTranslation();
   const ref = useRef(null);
   useAnimation(ref, initProjectAnimations);
+  const [tab, setTab] = useTabFromHash(ref);
+
+  // A aba escondida muda a altura da página: os gatilhos de scroll precisam
+  // recalcular as posições.
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, [tab]);
 
   return (
     <section ref={ref} id="projects" className={`section ${styles.projects}`}>
@@ -132,11 +168,31 @@ export default function Projects() {
           <p>{t('projects.intro')}</p>
         </div>
 
-        <div className={styles.list}>
-          {projects.map((project, i) => (
-            <ProjectItem key={project.id} project={project} index={i} />
-          ))}
-        </div>
+        <Tabs.Root value={tab} onValueChange={setTab}>
+          <Tabs.List className={styles.tabs} aria-label={t('projects.tabsAria')}>
+            {TABS.map(({ id, jp }) => (
+              <Tabs.Trigger key={id} value={id} className={styles.tab} data-tab={id}>
+                <span className="jp" lang="ja" aria-hidden="true">
+                  {jp}
+                </span>
+                {t(`projects.tabs.${id}`)}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+
+          {/* forceMount: a aba de dev guarda o estado das animações de scroll. */}
+          <Tabs.Content value="dev" forceMount className={styles.panel} data-panel="dev">
+            <div className={styles.list}>
+              {projects.map((project, i) => (
+                <ProjectItem key={project.id} project={project} index={i} />
+              ))}
+            </div>
+          </Tabs.Content>
+
+          <Tabs.Content value="marketing" className={styles.panel} data-panel="marketing">
+            <MarketingDrawer />
+          </Tabs.Content>
+        </Tabs.Root>
       </div>
     </section>
   );

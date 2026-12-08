@@ -8,6 +8,8 @@ const HERO_PAPER_AT = 0.62; // painel de reveal (fundo vermelho) aparece em hero
 export function useNavState() {
   const [theme, setTheme] = useState('ink');
   const [hidden, setHidden] = useState(false);
+  // Depois do hero a navbar ganha fundo, pra não ficar por cima do texto.
+  const [solid, setSolid] = useState(false);
 
   // "paper" sobre o fundo vermelho da seção de contato, "ink" no restante.
   useEffect(() => {
@@ -16,6 +18,17 @@ export function useNavState() {
       start: 'top 60%',
       onEnter: () => setTheme('paper'),
       onLeaveBack: () => setTheme('ink'),
+    });
+    return () => trigger.kill();
+  }, []);
+
+  // Fundo só quando o About encosta na navbar (o vermelho do reveal já saiu).
+  useEffect(() => {
+    const trigger = ScrollTrigger.create({
+      trigger: '#about',
+      start: 'top 80px',
+      onEnter: () => setSolid(true),
+      onLeaveBack: () => setSolid(false),
     });
     return () => trigger.kill();
   }, []);
@@ -30,5 +43,5 @@ export function useNavState() {
     setHidden(false);
   }, []);
 
-  return { theme, hidden, onHeroProgress, onHeroLeave };
+  return { theme, hidden, solid, onHeroProgress, onHeroLeave };
 }

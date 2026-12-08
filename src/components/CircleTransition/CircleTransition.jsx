@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { initHeroAnimation } from '../../animations/heroAnimation';
 import { profile } from '../../data/profile';
-import { sections } from '../../data/sections';
 import ResponsiveImage from '../ui/ResponsiveImage';
+import RevealFolder from '../RevealFolder/RevealFolder';
 import styles from './CircleTransition.module.css';
 
 export default function CircleTransition({ sectionRef, nav, children }) {
@@ -12,6 +12,7 @@ export default function CircleTransition({ sectionRef, nav, children }) {
   const circleWrapRef = useRef(null);
   const circleRef = useRef(null);
   const revealRef = useRef(null);
+  const [folderOpen, setFolderOpen] = useState(false);
 
   useEffect(() => {
     const ctx = initHeroAnimation({
@@ -21,6 +22,7 @@ export default function CircleTransition({ sectionRef, nav, children }) {
       circleWrap: circleWrapRef.current,
       reveal: revealRef.current,
       nav,
+      onRevealChange: setFolderOpen,
     });
     return ctx;
   }, [sectionRef, nav]);
@@ -58,27 +60,19 @@ export default function CircleTransition({ sectionRef, nav, children }) {
       <div ref={revealRef} className={styles.reveal}>
         <span className={styles.reveal__ring} data-reveal-el />
         <div className={styles.reveal__inner}>
-          <p className={`eyebrow ${styles.reveal__label}`} data-reveal-el>
-            <span className="jp" lang="ja">
-              第二章
-            </span>
-            {t('reveal.label')}
-          </p>
-          <h2 className={styles.reveal__title} data-reveal-el>
-            {t('reveal.title')}
-            <em>{t('reveal.titleEm')}</em>
-          </h2>
-          <nav className={styles.reveal__index} aria-label={t('reveal.indexAria')}>
-            {sections.map(({ id, number, jp }) => (
-              <a key={id} href={`#${id}`} className={styles.reveal__indexLink} data-reveal-el>
-                <span className={styles.reveal__num}>{number}</span>
-                <span>{t(`${id}.eyebrow`)}</span>
-                <span className="jp" lang="ja">
-                  {jp}
-                </span>
-              </a>
-            ))}
-          </nav>
+          <div className={styles.reveal__head}>
+            <p className={`eyebrow ${styles.reveal__label}`} data-reveal-el>
+              <span className="jp" lang="ja">
+                第二章
+              </span>
+              {t('reveal.label')}
+            </p>
+            <h2 className={styles.reveal__title} data-reveal-el>
+              {t('reveal.title')}
+              <em>{t('reveal.titleEm')}.</em>
+            </h2>
+          </div>
+          <RevealFolder open={folderOpen} onOpenChange={setFolderOpen} />
         </div>
       </div>
     </div>

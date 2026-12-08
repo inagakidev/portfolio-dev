@@ -18,10 +18,6 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
       <CircleTransition sectionRef={sectionRef} nav={nav}>
         <FallingPetals />
 
-        <div className={styles.ghost} aria-hidden="true" data-hero-fade data-ghost>
-          {profile.name.last}
-        </div>
-
         <p className={`eyebrow ${styles.cover__kicker}`} data-hero-label>
           <span className="jp" lang="ja">
             {profile.roleJp}
@@ -29,20 +25,34 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
           {t('hero.kicker', { year: profile.year })}
         </p>
 
-        <div className={styles.cover__name} data-hero-fade>
-          <h1 className={styles.cover__h1}>
-            <span className={styles.cover__first}>{profile.name.first}</span>
-            <span className={styles.cover__last}>{profile.name.last}</span>
-          </h1>
-          <p className={styles.cover__role}>{t('hero.role')}</p>
-          <div className={styles.cover__meta}>
-            <span className={styles.cover__dot} aria-hidden="true" />
+        <h1 className={styles.name}>
+          <span className={styles.name__first} data-hero-fade data-hero-name="left">
+            <span className={`jp ${styles.name__kana}`} lang="ja" aria-hidden="true">
+              {profile.kana.first}
+            </span>
+            {profile.name.first}{' '}
+          </span>
+          <span className={styles.name__last} data-hero-fade data-hero-name="right">
+            {profile.name.last}
+            <span className={`jp ${styles.name__kana}`} lang="ja" aria-hidden="true">
+              {profile.kana.last}
+            </span>
+          </span>
+        </h1>
+
+        <div className={styles.lead} data-hero-fade>
+          <p className={styles.lead__role}>{t('hero.role')}</p>
+          <p className={styles.lead__intro}>{t('hero.intro')}</p>
+        </div>
+
+        <div className={styles.action} data-hero-fade>
+          <p className={styles.action__meta}>
+            <span className={styles.action__dot} aria-hidden="true" />
             {t('hero.available')}
-            <span className={styles.cover__metaSep} aria-hidden="true" />
+            <span aria-hidden="true">·</span>
             {t('hero.location')}
-          </div>
-          <p className={styles.cover__intro}>{t('hero.intro')}</p>
-          <div className={styles.cover__cta}>
+          </p>
+          <div className={styles.action__cta}>
             <a href="#projects" className="btn btn--solid">
               <span className="btn__fill" />
               {t('hero.viewWork')}

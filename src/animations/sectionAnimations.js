@@ -53,43 +53,27 @@ export const initAboutAnimations = withMotion((section) => {
     );
   });
 
-  section.querySelectorAll('[data-anim="portrait"]').forEach((el) => {
-    gsap.fromTo(
-      el,
-      { clipPath: 'inset(8% 8% 8% 8%)', opacity: 0, scale: 0.96 },
-      {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        opacity: 1,
-        scale: 1,
-        duration: 1.2,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 82%' },
-      },
-    );
-  });
-});
-
-export const initSkillsAnimations = withMotion((section) => {
-  const sectionScrub = (scrub) => ({
-    trigger: section,
-    start: 'top bottom',
-    end: 'bottom top',
-    scrub,
+  // Polaroid, carimbo e post-it "pousam" na mesa com uma rotação leve.
+  section.querySelectorAll('[data-anim="pin"]').forEach((el, i) => {
+    gsap.from(el, {
+      y: 50,
+      rotate: i % 2 ? 8 : -8,
+      opacity: 0,
+      duration: 1.1,
+      delay: i * 0.12,
+      ease: 'back.out(1.4)',
+      scrollTrigger: { trigger: el, start: 'top 88%' },
+    });
   });
 
-  gsap.to(section.querySelector('[data-anim="marquee"]'), {
-    xPercent: -50,
-    ease: 'none',
-    scrollTrigger: sectionScrub(0.6),
+  gsap.from(section.querySelectorAll('[data-anim="tool"]'), {
+    y: 30,
+    opacity: 0,
+    duration: 0.7,
+    stagger: 0.05,
+    ease: 'back.out(1.6)',
+    scrollTrigger: { trigger: section.querySelector('[data-anim="tools"]'), start: 'top 90%' },
   });
-  gsap.fromTo(
-    section.querySelector('[data-anim="parallax"]'),
-    { xPercent: 3 },
-    { xPercent: -2, ease: 'none', scrollTrigger: sectionScrub(0.8) },
-  );
-
-  revealHeadings(section);
-  revealRows(section, { y: 40, start: 'top 92%', delay: (i) => (i % 6) * 0.07 });
 });
 
 export const initContactAnimations = withMotion((section) => {

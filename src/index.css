@@ -13,6 +13,7 @@
   --font-serif: 'Zen Old Mincho', 'Noto Serif JP', Georgia, 'Times New Roman', serif;
   --font-sans: 'Archivo', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
   --font-condensed: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-hand: 'Zen Kurenaido', 'Noto Sans JP', cursive;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.77, 0, 0.18, 1);
@@ -403,4 +404,16 @@ ol {
     height: clamp(2rem, 8vw, 2.4rem);
     font-size: clamp(0.85rem, 3.5vw, 1rem);
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

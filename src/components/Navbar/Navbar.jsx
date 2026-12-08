@@ -13,7 +13,7 @@ import styles from './Navbar.module.css';
 // Atraso entre fechar o menu e rolar até a seção escolhida.
 const MENU_SCROLL_DELAY = 250;
 
-export default function Navbar({ theme = 'ink', hidden = false }) {
+export default function Navbar({ theme = 'ink', hidden = false, solid = false }) {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const wasOpenRef = useRef(false);
@@ -143,7 +143,7 @@ export default function Navbar({ theme = 'ink', hidden = false }) {
   return (
     <>
       <header
-        className={`${styles.nav} ${paperTheme ? styles['nav--paper'] : ''} ${hidden ? styles['nav--hidden'] : ''}`}
+        className={`${styles.nav} ${paperTheme ? styles['nav--paper'] : ''} ${hidden ? styles['nav--hidden'] : ''} ${solid && !paperTheme ? styles['nav--solid'] : ''}`}
       >
         <a
           className={styles.brand}

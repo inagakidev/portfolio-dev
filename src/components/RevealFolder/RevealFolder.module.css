@@ -1,0 +1,270 @@
+.root {
+  display: contents;
+}
+
+.copy {
+  grid-area: copy;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  max-width: 34ch;
+}
+
+.intro {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hint {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Palco da pasta: todas as posições em % para escalar junto com a largura. */
+.stage {
+  position: relative;
+  width: min(100%, 640px);
+  aspect-ratio: 640 / 560;
+  grid-area: stage;
+  align-self: center;
+  justify-self: end;
+}
+
+.tab,
+.back,
+.sheet,
+.front {
+  position: absolute;
+}
+
+.tab {
+  left: 29.5%;
+  top: 49.3%;
+  width: 18.8%;
+  height: 6%;
+  border-radius: 12px 12px 0 0;
+  background: var(--c-rose);
+}
+
+.back {
+  left: 28%;
+  top: 53.6%;
+  width: 53%;
+  height: 39%;
+  border-radius: 18px;
+  background: var(--c-rose);
+}
+
+.sheet {
+  left: 31.8%;
+  top: 56%;
+  width: 45.6%;
+  height: 14%;
+  border-radius: 8px;
+  background: linear-gradient(var(--c-paper), var(--c-blush));
+  transition: transform 0.5s var(--ease-out);
+}
+
+.root[data-state='open'] .sheet {
+  transform: translateY(-14%);
+}
+
+.front {
+  z-index: 3;
+  left: 26%;
+  top: 61.4%;
+  width: 57%;
+  height: 35%;
+  border: 0;
+  border-radius: 18px;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--c-red);
+  background: linear-gradient(160deg, var(--c-paper), var(--c-blush));
+  box-shadow: 0 30px 60px -24px rgba(60, 0, 12, 0.6);
+  cursor: pointer;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.front:hover {
+  transform: translateY(4px);
+}
+
+.front:focus-visible {
+  outline: 3px solid var(--c-paper);
+  outline-offset: 4px;
+}
+
+.front__jp {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+}
+
+.front__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.front__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.front__count {
+  color: var(--c-ink-soft);
+}
+
+/* Etiquetas. O Radix põe `hidden` quando fecha; aqui elas continuam
+   desenhadas e quem esconde é a opacidade + inert. */
+.papers,
+.papers[hidden] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.paper {
+  --x: 37.5%;
+  --y: 59%;
+  --r: 0deg;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  opacity: 0;
+  transform: rotate(0deg) scale(0.85);
+  transition:
+    left 0.7s cubic-bezier(0.34, 1.4, 0.5, 1),
+    top 0.7s cubic-bezier(0.34, 1.4, 0.5, 1),
+    transform 0.7s cubic-bezier(0.34, 1.4, 0.5, 1),
+    opacity 0.3s;
+  transition-delay: 0s;
+}
+
+.papers[data-state='open'] .paper {
+  left: var(--ox);
+  top: var(--oy);
+  opacity: 1;
+  transform: rotate(var(--r));
+  transition-delay: calc(var(--i) * 60ms);
+}
+
+.paper[data-entry='about'] {
+  --ox: 11%;
+  --oy: 26.8%;
+  --r: -7deg;
+}
+
+.paper[data-entry='dev'] {
+  --ox: 46.8%;
+  --oy: 19.6%;
+  --r: 6deg;
+}
+
+.paper[data-entry='marketing'] {
+  --ox: 1.6%;
+  --oy: 42.8%;
+  --r: 4deg;
+}
+
+.paper[data-entry='contact'] {
+  --ox: 54.7%;
+  --oy: 38.4%;
+  --r: -5deg;
+}
+
+.paper__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  white-space: nowrap;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  box-shadow: 0 16px 34px -14px rgba(60, 0, 12, 0.55);
+  transition:
+    box-shadow 0.3s,
+    transform 0.4s var(--ease-out);
+}
+
+.paper__link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -12px rgba(60, 0, 12, 0.65);
+}
+
+.paper__link:focus-visible {
+  outline: 3px solid var(--c-paper);
+  outline-offset: 4px;
+}
+
+.paper__num {
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--c-red);
+}
+
+.paper__label {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+}
+
+.paper__jp {
+  font-size: 0.95rem;
+  color: var(--c-red-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper,
+  .sheet,
+  .front {
+    transition: none;
+  }
+}
+
+/* Celular: a pasta vira uma lista de etiquetas, sem física. */
+@media (max-width: 720px) {
+  .stage {
+    aspect-ratio: auto;
+    width: 100%;
+  }
+
+  .tab,
+  .back,
+  .sheet,
+  .front {
+    display: none;
+  }
+
+  .papers,
+  .papers[hidden] {
+    position: static;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .paper,
+  .papers[data-state] .paper {
+    position: static;
+    opacity: 1;
+    transform: none;
+  }
+}
