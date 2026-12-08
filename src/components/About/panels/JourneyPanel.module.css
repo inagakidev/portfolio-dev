@@ -1,7 +1,6 @@
 /* Trajetória como barra de progresso.
    Cada etapa desenha o próprio marcador e o trilho até a próxima;
-   --fill diz quanto desse trilho já foi percorrido (1, 0.45 ou 0).
-   data-variant troca o desenho: steps (círculos), segments (barras) e dots (pontinhos). */
+   --fill diz quanto desse trilho já foi percorrido (1, 0.45 ou 0). */
 .journey {
   --m: 2.6rem;
   --gap: 1.6rem;
@@ -83,10 +82,6 @@
   background: var(--base);
 }
 
-.stop:last-child .bar {
-  display: none;
-}
-
 .fill {
   position: absolute;
   inset: 0;
@@ -128,15 +123,6 @@
 }
 
 /* ---------- Texto ---------- */
-.num {
-  display: none;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.7rem;
-  line-height: 1;
-  color: var(--c-red);
-}
-
 .title {
   font-family: var(--font-serif);
   font-weight: 600;
@@ -157,77 +143,9 @@
 }
 
 .title,
-.text,
-.num {
+.text {
   animation: rise 0.5s var(--ease-out) both;
   animation-delay: calc(var(--i) * 0.3s + 0.15s);
-}
-
-/* ---------- Variante: segmentos ---------- */
-.journey[data-variant='segments'] {
-  --m: 6px;
-}
-
-.journey[data-variant='segments'] .marker {
-  display: none;
-}
-
-.journey[data-variant='segments'] .bar {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  border-radius: 6px;
-}
-
-.journey[data-variant='segments'] .stop:last-child .bar {
-  display: block;
-}
-
-.journey[data-variant='segments'] .stop[data-status='current'] .fill {
-  background: linear-gradient(90deg, var(--c-red) 60%, color-mix(in srgb, var(--c-red) 55%, white));
-  background-size: 200% 100%;
-  animation:
-    grow 0.8s var(--ease-out) both calc(var(--i) * 0.3s + 0.25s),
-    shine 1.8s linear infinite;
-}
-
-.journey[data-variant='segments'] .now {
-  left: calc(var(--fill) * 100%);
-}
-
-.journey[data-variant='segments'] .num {
-  display: block;
-  margin-bottom: 0.6rem;
-}
-
-/* ---------- Variante: pontinhos ---------- */
-.journey[data-variant='dots'] {
-  --m: 14px;
-}
-
-.journey[data-variant='dots'] .check,
-.journey[data-variant='dots'] .marker__num {
-  display: none;
-}
-
-.journey[data-variant='dots'] .bar,
-.journey[data-variant='dots'] .fill {
-  top: calc(var(--m) / 2 - 3px);
-  height: 6px;
-  border-radius: 0;
-  background: radial-gradient(circle, var(--base) 2.5px, transparent 3px) left center / 13px 100%
-    repeat-x;
-}
-
-.journey[data-variant='dots'] .fill {
-  top: 0;
-  background-image: radial-gradient(circle, var(--c-red) 2.5px, transparent 3px);
-}
-
-.journey[data-variant='dots'] .num {
-  display: block;
-  margin-bottom: 0.6rem;
 }
 
 /* ---------- Animações ---------- */
@@ -267,15 +185,6 @@
   }
 }
 
-@keyframes shine {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
-  }
-}
-
 @keyframes tag {
   from {
     opacity: 0;
@@ -308,8 +217,7 @@
     margin: 0;
   }
 
-  .bar,
-  .journey[data-variant] .bar {
+  .bar {
     top: calc(var(--m) + 6px);
     bottom: calc(-1 * var(--gap) + 6px);
     left: calc(var(--m) / 2 - 1px);
@@ -323,33 +231,7 @@
     animation-name: growY;
   }
 
-  .journey[data-variant='segments'] .bar {
-    top: 0;
-    bottom: 0.3rem;
-    left: 0;
-    width: 6px;
-  }
-
-  .journey[data-variant='segments'] .stop[data-status='current'] .fill {
-    animation-name: growY, shine;
-  }
-
-  .journey[data-variant='dots'] .bar,
-  .journey[data-variant='dots'] .fill {
-    left: calc(var(--m) / 2 - 3px);
-    width: 6px;
-    height: auto;
-    background-position: center top;
-    background-size: 100% 13px;
-    background-repeat: repeat-y;
-  }
-
-  .journey[data-variant='dots'] .fill {
-    left: 0;
-  }
-
-  .now,
-  .journey[data-variant] .now {
+  .now {
     top: 0.1rem;
     bottom: auto;
     left: auto;

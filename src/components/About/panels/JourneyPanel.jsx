@@ -12,14 +12,13 @@ function statusOf(i) {
   return i === nowIndex ? 'current' : 'next';
 }
 
-export default function JourneyPanel({ variant = 'steps' }) {
+export default function JourneyPanel() {
   const { t } = useTranslation();
 
   return (
-    <ol className={styles.journey} data-variant={variant}>
+    <ol className={styles.journey}>
       {aboutJourney.map((id, i) => {
         const status = statusOf(i);
-        const number = String(i + 1).padStart(2, '0');
         return (
           <li
             key={id}
@@ -39,13 +38,12 @@ export default function JourneyPanel({ variant = 'steps' }) {
                 )}
               </span>
               {status === 'current' && <span className={styles.now}>{t('about.journeyNow')}</span>}
-              <span className={styles.bar}>
-                <span className={styles.fill} />
-              </span>
+              {i < aboutJourney.length - 1 && (
+                <span className={styles.bar}>
+                  <span className={styles.fill} />
+                </span>
+              )}
             </div>
-            <span className={styles.num} aria-hidden="true">
-              {number}
-            </span>
             <h3 className={styles.title}>{t(`about.journey.${id}.title`)}</h3>
             <p className={styles.text}>{t(`about.journey.${id}.text`)}</p>
           </li>
