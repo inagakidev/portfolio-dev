@@ -1,0 +1,294 @@
+.wrap {
+  position: relative;
+}
+
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: -0.4rem 0 1.4rem;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--c-red);
+  transform: rotate(-2deg);
+  transform-origin: 0 50%;
+}
+
+.hint svg {
+  width: 36px;
+  margin-top: 0.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Cartela de adesivos: 4 em cima, 3 embaixo, todos meio tortos. */
+.sheet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.9rem, 2vw, 1.4rem) clamp(0.8rem, 2vw, 1.6rem);
+  padding: 0.4rem 0 0.8rem;
+}
+
+.slot {
+  width: clamp(118px, 17%, 148px);
+  aspect-ratio: 1 / 1.05;
+  translate: 0 var(--shift);
+  /* "carimba" na tela em sequência e depois flutua devagar */
+  animation:
+    stamp 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both,
+    float 4.8s ease-in-out infinite;
+  animation-delay: calc(0.1s + var(--i) * 70ms), calc(var(--i) * -0.7s);
+}
+
+/* Para de flutuar enquanto a pessoa interage, para o alvo não fugir. */
+.slot:hover,
+.slot:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(calc(var(--r) + 14deg));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r));
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: rotate(var(--r)) translateY(0);
+  }
+  50% {
+    transform: rotate(calc(var(--r) * 0.6)) translateY(-5px);
+  }
+}
+
+.sticker {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 700px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+
+/* Vira no hover (mouse) e no clique/toque/teclado (aria-pressed). */
+@media (hover: hover) and (pointer: fine) {
+  .sticker:hover .inner {
+    transform: rotateY(180deg) scale(1.06);
+  }
+}
+
+.sticker[data-flipped] .inner {
+  transform: rotateY(180deg) scale(1.06);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.9rem;
+  border-radius: 22px;
+  /* borda branca grossa de adesivo recortado */
+  box-shadow:
+    0 0 0 5px #fffdf8,
+    0 0 0 6px var(--c-line),
+    6px 14px 18px -8px rgba(28, 22, 19, 0.35);
+  backface-visibility: hidden;
+}
+
+:global([data-theme='dark']) .face {
+  box-shadow:
+    0 0 0 5px #efe7df,
+    6px 14px 20px -8px rgba(0, 0, 0, 0.7);
+}
+
+.front {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.9), transparent 55%), var(--c-paper);
+  transition: box-shadow 0.4s ease;
+}
+
+:global([data-theme='dark']) .front {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.07), transparent 60%), var(--c-blush);
+}
+
+.sticker:hover .front,
+.sticker:focus-visible .front {
+  box-shadow:
+    0 0 0 5px #fffdf8,
+    0 0 0 6px var(--c-red),
+    10px 22px 26px -10px rgba(28, 22, 19, 0.4);
+}
+
+.icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--c-ink);
+  transition:
+    color 0.3s ease,
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.sticker:hover .icon {
+  color: var(--c-red);
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.name {
+  font-family: var(--font-condensed);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+
+.back {
+  gap: 0.45rem;
+  background: var(--c-red-fill);
+  color: var(--c-on-red);
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+:global([data-theme='dark']) .back {
+  background: #2a0f16;
+  color: var(--c-ink);
+}
+
+.back__name {
+  font-family: var(--font-condensed);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+:global([data-theme='dark']) .back__name {
+  color: var(--c-red);
+  opacity: 1;
+}
+
+.desc {
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  line-height: 1.2;
+}
+
+.sticker:focus-visible {
+  box-shadow: none;
+  outline: 2px solid var(--c-red);
+  outline-offset: 10px;
+  border-radius: 24px;
+}
+
+/* ---------- Faixa de nomes ---------- */
+.ribbon {
+  margin: 1.8rem -1rem 0.6rem;
+  overflow: hidden;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 10px 20px -14px rgba(28, 22, 19, 0.6);
+}
+
+:global([data-theme='dark']) .ribbon {
+  background: var(--c-red-fill);
+  color: #fff;
+}
+
+.ribbon__track {
+  display: flex;
+  width: max-content;
+  animation: ribbon 22s linear infinite;
+}
+
+.ribbon__group {
+  display: flex;
+}
+
+.ribbon__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.6rem 0 0.6rem 1.1rem;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ribbon__mark {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: var(--c-red);
+}
+
+:global([data-theme='dark']) .ribbon__mark {
+  color: #fff;
+  opacity: 0.7;
+}
+
+.ribbon:hover .ribbon__track {
+  animation-play-state: paused;
+}
+
+@keyframes ribbon {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .slot {
+    width: calc(50% - 1rem);
+    max-width: 150px;
+    aspect-ratio: 1;
+  }
+
+  .icon {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .desc {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    animation: none;
+    transform: rotate(var(--r));
+  }
+
+  .inner,
+  .ribbon__track {
+    transition: none;
+    animation: none;
+  }
+}

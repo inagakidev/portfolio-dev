@@ -92,7 +92,7 @@ const en = {
         cta: 'Take a look',
       },
     },
-    usedIn: 'used in',
+    skillsHint: 'hover or tap a sticker to flip it',
     skills: {
       html: 'Semantic, accessible structure.',
       css: 'Layout, typography, and motion.',
