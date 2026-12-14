@@ -60,6 +60,15 @@ npm run dev
 A CI (GitHub Actions) roda lint, formatação, testes e build em todo push na
 `front` e em todo pull request.
 
+## Projetos de marketing
+
+A aba Marketing de Projetos mostra uma pasta por marca (He4rt Conf, He4rt
+Pub e he4rt ink). Cada marca tem peças: carrosséis, que abrem no visualizador
+de slides, e o manual de identidade. Dados e textos (por idioma) ficam em
+`src/data/marketing.js`; as imagens, em `src/assets/marketing/<marca>/`, em
+WebP com 1080 px de largura, cada slide com uma versão `-thumb` de 360 px
+para miniaturas e para o leque da gaveta.
+
 ## Estrutura
 
 ```
