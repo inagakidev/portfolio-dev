@@ -7,6 +7,10 @@ import { useAnimation } from '../../hooks/useAnimation';
 import TokyoClock from '../Decorative/TokyoClock';
 import SectionHead from '../ui/SectionHead';
 import styles from './Contact.module.css';
+import { Postcard, BigEmail, Ema } from './variants/Variants';
+
+const VARIANT = new URLSearchParams(window.location.search).get('contact');
+const VARIANTS = { a: Postcard, b: BigEmail, c: Ema };
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -35,25 +39,32 @@ export default function Contact() {
           {t('contact.note')}
         </p>
 
-        <ul className={styles.links}>
-          {contactLinks.map((link, i) => (
-            <li key={link.id} data-anim="row">
-              <a
-                href={link.href}
-                target={link.href.startsWith('mailto') ? undefined : '_blank'}
-                rel="noreferrer"
-                className={styles.links__item}
-              >
-                <span className={styles.links__num}>{String(i + 1).padStart(2, '0')}</span>
-                <span className={styles.links__label}>{t(`contact.${link.id}`)}</span>
-                <span className={styles.links__value}>{link.value}</span>
-                <span className={styles.links__arrow} aria-hidden="true">
-                  <TbArrowUpRight />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {VARIANTS[VARIANT] ? (
+          (() => {
+            const V = VARIANTS[VARIANT];
+            return <V />;
+          })()
+        ) : (
+          <ul className={styles.links}>
+            {contactLinks.map((link, i) => (
+              <li key={link.id} data-anim="row">
+                <a
+                  href={link.href}
+                  target={link.href.startsWith('mailto') ? undefined : '_blank'}
+                  rel="noreferrer"
+                  className={styles.links__item}
+                >
+                  <span className={styles.links__num}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className={styles.links__label}>{t(`contact.${link.id}`)}</span>
+                  <span className={styles.links__value}>{link.value}</span>
+                  <span className={styles.links__arrow} aria-hidden="true">
+                    <TbArrowUpRight />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <footer className={styles.footer}>
