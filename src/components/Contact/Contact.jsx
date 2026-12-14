@@ -1,19 +1,60 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
-import { TbArrowUp, TbArrowUpRight } from 'react-icons/tb';
+import {
+  TbArrowUp,
+  TbArrowUpRight,
+  TbBrandGithub,
+  TbBrandInstagram,
+  TbBrandLinkedin,
+  TbCheck,
+  TbCopy,
+} from 'react-icons/tb';
 import { contactLinks, profile } from '../../data/profile';
 import { initContactAnimations } from '../../animations/sectionAnimations';
 import { useAnimation } from '../../hooks/useAnimation';
 import TokyoClock from '../Decorative/TokyoClock';
 import SectionHead from '../ui/SectionHead';
 import styles from './Contact.module.css';
-import { Postcard, BigEmail, Ema } from './variants/Variants';
 
-const VARIANT = new URLSearchParams(window.location.search).get('contact');
-const VARIANTS = { a: Postcard, b: BigEmail, c: Ema };
+const ICONS = { linkedin: TbBrandLinkedin, github: TbBrandGithub, instagram: TbBrandInstagram };
+const EMAIL = profile.socials.email;
+const socials = contactLinks.filter((link) => link.id !== 'email');
+const MARQUEE = Array.from({ length: 6 });
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function CopyEmail() {
+  const { t } = useTranslation();
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(null);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      return;
+    }
+    setCopied(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <button
+      type="button"
+      className={styles.copy}
+      data-copied={copied}
+      onClick={copy}
+      data-anim="row"
+    >
+      <span className={styles.copy__icon} key={String(copied)} aria-hidden="true">
+        {copied ? <TbCheck /> : <TbCopy />}
+      </span>
+      <span aria-live="polite">{copied ? t('contact.copied') : t('contact.copy')}</span>
+    </button>
+  );
 }
 
 export default function Contact() {
@@ -23,6 +64,16 @@ export default function Contact() {
 
   return (
     <section ref={ref} id="contact" className={`section ${styles.contact}`}>
+      <div className={styles.marquee} aria-hidden="true">
+        <div className={styles.marquee__track}>
+          {MARQUEE.map((_, i) => (
+            <span key={i} lang="ja">
+              連絡 <small>Contact</small>
+            </span>
+          ))}
+        </div>
+      </div>
+
       <div className={`section__inner ${styles.inner}`}>
         <SectionHead id="contact" />
 
@@ -39,32 +90,46 @@ export default function Contact() {
           {t('contact.note')}
         </p>
 
-        {VARIANTS[VARIANT] ? (
-          (() => {
-            const V = VARIANTS[VARIANT];
-            return <V />;
-          })()
-        ) : (
-          <ul className={styles.links}>
-            {contactLinks.map((link, i) => (
-              <li key={link.id} data-anim="row">
-                <a
-                  href={link.href}
-                  target={link.href.startsWith('mailto') ? undefined : '_blank'}
-                  rel="noreferrer"
-                  className={styles.links__item}
-                >
-                  <span className={styles.links__num}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className={styles.links__label}>{t(`contact.${link.id}`)}</span>
-                  <span className={styles.links__value}>{link.value}</span>
-                  <span className={styles.links__arrow} aria-hidden="true">
-                    <TbArrowUpRight />
-                  </span>
-                </a>
-              </li>
+        <p className={styles.status} data-anim="row">
+          <span className={styles.status__dot} aria-hidden="true" />
+          {t('contact.status')}
+        </p>
+
+        <a className={styles.mail} href={`mailto:${EMAIL}`} data-anim="mail">
+          <span className="visually-hidden">{t('contact.email')}: </span>
+          <span className={styles.mail__text} aria-hidden="true">
+            {[...EMAIL].map((char, i) => (
+              <span key={i} className={styles.mail__char} style={{ '--i': i }} data-char>
+                {char}
+              </span>
             ))}
+          </span>
+          <span className="visually-hidden">{EMAIL}</span>
+          <TbArrowUpRight className={styles.mail__arrow} aria-hidden="true" />
+        </a>
+
+        <div className={styles.actions}>
+          <CopyEmail />
+          <ul className={styles.socials} aria-label={t('contact.socialsAria')}>
+            {socials.map((link) => {
+              const Icon = ICONS[link.id];
+              return (
+                <li key={link.id} data-anim="row">
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.pill}
+                    aria-label={`${t(`contact.${link.id}`)} · ${link.value}`}
+                  >
+                    <Icon className={styles.pill__icon} aria-hidden="true" />
+                    {t(`contact.${link.id}`)}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
-        )}
+        </div>
       </div>
 
       <footer className={styles.footer}>

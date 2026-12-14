@@ -101,5 +101,19 @@ export const initAboutAnimations = withMotion((section) => {
 
 export const initContactAnimations = withMotion((section) => {
   revealHeadings(section);
-  revealRows(section, { y: 36, start: 'top 90%', delay: (i) => i * 0.08 });
+  revealRows(section, { y: 30, start: 'top 95%', delay: (i) => 0.2 + i * 0.08 });
+
+  // O e-mail sobe letra por letra, cada uma de dentro da própria linha.
+  const mail = section.querySelector('[data-anim="mail"]');
+  if (mail) {
+    gsap.from(mail.querySelectorAll('[data-char]'), {
+      yPercent: 110,
+      rotate: 8,
+      opacity: 0,
+      duration: 0.9,
+      ease: 'power4.out',
+      stagger: 0.025,
+      scrollTrigger: { trigger: mail, start: 'top 90%' },
+    });
+  }
 });

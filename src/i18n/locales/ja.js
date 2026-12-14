@@ -185,6 +185,10 @@ const ja = {
     instagram: 'Instagram',
     footerCopy: '© {{year}} アマンダ・イナガキ · 無断転載を禁じます',
     footerNote: '意図を持って作る',
+    status: '新しいご相談、受付中',
+    copy: 'メールをコピー',
+    copied: 'コピーしました!',
+    socialsAria: 'SNS',
     backToTop: 'トップへ戻る',
   },
 };
