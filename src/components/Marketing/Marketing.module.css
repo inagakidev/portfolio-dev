@@ -386,8 +386,11 @@
 
 .arrowBtn {
   flex: none;
+  display: grid;
+  place-items: center;
   width: 48px;
   height: 48px;
+  padding: 0;
   border-radius: 50%;
   border: 1.5px solid var(--c-ink);
   background: var(--c-paper);
@@ -396,7 +399,10 @@
   font-size: 1.1rem;
 }
 
+/* As folhas de trás saem ~16px pra direita: a seta da direita ganha o
+   mesmo respiro pra ficar à mesma distância do slide que a da esquerda. */
 .arrowBtn--solid {
+  margin-left: 16px;
   border-color: var(--c-red-fill);
   background: var(--c-red-fill);
   color: var(--c-on-red);
