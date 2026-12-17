@@ -33,11 +33,6 @@ export default function AboutFolder({ folder, index, opening, onOpen, ref }) {
       <span className={`${styles.paper} ${styles['paper--b']}`} aria-hidden="true" />
 
       <span className={styles.front}>
-        <span className={styles.chrome} aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
         <FolderArt name={illustration} className={styles.art} />
         <span className={styles.body}>
           <span id={`about-folder-${id}-title`} className={styles.title}>

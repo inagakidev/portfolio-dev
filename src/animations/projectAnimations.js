@@ -17,7 +17,6 @@ export function initProjectAnimations(container) {
     container.querySelectorAll('[data-project]').forEach((project) => {
       const title = project.querySelector('[data-anim="title"]');
       const num = project.querySelectorAll('[data-anim="num"]');
-      const ghost = project.querySelector('[data-anim="ghost"]');
       const image = project.querySelector('[data-anim="image"]');
       const panels = project.querySelectorAll('[data-anim="shoji-panel"]');
       const text = project.querySelector('[data-anim="text"]');
@@ -32,33 +31,26 @@ export function initProjectAnimations(container) {
         },
       });
 
-      tl.fromTo(title, { yPercent: 115 }, { yPercent: 0, duration: 1.05, ease: 'power4.out' })
+      tl.fromTo(title, { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: 'expo.out' })
         .fromTo(
           num,
-          { xPercent: 24, opacity: 0 },
-          { xPercent: 0, opacity: 1, duration: 0.9, stagger: 0.06 },
-          '-=0.7',
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.9, stagger: 0.06 },
+          '-=0.8',
         )
-        // O número grande é marca d'água: entra deslizando, mas fica clarinho.
-        .fromTo(
-          ghost,
-          { xPercent: 18, opacity: 0 },
-          { xPercent: 0, opacity: 0.1, duration: 1.1 },
-          '<',
-        )
-        .fromTo(image, { scale: 1.07 }, { scale: 1, duration: 1.1 }, '-=0.8')
+        .fromTo(image, { scale: 1.03 }, { scale: 1, duration: 1.4, ease: 'power2.out' }, '-=0.8')
         .fromTo(
           panels,
           { xPercent: 0 },
           {
             xPercent: (i) => (i === 0 ? -100 : 100),
-            duration: 0.95,
-            ease: 'power4.inOut',
-            stagger: 0.05,
+            duration: 1.25,
+            ease: 'expo.inOut',
+            stagger: 0.04,
           },
           '<',
         )
-        .fromTo(text, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85 }, '-=0.85');
+        .fromTo(text, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, '-=0.9');
     });
   });
 

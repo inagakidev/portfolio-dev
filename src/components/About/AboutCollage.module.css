@@ -2,18 +2,20 @@
    Luz única vindo do alto à esquerda: quanto mais à frente a peça,
    maior e mais deslocada a sombra. */
 .collage {
-  --shadow-back: drop-shadow(2px 4px 4px rgba(28, 22, 19, 0.14));
-  --shadow-mid: drop-shadow(5px 10px 10px rgba(28, 22, 19, 0.22));
-  --shadow-front: drop-shadow(8px 16px 14px rgba(28, 22, 19, 0.3));
+  /* Uma luz só, e só para o que é papel ou objeto na frente. A árvore e o
+     leque são desenho chapado: sombra neles os descolava do sol. */
+  --shadow-back: none;
+  --shadow-mid: drop-shadow(0 6px 8px rgba(28, 22, 19, 0.16));
+  --shadow-front: drop-shadow(0 10px 12px rgba(28, 22, 19, 0.22));
   position: relative;
   width: 100%;
   aspect-ratio: 440 / 540;
 }
 
 :global([data-theme='dark']) .collage {
-  --shadow-back: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5));
-  --shadow-mid: drop-shadow(5px 10px 12px rgba(0, 0, 0, 0.6));
-  --shadow-front: drop-shadow(8px 16px 18px rgba(0, 0, 0, 0.7));
+  --shadow-back: none;
+  --shadow-mid: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+  --shadow-front: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6));
 }
 
 .layer {
@@ -43,13 +45,14 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, var(--c-blush), var(--c-rose) 75%);
-  opacity: 0.9;
+  /* sol chapado, como o disco do hero: mesma forma, outra intensidade */
+  background: var(--c-rose);
+  opacity: 0.7;
 }
 
 :global([data-theme='dark']) .sun__disc {
-  background: var(--g-red);
-  opacity: 0.85;
+  background: #3a0f18;
+  opacity: 1;
 }
 
 .tree {
@@ -59,38 +62,6 @@
 }
 
 .tree__img {
-  filter: var(--shadow-back);
-}
-
-.sheet {
-  right: -9%;
-  top: 1%;
-  width: 60%;
-  height: 46%;
-}
-
-.sheet__paper {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background:
-    repeating-linear-gradient(transparent 0 13px, var(--c-line) 13px 14px), var(--c-blush);
-  clip-path: polygon(
-    0 4%,
-    10% 0,
-    22% 3%,
-    40% 0,
-    58% 4%,
-    76% 0,
-    100% 3%,
-    98% 100%,
-    80% 96%,
-    60% 100%,
-    38% 96%,
-    20% 100%,
-    2% 96%
-  );
-  transform: rotate(7deg);
   filter: var(--shadow-back);
 }
 
@@ -122,12 +93,9 @@
   /* papel de foto: continua claro nos dois temas */
   background: var(--c-polaroid);
   color: #1c1613;
-  box-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.06),
-    6px 14px 18px -8px rgba(28, 22, 19, 0.35),
-    14px 34px 50px -24px rgba(28, 22, 19, 0.45);
+  box-shadow: var(--shadow-paper);
   transform: rotate(3deg);
-  transition: transform 0.6s var(--ease-out);
+  transition: transform 0.9s var(--ease-soft);
 }
 
 .photo:hover .polaroid {
@@ -230,7 +198,7 @@
   letter-spacing: 0.32em;
   color: #1c1613;
   background: #fffdf8;
-  box-shadow: 3px 6px 8px -4px rgba(28, 22, 19, 0.35);
+  box-shadow: 0 4px 8px -4px rgba(28, 22, 19, 0.3);
   transform: rotate(-5deg);
 }
 

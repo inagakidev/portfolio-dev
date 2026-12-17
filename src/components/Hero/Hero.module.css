@@ -4,129 +4,133 @@
   background: var(--c-paper);
 }
 
-/* Coluna de texto à direita; a árvore com a foto ocupa a esquerda
-   (posicionada pelo CircleTransition). */
-.cover__kicker {
+/* ---------- texto ---------- */
+
+.kicker {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.8rem;
   white-space: nowrap;
-  margin-bottom: clamp(1.4rem, 3.5vh, 2.2rem);
+  color: var(--c-ink-soft);
+  margin-bottom: clamp(1.2rem, 3vh, 1.8rem);
 }
 
-.cover__kicker::before {
-  content: '';
-  width: 2.5rem;
-  height: 1.5px;
-  background: var(--c-red);
+.kicker :global(.jp) {
+  color: var(--c-ink);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
 }
 
-.cover__kicker :global(.jp) {
-  color: var(--c-red);
-  font-size: 0.85rem;
-}
-
+/* O nome é o elemento principal: uma família, dois pesos. Amanda em tinta,
+   Inagaki em itálico vermelho (a assinatura do site) e sem os kana empilhados
+   no meio, que quebravam a leitura do nome em quatro linhas. */
 .name {
   display: flex;
   flex-direction: column;
   font-family: var(--font-serif);
-  line-height: 0.95;
-  font-size: clamp(2.8rem, min(7.2vw, 11.5svh), 7.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  font-size: clamp(3rem, min(8vw, 12.5svh), 8.4rem);
 }
 
-.name__first,
-.name__last {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+.line {
+  display: block;
+  overflow: hidden;
+  /* o itálico passa um pouco da caixa: espaço para não cortar o "g" */
+  padding: 0 0.08em 0.12em 0;
+  margin-bottom: -0.12em;
 }
 
-.name__first {
-  font-weight: 600;
+.first,
+.last {
+  display: block;
+}
+
+.first {
+  font-weight: 500;
   color: var(--c-ink);
 }
 
-.name__last {
-  padding-left: 0.6em;
+.last {
+  padding-left: 0.55em;
   font-weight: 400;
   font-style: italic;
   color: var(--c-red);
 }
 
-.name__kana {
-  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: 0.6em;
-  color: var(--c-red);
+.kana {
+  margin-top: clamp(0.9rem, 2vh, 1.3rem);
+  padding-left: calc(0.55 * clamp(3rem, min(8vw, 12.5svh), 8.4rem));
+  font-size: 0.8rem;
+  letter-spacing: 0.42em;
+  color: var(--c-ink-soft);
 }
 
 .lead {
-  margin-top: clamp(1.6rem, 4.5vh, 2.6rem);
-  max-width: 34rem;
+  margin-top: clamp(1.8rem, 5vh, 3rem);
+  max-width: 30rem;
 }
 
-.lead__role {
+.role {
   font-family: var(--font-condensed);
   text-transform: uppercase;
-  letter-spacing: 0.32em;
-  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+  letter-spacing: var(--track);
+  font-size: 0.82rem;
   color: var(--c-ink);
 }
 
-.lead__intro {
-  margin-top: 0.9rem;
+.intro {
+  margin-top: 0.7rem;
   color: var(--c-ink-soft);
-  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
   font-weight: 300;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 .action {
-  margin-top: clamp(1.4rem, 4vh, 2.4rem);
+  margin-top: clamp(1.6rem, 4vh, 2.4rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.1rem;
+  gap: 1.2rem;
 }
 
-.action__meta {
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  gap: 0.6rem;
   font-family: var(--font-condensed);
   text-transform: uppercase;
-  letter-spacing: 0.24em;
-  font-size: 0.76rem;
+  letter-spacing: var(--track);
+  font-size: 0.72rem;
   color: var(--c-ink-soft);
 }
 
-.action__dot {
-  width: 8px;
-  height: 8px;
+/* Ponto de status: respira devagar, sem o halo que o fazia parecer um alerta. */
+.dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--c-red);
-  box-shadow: 0 0 0 4px rgba(188, 0, 45, 0.12);
-  animation: dot-pulse 2.2s var(--ease-io) infinite;
+  animation: breathe 3.2s ease-in-out infinite;
 }
 
-@keyframes dot-pulse {
+@keyframes breathe {
   0%,
   100% {
     opacity: 1;
-    transform: scale(1);
   }
   50% {
-    opacity: 0.45;
-    transform: scale(0.8);
+    opacity: 0.35;
   }
-}
-
-.action__cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
 }
 
 .vertical {
@@ -135,10 +139,10 @@
   top: 50%;
   transform: translateY(-50%);
   writing-mode: vertical-rl;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   letter-spacing: 0.6em;
-  color: var(--c-red);
-  opacity: 0.8;
+  color: var(--c-ink-soft);
+  opacity: 0.7;
 }
 
 .scrollHint {
@@ -148,26 +152,32 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+  color: var(--c-ink-soft);
 }
 
 .scrollHint__line {
-  width: 64px;
+  width: 56px;
   height: 1px;
-  background: var(--c-red);
+  background: currentColor;
   transform-origin: 0 50%;
-  animation: hint 2.2s var(--ease-io) infinite;
+  animation: hint 3.2s var(--ease-soft) infinite;
 }
 
 @keyframes hint {
   0% {
     transform: scaleX(0);
+    transform-origin: 0 50%;
   }
-  45% {
+  50% {
     transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+  50.01% {
+    transform-origin: 100% 50%;
   }
   100% {
-    transform: scaleX(1) translateX(10px);
-    opacity: 0.4;
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
   }
 }
 
@@ -176,25 +186,24 @@
     height: auto;
   }
 
-  .scrollHint__line {
+  .scrollHint__line,
+  .dot {
     animation: none;
-    transform: scaleX(1);
   }
 
-  .action__dot {
-    animation: none;
+  .scrollHint__line {
+    transform: scaleX(1);
   }
 }
 
 @media (max-width: 1100px), (max-height: 700px) {
-  .lead__intro {
+  .intro {
     display: none;
   }
 }
 
 @media (max-width: 1180px) {
-  .vertical,
-  .cover__kicker::before {
+  .vertical {
     display: none;
   }
 
@@ -209,32 +218,30 @@
   }
 }
 
-/* Celular e tablet em pé: árvore em cima, texto centralizado embaixo. */
 @media (max-width: 860px) {
-  .cover__kicker,
+  .kicker,
   .vertical,
   .scrollHint,
-  .action__meta {
+  .meta {
     display: none;
   }
 
   .name {
-    font-size: clamp(2.4rem, min(12vw, 6.5svh), 4.2rem);
+    font-size: clamp(2.8rem, min(15vw, 8svh), 4.6rem);
     align-items: center;
   }
 
-  .name__first,
-  .name__last {
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .name__last {
+  .last {
     padding-left: 0;
   }
 
+  .kana {
+    padding-left: 0;
+    text-align: center;
+  }
+
   .lead {
-    margin-top: 1.1rem;
+    margin-top: 1rem;
   }
 
   .action {
@@ -242,7 +249,7 @@
     align-items: center;
   }
 
-  .action__cta {
+  .cta {
     justify-content: center;
   }
 }

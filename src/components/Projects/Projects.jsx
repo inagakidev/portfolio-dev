@@ -23,10 +23,6 @@ function ProjectItem({ project, index }) {
       data-project
       id={project.id}
     >
-      <div className={styles.project__ghost} data-anim="ghost" aria-hidden="true">
-        {project.number}
-      </div>
-
       <header className={styles.project__head}>
         <p className={`eyebrow ${styles.project__eyebrow}`} data-anim="num">
           {t('projects.projectLabel', { num: project.number })}
@@ -41,6 +37,9 @@ function ProjectItem({ project, index }) {
         </div>
         <span className={`jp ${styles.project__jp}`} data-anim="num" aria-hidden="true">
           {project.jp}
+        </span>
+        <span className={styles.project__num} data-anim="num" aria-hidden="true">
+          {project.number}
         </span>
       </header>
 

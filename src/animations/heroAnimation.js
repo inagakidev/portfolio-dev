@@ -17,37 +17,34 @@ export function initHeroAnimation({
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    // Entrada em três tempos, sem elementos vindo de direções opostas:
+    // 1) a cena assenta (escala mínima, longa); 2) o nome sobe por trás da
+    // máscara da linha; 3) rótulos e textos chegam juntos, curtos.
+    const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
     intro
+      .fromTo(
+        scene.querySelectorAll('[data-scene-in]'),
+        { opacity: 0, scale: 0.985 },
+        { opacity: 1, scale: 1, duration: 1.8, stagger: 0.12, ease: 'power2.out' },
+        0,
+      )
+      .fromTo(
+        cover.querySelectorAll('[data-hero-line]'),
+        { yPercent: 105 },
+        { yPercent: 0, duration: 1.3, stagger: 0.12 },
+        0.25,
+      )
       .fromTo(
         cover.querySelectorAll('[data-hero-label]'),
         { opacity: 0 },
-        { opacity: 1, duration: 0.8, stagger: 0.07 },
-        0.15,
+        { opacity: 1, duration: 1, stagger: 0.05, ease: 'power1.out' },
+        0.6,
       )
       .fromTo(
-        cover.querySelectorAll('[data-hero-fade]'),
-        { yPercent: 26, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 1.15, stagger: 0.12 },
-        0.3,
-      )
-      .fromTo(
-        cover.querySelector('[data-hero-name="left"]'),
-        { x: -80 },
-        { x: 0, duration: 1.5 },
-        0.3,
-      )
-      .fromTo(
-        cover.querySelector('[data-hero-name="right"]'),
-        { x: 80 },
-        { x: 0, duration: 1.5 },
-        0.42,
-      )
-      .fromTo(
-        scene.querySelectorAll('[data-scene-in]'),
-        { opacity: 0, y: 28, scale: 0.97 },
-        { opacity: 1, y: 0, scale: 1, duration: 1.4, stagger: 0.18, ease: 'power3.out' },
-        0.1,
+        cover.querySelectorAll('[data-hero-fade]:not(h1)'),
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, stagger: 0.08 },
+        0.7,
       );
 
     // Na primeira visita a abertura cobre a tela: a entrada espera ela abrir.
