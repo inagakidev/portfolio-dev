@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { profile } from '../../data/profile';
 import FallingPetals from '../Decorative/FallingPetals';
 import CircleTransition from '../CircleTransition/CircleTransition';
+import { useMagnetic } from '../../hooks/useMagnetic';
 import styles from './Hero.module.css';
 
 // Mesma cena (ensō, foto no anel, pétalas, disco que vira capítulo) e mesmo
@@ -16,6 +17,8 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
     () => ({ onUpdate: onNavUpdate, onLeave: onNavLeave, onLeaveBack: onNavLeave }),
     [onNavUpdate, onNavLeave],
   );
+
+  useMagnetic(sectionRef);
 
   useEffect(() => {
     const query = window.matchMedia(
@@ -73,14 +76,18 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
 
         <div className={styles.action} data-hero-fade>
           <div className={styles.cta}>
-            <a href="#projects" className="btn btn--solid">
+            <a href="#projects" className="btn btn--solid" data-magnetic>
               <span className="btn__fill" />
-              {t('hero.viewWork')}
-              <TbArrowRight aria-hidden="true" />
+              <span className="btn__label" data-magnetic-inner>
+                {t('hero.viewWork')}
+                <TbArrowRight aria-hidden="true" />
+              </span>
             </a>
-            <a href="#contact" className="btn btn--outline">
+            <a href="#contact" className="btn btn--outline" data-magnetic>
               <span className="btn__fill" />
-              {t('hero.contact')}
+              <span className="btn__label" data-magnetic-inner>
+                {t('hero.contact')}
+              </span>
             </a>
           </div>
           <p className={styles.meta}>

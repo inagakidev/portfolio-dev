@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import {
   TbArrowUp,
@@ -12,6 +12,7 @@ import {
 import { contactLinks, profile } from '../../data/profile';
 import { initContactAnimations } from '../../animations/sectionAnimations';
 import { useAnimation } from '../../hooks/useAnimation';
+import { useMagnetic } from '../../hooks/useMagnetic';
 import TokyoClock from '../Decorative/TokyoClock';
 import SectionHead from '../ui/SectionHead';
 import styles from './Contact.module.css';
@@ -25,10 +26,27 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Copiar e-mail: o ícone gira para fora enquanto o check entra, a palavra
+// rola de "Copiar" para "Copiado" e a largura acompanha com uma mola.
 function CopyEmail() {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
+  const [widths, setWidths] = useState(null);
   const timer = useRef(null);
+  const copyRef = useRef(null);
+  const doneRef = useRef(null);
+  const label = t('contact.copy');
+  const done = t('contact.copied');
+
+  useLayoutEffect(() => {
+    const measure = () =>
+      setWidths({
+        copy: copyRef.current.getBoundingClientRect().width,
+        done: doneRef.current.getBoundingClientRect().width,
+      });
+    measure();
+    document.fonts?.ready.then(measure);
+  }, [label, done]);
 
   const copy = async () => {
     try {
@@ -38,7 +56,7 @@ function CopyEmail() {
     }
     setCopied(true);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 2000);
+    timer.current = setTimeout(() => setCopied(false), 2200);
   };
 
   return (
@@ -47,12 +65,31 @@ function CopyEmail() {
       className={styles.copy}
       data-copied={copied}
       onClick={copy}
+      aria-label={label}
       data-anim="row"
+      data-magnetic
     >
-      <span className={styles.copy__icon} key={String(copied)} aria-hidden="true">
-        {copied ? <TbCheck /> : <TbCopy />}
+      <span className={styles.copy__inner} data-magnetic-inner>
+        <span className={styles.copy__icons} aria-hidden="true">
+          <TbCopy className={styles.copy__iconCopy} />
+          <TbCheck className={styles.copy__iconDone} />
+        </span>
+        <span
+          className={styles.copy__words}
+          aria-hidden="true"
+          style={widths ? { width: `${copied ? widths.done : widths.copy}px` } : undefined}
+        >
+          <span ref={copyRef} className={styles.copy__word}>
+            {label}
+          </span>
+          <span ref={doneRef} className={styles.copy__word} data-done>
+            {done}
+          </span>
+        </span>
       </span>
-      <span aria-live="polite">{copied ? t('contact.copied') : t('contact.copy')}</span>
+      <span className="visually-hidden" aria-live="polite">
+        {copied ? done : ''}
+      </span>
     </button>
   );
 }
@@ -61,6 +98,7 @@ export default function Contact() {
   const { t } = useTranslation();
   const ref = useRef(null);
   useAnimation(ref, initContactAnimations);
+  useMagnetic(ref);
 
   return (
     <section ref={ref} id="contact" className={`section ${styles.contact}`}>

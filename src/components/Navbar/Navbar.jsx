@@ -41,6 +41,27 @@ function goTo(href) {
   }
 }
 
+// Rótulo do menu letra por letra: no hover cada letra gira para cima e a cópia
+// vermelha entra por baixo, da esquerda para a direita.
+function RollText({ text }) {
+  return (
+    <>
+      <span className="visually-hidden">{text}</span>
+      <span className={styles.roll} aria-hidden="true">
+        {[...text].map((char, i) => {
+          const c = char === ' ' ? '\u00A0' : char;
+          return (
+            <span key={i} className={styles.roll__char} style={{ '--i': i }}>
+              <span className={styles.roll__top}>{c}</span>
+              <span className={styles.roll__bottom}>{c}</span>
+            </span>
+          );
+        })}
+      </span>
+    </>
+  );
+}
+
 export default function Navbar({ theme = 'ink', hidden = false, solid = false }) {
   const { t } = useTranslation();
   const { theme: colorTheme, toggleTheme } = useTheme();
@@ -321,7 +342,7 @@ export default function Navbar({ theme = 'ink', hidden = false, solid = false })
                     onClick={navigate(href)}
                   >
                     <span className={styles.link__label} data-menu-label>
-                      {t(labelKey)}
+                      <RollText text={t(labelKey)} />
                     </span>
                     <span className={styles.link__num} data-menu-fade>
                       {number}

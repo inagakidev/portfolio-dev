@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { profile } from '../../data/profile';
 import { useGithubContributions } from '../../hooks/useGithubContributions';
 import { monthLabels, parseDay, streaks, toWeeks, weekdayLabels } from '../../utils/contributions';
+import Odometer from '../ui/Odometer';
 import styles from './GithubContributions.module.css';
 
 const user = profile.socials.github.split('/').filter(Boolean).pop();
@@ -74,7 +75,7 @@ export default function GithubContributions() {
             <h3 id="github-title" className={styles.title}>
               {ready ? (
                 <>
-                  <span className={styles.total}>{total.toLocaleString(lang)}</span>
+                  <Odometer className={styles.total} value={total} locale={lang} />
                   <span className={styles.totalLabel}>{t('about.github.countLabel')}</span>
                 </>
               ) : (

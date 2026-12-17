@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
 import { useTranslation, Trans } from 'react-i18next';
 import { TbArrowUpRight } from 'react-icons/tb';
@@ -157,6 +157,46 @@ function useTabFromHash(sectionRef) {
   return [tab, setTab];
 }
 
+// Fita vermelha no topo da aba ativa. Ao trocar de aba ela estica: a borda
+// que vai na frente corre rápido e a de trás vem devagar, e então assenta.
+function TabRibbon({ tab }) {
+  const ref = useRef(null);
+  const [box, setBox] = useState(null);
+
+  useLayoutEffect(() => {
+    // a lista de abas é o pai da fita (o ref do pai ainda não existe aqui)
+    const list = ref.current?.parentElement;
+    if (!list) return undefined;
+    const place = () => {
+      const active = list.querySelector('[role="tab"][data-state="active"]');
+      if (!active) return;
+      const left = active.offsetLeft;
+      const right = list.clientWidth - left - active.offsetWidth;
+      setBox((prev) => ({
+        left,
+        right,
+        dir: prev && left !== prev.left ? (left > prev.left ? 'right' : 'left') : prev?.dir,
+      }));
+    };
+    place();
+    // remede quando a lista ou qualquer aba muda de tamanho (fonte carregando, idioma)
+    const ro = new ResizeObserver(place);
+    ro.observe(list);
+    list.querySelectorAll('[role="tab"]').forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, [tab]);
+
+  return (
+    <span
+      ref={ref}
+      className={styles.ribbon}
+      data-dir={box?.dir}
+      style={box ? { left: box.left, right: box.right } : { opacity: 0 }}
+      aria-hidden="true"
+    />
+  );
+}
+
 export default function Projects() {
   const { t } = useTranslation();
   const ref = useRef(null);
@@ -191,6 +231,7 @@ export default function Projects() {
 
         <Tabs.Root value={tab} onValueChange={setTab}>
           <Tabs.List className={styles.tabs} aria-label={t('projects.tabsAria')}>
+            <TabRibbon tab={tab} />
             {TABS.map(({ id, jp }) => (
               <Tabs.Trigger key={id} value={id} className={styles.tab} data-tab={id}>
                 <span className="jp" lang="ja" aria-hidden="true">

@@ -280,6 +280,12 @@ ol {
   z-index: -1;
 }
 
+.btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
 .btn:hover .btn__fill {
   transform: scaleY(1);
 }
