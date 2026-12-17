@@ -1,0 +1,90 @@
+.wrap {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--c-red);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.paren {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--c-red);
+}
+
+.paren:first-child {
+  margin-right: 0.06em;
+}
+
+.paren:last-child {
+  margin-left: 0.08em;
+}
+
+/* a: decodificação por katakana */
+.decode {
+  display: inline-block;
+  min-width: 1ch;
+  padding-right: 0.06em;
+}
+
+.kana {
+  display: inline-block;
+  width: 0.52em;
+  font-size: 0.62em;
+  font-style: normal;
+  text-align: center;
+  opacity: 0.75;
+}
+
+/* b: rolagem vertical com largura acompanhando. A palavra medida fica no
+   fluxo (invisível) e segura a linha de base e a altura. */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.16em 0.2em 0;
+  margin-bottom: -0.2em;
+  transition: width 0.7s var(--ease-soft);
+}
+
+.measure {
+  display: inline-block;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.out,
+.in,
+.still {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.out {
+  animation: rollOut 0.7s var(--ease-soft) forwards;
+}
+
+.in {
+  animation: rollIn 0.7s var(--ease-soft) backwards;
+}
+
+@keyframes rollOut {
+  to {
+    translate: 0 -110%;
+    opacity: 0;
+  }
+}
+
+@keyframes rollIn {
+  from {
+    translate: 0 110%;
+    opacity: 0;
+  }
+}
+
+/* kanji não tem itálico de verdade: em japonês a palavra fica reta */
+.wrap:lang(ja) {
+  font-style: normal;
+}

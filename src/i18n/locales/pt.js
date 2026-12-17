@@ -25,6 +25,10 @@ const pt = {
     contact: 'Contato',
   },
   hero: {
+    mottoBefore: 'Interfaces com',
+    mottoAfter: '',
+    mottoWords: ['movimento', 'detalhe', 'intenção', 'tipografia', 'cuidado'],
+    mottoSr: 'Interfaces com movimento, detalhe, intenção, tipografia e cuidado.',
     coverAria: 'Capa',
     kicker: 'Portfólio · {{year}}',
     available: 'Disponível para trabalho',

@@ -4,13 +4,18 @@ import { useTranslation } from 'react-i18next';
 import { profile } from '../../data/profile';
 import FallingPetals from '../Decorative/FallingPetals';
 import CircleTransition from '../CircleTransition/CircleTransition';
+import MorphWord from './MorphWord';
 import styles from './Hero.module.css';
+
+// POC: ?word=b troca a decodificação por katakana (a) pela rolagem vertical.
+const WORD_VARIANT = new URLSearchParams(window.location.search).get('word') === 'b' ? 'b' : 'a';
 
 // Mesma cena (ensō, foto no anel, pétalas, disco que vira capítulo) e mesmo
 // texto. O que muda é a hierarquia: o nome manda, o resto se agrupa em dois
 // blocos, e o vermelho fica para o sobrenome, o disco e o botão principal.
 export default function Hero({ onNavUpdate, onNavLeave }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const words = t('hero.mottoWords', { returnObjects: true });
   const sectionRef = useRef(null);
   const nav = useMemo(
     () => ({ onUpdate: onNavUpdate, onLeave: onNavLeave, onLeaveBack: onNavLeave }),
@@ -67,6 +72,15 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
         </p>
 
         <div className={styles.lead} data-hero-fade>
+          <p className={styles.motto}>
+            <span className="visually-hidden">{t('hero.mottoSr')}</span>
+            <span aria-hidden="true">
+              {t('hero.mottoBefore')}
+              {t('hero.mottoBefore') ? ' ' : null}
+              <MorphWord key={i18n.language} words={words} variant={WORD_VARIANT} />
+              {t('hero.mottoAfter')}
+            </span>
+          </p>
           <p className={styles.role}>{t('hero.role')}</p>
           <p className={styles.intro}>{t('hero.intro')}</p>
         </div>

@@ -25,6 +25,10 @@ const en = {
     contact: 'Contact',
   },
   hero: {
+    mottoBefore: 'Interfaces with',
+    mottoAfter: '',
+    mottoWords: ['motion', 'detail', 'intent', 'typography', 'care'],
+    mottoSr: 'Interfaces with motion, detail, intent, typography and care.',
     coverAria: 'Cover',
     kicker: 'Portfolio · {{year}}',
     available: 'Available for work',

@@ -71,6 +71,16 @@
   max-width: 30rem;
 }
 
+.motto {
+  margin-bottom: 1rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 2.3vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--c-ink);
+}
+
 .role {
   font-family: var(--font-condensed);
   text-transform: uppercase;
