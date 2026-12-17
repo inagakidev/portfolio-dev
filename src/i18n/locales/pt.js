@@ -8,15 +8,12 @@ const pt = {
     skipToContent: 'Pular para o conteúdo',
     loading: 'Carregando…',
     menu: 'Menu',
-    menuOpen: 'Abrir menu',
-    menuClose: 'Fechar menu',
+    menuClose: 'Fechar',
     darkTheme: 'Tema escuro',
-    backToTop: 'Voltar ao topo',
   },
   nav: {
-    close: 'Fechar',
+    stack: 'Stack',
     index: 'Índice',
-    here: 'você está aqui',
     socials: 'Redes',
     langLabel: 'Idioma',
     navigation: 'Navegação',
@@ -25,6 +22,8 @@ const pt = {
     contact: 'Contato',
   },
   hero: {
+    statement: '<b>Design, estratégia e código</b> — no mesmo traço.',
+    pillars: 'Design / Estratégia / Desenvolvimento',
     coverAria: 'Capa',
     kicker: 'Portfólio · {{year}}',
     available: 'Disponível para trabalho',
@@ -34,62 +33,28 @@ const pt = {
       'Comecei querendo fazer design gráfico, descobri que código podia ir além. Hoje construo interfaces onde criatividade e técnica se encontram.',
     viewWork: 'Projetos',
     contact: 'Falar comigo',
-    scroll: 'Role',
-  },
-  reveal: {
-    label: 'O Portfólio',
-    title: 'PROJETOS',
-    titleEm: 'SELECIONADOS',
-    intro: 'Tudo que eu sou cabe numa pasta. Abre ela e escolhe por onde começar.',
-    hintOpen: 'Clique na pasta',
-    hintClose: 'Clique na pasta pra fechar',
-    folder: 'Portfólio',
-    folderCount: '4 capítulos',
-    close: 'Fechar índice',
-    indexAria: 'Índice do portfólio',
-    scroll: 'Role para explorar',
-  },
-  index: {
-    dev: 'Desenvolvimento',
-    marketing: 'Marketing',
   },
   about: {
+    illustration: 'Ensō e sakura — ilustração da Amanda',
+    illustrationAlt:
+      'Ilustração de um ensō com galho de sakura, montanhas e um torii, feita pela Amanda',
     eyebrow: 'Sobre',
     h1a: 'Criando interfaces',
     h1b: 'que fazem <em>sentido</em>.',
     intro:
       'Sou desenvolvedora front-end e vejo o <b>design</b> e o <b>código</b> como aliados para criar experiências intuitivas, acessíveis e criativas.',
-    hint: 'vamos explorar?',
-    me: 'essa sou eu!',
-    caption: 'Amanda',
     portraitAlt: 'Retrato de Amanda Inagaki',
-    foldersAria: 'Pastas sobre mim',
-    close: 'Fechar',
-    folderLabel: 'Pasta {{number}}',
     folders: {
-      skills: {
-        title: 'Minhas Skills',
-        short: 'Skills',
-        desc: 'Tecnologias e ferramentas que utilizo.',
-        cta: 'Explorar',
-      },
       journey: {
         title: 'Minha Trajetória',
-        short: 'Trajetória',
-        desc: 'Experiências, aprendizados e próximos capítulos.',
-        cta: 'Ver mais',
       },
       process: {
         title: 'Meu Processo',
-        short: 'Processo',
         desc: 'Como penso, planejo e transformo ideias em projetos.',
-        cta: 'Conhecer',
       },
       studying: {
         title: 'Atualmente Estudando',
-        short: 'Estudando',
         desc: 'Meus estudos e tecnologias que estou explorando.',
-        cta: 'Descobrir',
       },
     },
     journeyNow: 'agora',
@@ -106,7 +71,10 @@ const pt = {
         title: 'Aprendizados e projetos',
         text: 'Estudos e projetos, um problema de cada vez.',
       },
-      next: { title: 'Próximo capítulo', text: 'Ainda sendo escrito.' },
+      next: {
+        title: 'Próximo capítulo',
+        text: 'Ainda sendo escrito.',
+      },
     },
     process: {
       understand: 'Entender o problema',
@@ -117,13 +85,22 @@ const pt = {
     },
     processNote: 'e o ciclo recomeça',
     studying: {
-      product: { name: 'Produto', text: 'Descoberta, priorização e o porquê de cada entrega.' },
-      ux: { name: 'UX', text: 'Pesquisa, fluxos e interfaces que fazem sentido.' },
+      product: {
+        name: 'Produto',
+        text: 'Descoberta, priorização e o porquê de cada entrega.',
+      },
+      ux: {
+        name: 'UX',
+        text: 'Pesquisa, fluxos e interfaces que fazem sentido.',
+      },
       agents: {
         name: 'Agentes de IA',
         text: 'Como criar e orquestrar agentes que resolvem tarefas.',
       },
-      php: { name: 'PHP', text: 'A base do back-end na web.' },
+      php: {
+        name: 'PHP',
+        text: 'A base do back-end na web.',
+      },
     },
     studyingMore: '+ outros assuntos em exploração',
     github: {
@@ -139,22 +116,35 @@ const pt = {
       more: 'Mais',
     },
   },
+  stack: {
+    eyebrow: 'Stack',
+    h2a: 'Ferramentas',
+    h2b: 'do <em>ofício</em>.',
+    intro:
+      'Tecnologias e ferramentas que utilizo, organizadas pelo papel que cada uma cumpre no projeto.',
+    groups: {
+      web: 'Base da web',
+      interface: 'Interface e movimento',
+      backend: 'Back-end e dados',
+      workflow: 'Fluxo de trabalho',
+    },
+  },
   projects: {
+    spec: {
+      type: 'Tipo',
+      stack: 'Stack',
+      year: 'Ano',
+    },
     eyebrow: 'Projetos',
     h1a: 'Projetos',
     h1b: '<em>selecionados</em>',
     intro:
       'Uma seleção do que já construí. Cada projeto resolve um problema específico com atenção ao detalhe e à experiência final.',
-    projectLabel: 'Projeto — {{num}}',
-    tabsAria: 'Tipo de projeto',
-    tabs: {
-      dev: 'Desenvolvimento',
-      marketing: 'Marketing',
-    },
     marketing: {
+      title: 'Fora do código',
+      kicker: 'Marketing · Comunidade He4rt',
       intro:
-        'Uma pasta por marca, todas feitas como contribuição pra comunidade He4rt. Clica numa pasta pra espalhar as peças.',
-      drawerAria: 'Marcas',
+        'Peças feitas como contribuição pra comunidade He4rt, da copy à identidade visual. Clica numa marca pra ver as peças.',
       openProject: 'Ver peças',
       close: 'Fechar',
       prev: 'Slide anterior',
@@ -175,9 +165,7 @@ const pt = {
       manualHint: 'Role dentro do quadro pra ver o manual inteiro.',
     },
     techsAria: 'Tecnologias utilizadas',
-    imageAlt: 'Prévia do projeto {{title}}',
     visit: 'Ver ao vivo',
-    github: 'Código',
     list: {
       'mr-beagles': {
         category: 'Front-end · Pet Shop',
@@ -201,7 +189,6 @@ const pt = {
     github: 'GitHub',
     instagram: 'Instagram',
     footerCopy: '© {{year}} Amanda Inagaki · Todos os direitos reservados',
-    footerNote: 'Feito com intenção',
     status: 'Aberta a novas conversas',
     copy: 'Copiar e-mail',
     copied: 'Copiado!',

@@ -1,8 +1,7 @@
 /* Calendário de contribuições do GitHub no estilo do site:
-   quadradinhos em tons de vermelho em vez do verde, num cartão de papel. */
+   quadradinhos em tons de tinta, como uma página de registro. */
 .github {
   position: relative;
-  margin-top: clamp(3.5rem, 8vh, 5.5rem);
 }
 
 .head {
@@ -16,29 +15,28 @@
 .kanji {
   display: grid;
   place-items: center;
-  width: 3.4rem;
-  height: 3.4rem;
-  border-radius: 14px;
-  background: var(--c-blush);
-  color: var(--c-red);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 2px;
+  background: var(--c-red);
+  color: var(--c-on-red);
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.9rem;
-  rotate: -4deg;
+  font-size: 1.2rem;
 }
 
 .eyebrow {
   font-family: var(--font-condensed);
   font-size: 0.75rem;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--c-red);
+  color: var(--c-ink-soft);
 }
 
 .title {
   margin-top: 0.2rem;
   font-family: var(--font-serif);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.3rem, 2.4vw, 1.8rem);
   line-height: 1.2;
 }
@@ -51,9 +49,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.55em 1.1em;
-  border: 1.5px solid var(--c-ink);
-  border-radius: 999px;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--c-ink);
+  border-radius: 0;
   color: var(--c-ink);
   font-family: var(--font-condensed);
   font-size: 0.85rem;
@@ -76,9 +75,8 @@
 }
 
 .link:hover {
-  background: var(--c-red-fill);
-  border-color: var(--c-red-fill);
-  color: var(--c-on-red);
+  color: var(--c-red);
+  border-color: var(--c-red);
 }
 
 .link:hover svg {
@@ -92,16 +90,15 @@
 }
 
 .card {
-  padding: clamp(1rem, 2.6vw, 1.8rem) clamp(1rem, 2.6vw, 1.8rem) 1.1rem;
-  border: 1px solid var(--c-line);
-  border-radius: 18px;
-  background: var(--c-paper);
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--c-red) 16%, transparent);
+  padding: var(--s3) 0 0;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .scroll {
   overflow-x: auto;
-  border-radius: 6px;
   scrollbar-width: thin;
 }
 
@@ -141,24 +138,24 @@
   display: block;
   aspect-ratio: 1;
   min-width: 10px;
-  border-radius: 3px;
+  border-radius: 1px;
   background: color-mix(in srgb, var(--c-ink) 7%, transparent);
 }
 
 .cell[data-level='1'] {
-  background: color-mix(in srgb, var(--c-red) 28%, transparent);
+  background: color-mix(in srgb, var(--c-ink) 22%, transparent);
 }
 
 .cell[data-level='2'] {
-  background: color-mix(in srgb, var(--c-red) 50%, transparent);
+  background: color-mix(in srgb, var(--c-ink) 42%, transparent);
 }
 
 .cell[data-level='3'] {
-  background: color-mix(in srgb, var(--c-red) 76%, transparent);
+  background: color-mix(in srgb, var(--c-ink) 68%, transparent);
 }
 
 .cell[data-level='4'] {
-  background: var(--c-red);
+  background: var(--c-ink);
 }
 
 /* Carregando: o ano vazio respira devagar. */
@@ -209,7 +206,7 @@
   z-index: 5;
   translate: -50% calc(-100% - 8px);
   padding: 0.35em 0.75em;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--c-ink);
   color: var(--c-paper);
   font-family: var(--font-condensed);
@@ -230,9 +227,8 @@
 }
 
 .error {
-  padding: 1.4rem;
-  border: 1px dashed var(--c-line);
-  border-radius: 18px;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--c-line);
   color: var(--c-ink-soft);
 }
 

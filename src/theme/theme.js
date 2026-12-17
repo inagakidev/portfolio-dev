@@ -2,7 +2,7 @@
 // primeira pintura (sem "piscar"); daqui em diante quem manda é o useTheme.
 export const THEMES = ['light', 'dark'];
 export const THEME_STORAGE_KEY = 'theme';
-export const THEME_COLORS = { light: '#ffffff', dark: '#0e0b0b' };
+export const THEME_COLORS = { light: '#f3efe7', dark: '#12110f' };
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 

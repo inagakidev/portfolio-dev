@@ -1,28 +1,21 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { TbArrowRight } from 'react-icons/tb';
-import { useTranslation } from 'react-i18next';
+import { useEffect, useRef } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import { TbArrowDown, TbArrowRight } from 'react-icons/tb';
 import { profile } from '../../data/profile';
-import CircleTransition from '../CircleTransition/CircleTransition';
-import FallingPetals from '../Decorative/FallingPetals';
+import { initHeroReveal } from '../../animations/reveal';
+import { useAnimation } from '../../hooks/useAnimation';
+import ResponsiveImage from '../ui/ResponsiveImage';
 import styles from './Hero.module.css';
 
-export default function Hero({ onNavUpdate, onNavLeave }) {
-  const { t } = useTranslation();
-  const sectionRef = useRef(null);
-  const nav = useMemo(
-    () => ({ onUpdate: onNavUpdate, onLeave: onNavLeave, onLeaveBack: onNavLeave }),
-    [onNavUpdate, onNavLeave],
-  );
-
-  // A cena acompanha o mouse em camadas: a árvore com o anel anda pra um lado
-  // e a foto, dentro do anel, pro outro. Só com mouse e sem reduzir movimento;
-  // o CSS lê --mx/--my (de -1 a 1) em CircleTransition.module.css.
+// Retrato e sol se afastam um do outro conforme o mouse (só com mouse fino e
+// sem redução de movimento). O CSS lê --mx/--my, de -1 a 1.
+function usePointerDepth(ref) {
   useEffect(() => {
     const query = window.matchMedia(
       '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
     );
     if (!query.matches) return undefined;
-    const el = sectionRef.current;
+    const el = ref.current;
     let frame = 0;
     const move = (event) => {
       cancelAnimationFrame(frame);
@@ -36,69 +29,93 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
       cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', move);
     };
-  }, []);
+  }, [ref]);
+}
+
+export default function Hero() {
+  const { t } = useTranslation();
+  const ref = useRef(null);
+  useAnimation(ref, initHeroReveal);
+  usePointerDepth(ref);
 
   return (
-    <section ref={sectionRef} id="top" className={styles.hero} aria-label={t('hero.coverAria')}>
-      <CircleTransition sectionRef={sectionRef} nav={nav}>
-        <FallingPetals />
-
-        <p className={`eyebrow ${styles.cover__kicker}`} data-hero-label>
-          <span className="jp" lang="ja">
-            {profile.roleJp}
+    <section ref={ref} id="top" className={styles.hero} aria-label={t('hero.coverAria')}>
+      <div className={`wrap grid ${styles.spread}`}>
+        <figure className={styles.plate} data-hero="plate">
+          {/* Caixa com a proporção da foto (2:3), apoiada embaixo: o sol fica
+              sempre atrás da cabeça, qualquer que seja o tamanho do quadro. */}
+          <span className={styles.stage}>
+            <span className={styles.box}>
+              <span className={styles.sunDepth} aria-hidden="true">
+                <span className={styles.sun} data-hero="sun" />
+              </span>
+              <span className={styles.portraitDepth}>
+                <span className={styles.portrait} data-hero="portrait">
+                  <ResponsiveImage
+                    image={profile.portrait}
+                    alt={t('about.portraitAlt')}
+                    className={styles.portrait__img}
+                    sizes="(max-width: 900px) 92vw, 40vw"
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                </span>
+              </span>
+            </span>
           </span>
-          {t('hero.kicker', { year: profile.year })}
+          <figcaption className={styles.plate__caption}>
+            <span className="label label--ink">{t('hero.location')}</span>
+            <span className="label label--ink">{profile.year}</span>
+          </figcaption>
+        </figure>
+
+        <p className={`jp ${styles.tate}`} lang="ja" aria-hidden="true" data-hero="fade">
+          {profile.kana.first}・{profile.kana.last}
+          <span>{profile.roleJp}</span>
         </p>
 
-        <h1 className={styles.name}>
-          <span className={styles.name__first} data-hero-fade data-hero-name="left">
-            <span className={`jp ${styles.name__kana}`} lang="ja" aria-hidden="true">
-              {profile.kana.first}
-            </span>
-            {profile.name.first}{' '}
-          </span>
-          <span className={styles.name__last} data-hero-fade data-hero-name="right">
-            {profile.name.last}
-            <span className={`jp ${styles.name__kana}`} lang="ja" aria-hidden="true">
-              {profile.kana.last}
-            </span>
-          </span>
-        </h1>
-
-        <div className={styles.lead} data-hero-fade>
-          <p className={styles.lead__role}>{t('hero.role')}</p>
-          <p className={styles.lead__intro}>{t('hero.intro')}</p>
+        <div className={styles.index} data-hero="rule">
+          <span className="label label--ink">{t('hero.kicker', { year: profile.year })}</span>
+          <span className="label">{t('hero.pillars')}</span>
         </div>
 
-        <div className={styles.action} data-hero-fade>
-          <p className={styles.action__meta}>
-            <span className={styles.action__dot} aria-hidden="true" />
-            {t('hero.available')}
-            <span aria-hidden="true">·</span>
-            {t('hero.location')}
+        <div className={styles.title}>
+          <h1 className={`display ${styles.name}`} data-hero="name">
+            <span className="line-mask">
+              <span>{profile.name.first}</span>
+            </span>
+            <span className="line-mask">
+              <span>{profile.name.last}</span>
+            </span>
+          </h1>
+          <p className={`lead ${styles.statement}`} data-hero="fade">
+            <Trans i18nKey="hero.statement" components={{ b: <b /> }} />
           </p>
-          <div className={styles.action__cta}>
-            <a href="#projects" className="btn btn--solid">
-              <span className="btn__fill" />
+        </div>
+
+        <div className={styles.foot}>
+          <p className={styles.intro} data-hero="fade">
+            {t('hero.intro')}
+          </p>
+          <ul className={styles.facts} data-hero="fade">
+            <li className="label label--ink">{t('hero.role')}</li>
+            <li className="label">
+              <span className="status-dot" aria-hidden="true" />
+              {t('hero.available')}
+            </li>
+          </ul>
+          <div className={styles.cta} data-hero="fade">
+            <a href="#projects" className="link">
               {t('hero.viewWork')}
-              <TbArrowRight aria-hidden="true" />
+              <TbArrowDown aria-hidden="true" />
             </a>
-            <a href="#contact" className="btn btn--outline">
-              <span className="btn__fill" />
+            <a href="#contact" className="link">
               {t('hero.contact')}
+              <TbArrowRight aria-hidden="true" />
             </a>
           </div>
         </div>
-
-        <p className={`jp ${styles.vertical}`} lang="ja" aria-hidden="true" data-hero-label>
-          私はアマンダです
-        </p>
-
-        <div className={styles.scrollHint} data-hero-label>
-          <span className="eyebrow">{t('hero.scroll')}</span>
-          <span className={styles.scrollHint__line} aria-hidden="true" />
-        </div>
-      </CircleTransition>
+      </div>
     </section>
   );
 }

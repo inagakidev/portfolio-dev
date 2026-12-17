@@ -10,11 +10,13 @@
   top: 0;
   bottom: 0;
   width: 50%;
-  background: var(--c-surface-red);
+  background: var(--paper-2);
 }
 
+/* Duas folhas de papel que se abrem como um shōji; o fio marca a junta. */
 .panelLeft {
   left: 0;
+  box-shadow: inset -1px 0 0 var(--line);
 }
 
 .panelRight {
@@ -26,9 +28,9 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: var(--c-on-red);
-  font-size: clamp(4rem, 20vw, 12rem);
-  font-weight: 600;
+  color: var(--ink);
+  font-size: clamp(4rem, 18vw, 10rem);
+  font-weight: 500;
   line-height: 1;
 }
 

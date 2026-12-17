@@ -42,6 +42,7 @@ const TOOLS_WITH_MASCOT = t(
 export const marketingBrands = [
   {
     id: 'he4rt-conf',
+    poster: 'grade', // peça que vira a capa na estante de Projetos
     file: 'he4rt_conf',
     jp: '会議',
     tone: { bg: '#7028e8', fg: '#fff4df' },
@@ -137,6 +138,7 @@ export const marketingBrands = [
   },
   {
     id: 'he4rt-pub',
+    poster: 'anuncio', // peça que vira a capa na estante de Projetos
     file: 'he4rt_pub',
     jp: '酒場',
     tone: { bg: '#141210', fg: '#f6c744' },
@@ -204,6 +206,7 @@ export const marketingBrands = [
   },
   {
     id: 'he4rt-ink',
+    poster: 'docker', // peça que vira a capa na estante de Projetos
     file: 'he4rt_ink',
     jp: '墨',
     tone: { bg: '#2a2140', fg: '#cbb8ff' },
@@ -256,3 +259,18 @@ export const marketingBrands = [
 
 // Capa de cada peça: a primeira miniatura do carrossel ou a do manual.
 export const pieceCover = (piece) => piece.cover ?? piece.slides?.[0]?.thumb;
+
+// Capa grande da marca na estante: primeiro slide da peça escolhida em `poster`.
+export function brandPoster(brand) {
+  const index = Math.max(
+    0,
+    brand.pieces.findIndex((piece) => piece.id === brand.poster),
+  );
+  const piece = brand.pieces[index];
+  return {
+    piece: index,
+    src: piece.slides?.[0]?.image ?? piece.cover,
+    ratio: piece.ratio ?? '4 / 5',
+    format: piece.format,
+  };
+}

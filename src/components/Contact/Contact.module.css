@@ -1,129 +1,49 @@
+/* Encerramento: convite em mincho, e-mail grande e o sol se pondo. */
 .contact {
-  background: var(--c-surface-red);
-  color: var(--c-on-red);
+  padding-bottom: 0;
   overflow: hidden;
-  --section-py: 0;
 }
 
-.contact :global(.section-head__num) {
-  color: var(--c-on-red);
-  border-color: var(--c-on-red);
-  opacity: 0.6;
+.body {
+  row-gap: var(--s4);
+  align-items: end;
 }
 
-.contact :global(.section-head__num)::before {
-  border-color: var(--c-on-red);
-}
-
-.contact :global(.section-head__line) {
-  background: var(--c-on-red);
-  opacity: 0.6;
-}
-
-.contact :global(.section-head__label) :global(.eyebrow) {
-  color: var(--c-on-red);
-  opacity: 1;
-}
-
-.contact :global(.section-head__jp) {
-  color: rgba(250, 248, 244, 0.7);
-  opacity: 1;
-}
-
-.inner {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: calc(var(--nav-h) + 2rem);
-  padding-bottom: 6rem;
-}
-
-.contact :global(.section-heading) em {
-  font-style: italic;
-  font-weight: 500;
-  color: rgba(250, 248, 244, 0.92);
+.heading {
+  grid-column: 1 / 8;
 }
 
 .note {
-  margin-top: clamp(1.2rem, 3vh, 2rem);
-  max-width: 46ch;
-  font-weight: 300;
-  color: rgba(250, 248, 244, 0.94);
-  margin-bottom: clamp(2.6rem, 6vh, 4.5rem);
+  grid-column: 9 / 13;
+  display: grid;
+  gap: var(--s2);
 }
 
 .status {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: clamp(0.8rem, 2vh, 1.2rem);
-  font-family: var(--font-condensed);
-  font-size: 0.8rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  gap: 10px;
 }
 
-.status__dot {
-  position: relative;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--c-on-red);
-}
+/* ---------- E-mail ---------- */
 
-.status__dot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid var(--c-on-red);
-  animation: ping 2s var(--ease-out) infinite;
-}
-
-@keyframes ping {
-  to {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-
-/* E-mail gigante: as letras entram uma a uma (GSAP) e, no hover, fazem uma
-   onda enquanto a linha se desenha embaixo. */
 .mail {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15em;
-  max-width: 100%;
-  padding-bottom: 0.25rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 5.6vw, 4.8rem);
-  line-height: 1.1;
-  color: var(--c-on-red);
-  background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
-  transition: background-size 0.6s var(--ease-out);
-}
-
-.mail:hover,
-.mail:focus-visible {
-  background-size: 100% 2px;
-}
-
-.mail:focus-visible {
-  outline: 2px solid var(--c-on-red);
-  outline-offset: 6px;
-  border-radius: 4px;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  margin-top: var(--s4);
+  padding-block: var(--s3);
+  border-block: 1px solid var(--line-strong);
 }
 
 .mail__text {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   overflow: hidden;
   padding-bottom: 0.08em;
+  font: 500 clamp(1.7rem, 0.4rem + 5.4vw, 6rem) / 1.05 var(--serif);
+  letter-spacing: -0.03em;
 }
 
 .mail__char {
@@ -132,250 +52,131 @@
 }
 
 .mail:hover .mail__char {
-  animation: wave 0.7s var(--ease-out);
-  animation-delay: calc(var(--i) * 22ms);
+  animation: wave 0.7s var(--ease);
+  animation-delay: calc(var(--i) * 18ms);
 }
 
 @keyframes wave {
   35% {
-    transform: translateY(-0.14em);
-    color: rgba(250, 248, 244, 0.75);
+    translate: 0 -0.12em;
+    color: var(--shu);
   }
 }
 
 .mail__arrow {
-  flex: none;
-  font-size: 0.55em;
-  transition: transform 0.45s var(--ease-out);
+  align-self: center;
+  margin-left: 0.2em;
+  width: 0.55em;
+  height: 0.55em;
+  color: var(--shu);
+  transition: translate 0.45s var(--ease);
 }
 
 .mail:hover .mail__arrow {
-  transform: translate(0.12em, -0.12em);
-}
-
-.actions {
-  max-width: 1100px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.6rem;
-  margin-top: clamp(1.4rem, 3vh, 2rem);
-  padding-top: clamp(1.4rem, 3vh, 2rem);
-  border-top: 1px solid rgba(250, 248, 244, 0.28);
+  translate: 0.08em -0.08em;
 }
 
 .copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.7rem 1.25rem;
-  border: 1.5px solid var(--c-on-red);
-  border-radius: 999px;
-  background: var(--c-on-red);
-  color: var(--c-red);
-  font-family: var(--font-condensed);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    background 0.3s,
-    color 0.3s,
-    transform 0.3s var(--ease-out);
+  grid-column: 1 / 5;
+  align-self: start;
 }
 
-.copy:hover {
-  transform: translateY(-2px);
+.copy :global(.btn[data-copied]) {
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.copy[data-copied='true'] {
-  background: transparent;
-  color: var(--c-on-red);
-}
-
-.copy__icon {
-  display: flex;
-  font-size: 1rem;
-  animation: pop 0.45s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-
-@keyframes pop {
-  from {
-    transform: scale(0.3) rotate(-30deg);
-  }
-}
+/* ---------- Redes ---------- */
 
 .socials {
+  grid-column: 7 / 13;
+  border-top: 1px solid var(--line);
+}
+
+.social {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: var(--s2);
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.social__name {
+  font: 500 1.35rem / 1.1 var(--serif);
+  transition: translate 0.45s var(--ease);
+}
+
+.social__arrow {
+  align-self: center;
+  transition: translate 0.45s var(--ease);
+}
+
+.social:hover .social__name {
+  translate: 8px 0;
+}
+
+.social:hover .social__arrow {
+  translate: 2px -2px;
+  color: var(--shu);
+}
+
+/* ---------- Horizonte ---------- */
+
+.horizon {
+  position: relative;
+  height: clamp(110px, 15vw, 210px);
+  margin-top: var(--s4);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.sun {
+  position: absolute;
+  left: 62%;
+  top: 0;
+  width: clamp(200px, 26vw, 400px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--shu);
+}
+
+/* ---------- Rodapé ---------- */
+
+.footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding-block: var(--s3);
 }
 
-.pill {
+.top {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.6rem 1.1rem;
-  border: 1.5px solid rgba(250, 248, 244, 0.55);
-  border-radius: 999px;
-  color: var(--c-on-red);
-  font-size: 0.98rem;
-  transition:
-    background 0.3s,
-    color 0.3s,
-    border-color 0.3s;
+  gap: 6px;
 }
 
-.pill:hover {
-  border-color: var(--c-on-red);
-  background: var(--c-on-red);
-  color: var(--c-red);
+.top:hover {
+  color: var(--shu);
 }
 
-.pill:focus-visible,
-.copy:focus-visible {
-  outline: 2px solid var(--c-on-red);
-  outline-offset: 3px;
-}
-
-.pill__icon {
-  font-size: 1.1rem;
-}
-
-.pill:hover .pill__icon {
-  animation: hop 0.5s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-
-@keyframes hop {
-  40% {
-    transform: translateY(-4px) rotate(-12deg);
+@media (max-width: 900px) {
+  .heading,
+  .note,
+  .copy,
+  .socials {
+    grid-column: 1 / -1;
   }
-}
 
-/* Faixa gigante com 連絡 passando devagar atrás do conteúdo. */
-.marquee {
-  position: absolute;
-  inset: auto 0 18% 0;
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-}
-
-.marquee__track {
-  display: flex;
-  width: max-content;
-  animation: marquee 60s linear infinite;
-}
-
-.marquee__track span {
-  padding-right: 0.6em;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: clamp(7rem, 20vw, 18rem);
-  line-height: 1;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(250, 248, 244, 0.14);
-}
-
-.marquee__track small {
-  font-size: 0.32em;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+  .sun {
+    left: 40%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee__track,
-  .status__dot::after,
   .mail:hover .mail__char {
     animation: none;
   }
-}
-
-.footer {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid rgba(250, 248, 244, 0.2);
-  padding: 1.6rem var(--gutter);
-}
-
-.footer__inner {
-  max-width: 1500px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
-  flex-wrap: wrap;
-}
-
-.footer__copy {
-  font-family: var(--font-condensed);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(250, 248, 244, 0.85);
-}
-
-.footer__note {
-  color: rgba(250, 248, 244, 0.85);
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-}
-
-.backTop {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: var(--c-on-red);
-  font-size: 0.75rem;
-  padding: 0.5rem 0;
-}
-
-.backTop:focus-visible {
-  outline: 2px solid var(--c-on-red);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-.backTop__arrow {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(250, 248, 244, 0.6);
-  border-radius: 50%;
-  font-size: 1.05rem;
-  transition:
-    background 0.35s,
-    color 0.35s,
-    transform 0.35s var(--ease-out);
-}
-
-.backTop:hover .backTop__arrow {
-  background: var(--c-on-red);
-  color: var(--c-red);
-  transform: translateY(-4px);
-}
-
-@media (max-width: 520px) {
-  .footer__note {
-    display: none;
-  }
-
-  .backTop {
-    margin-left: auto;
-  }
-}
-
-/* No escuro: vinho quase preto, com o brilho e a linha vermelha no topo. */
-:global([data-theme='dark']) .contact {
-  background: radial-gradient(ellipse at 85% 10%, #3d0c18, transparent 55%), var(--c-surface-red);
-  box-shadow: inset 0 2px 0 var(--c-red-fill);
 }

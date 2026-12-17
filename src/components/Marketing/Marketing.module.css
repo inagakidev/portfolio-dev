@@ -1,193 +1,147 @@
-/* ---------- Gaveta (aba Marketing) ---------- */
-.drawer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
+/* Estante de marketing: uma capa por marca, em alturas diferentes. */
+.shelf {
+  row-gap: var(--s4);
+  margin-top: var(--s6);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
 }
 
-.drawer__intro,
-.empty {
-  max-width: 52ch;
-  text-align: center;
-  color: var(--c-ink-soft);
-  font-weight: 300;
+.shelf__head {
+  grid-column: 1 / 13;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--s2);
+  align-items: end;
 }
 
-.empty {
-  padding: 4rem 0;
-  font-family: var(--font-hand);
-  font-size: 1.3rem;
+.shelf__head :global(.label) {
+  grid-column: 1 / -1;
 }
 
-.fan {
+.shelf__title {
+  grid-column: 1 / 7;
+  font: 500 var(--t-h3) / 1.05 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.shelf__head :global(.muted) {
+  grid-column: 8 / 12;
+  font-size: 0.95rem;
+}
+
+.posters {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+.poster:nth-child(1) {
+  grid-column: 1 / 5;
+}
+
+.poster:nth-child(2) {
+  grid-column: 6 / 9;
+  margin-top: var(--s6);
+}
+
+.poster:nth-child(3) {
+  grid-column: 10 / 13;
+  margin-top: var(--s3);
+}
+
+.poster__btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.poster__frame {
   position: relative;
-  width: min(100%, 700px);
-  height: 320px;
-}
-
-.fan__card {
-  position: absolute;
-  left: 50%;
-  top: 10px;
-  width: 190px;
+  display: block;
   aspect-ratio: var(--ratio, 4 / 5);
-  margin-left: -95px;
-  padding: 0;
-  border: 0;
   overflow: hidden;
-  background: var(--c-paper-deep);
-  cursor: pointer;
-  box-shadow:
-    0 24px 40px -24px rgba(28, 22, 19, 0.5),
-    inset 0 0 0 1px rgba(232, 213, 207, 0.6);
-  transform: translate(var(--x), var(--y)) rotate(var(--r));
-  animation: fan-in 0.7s cubic-bezier(0.34, 1.4, 0.5, 1) both;
-  animation-delay: calc(var(--i) * 50ms);
-  transition: translate 0.4s var(--ease-out);
+  background: var(--paper-2);
 }
 
-.fan__card img {
+.poster__frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: scale 0.9s var(--ease);
 }
 
-.fan__card:hover {
-  translate: 0 -12px;
+.poster__open {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px 5px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 var(--t-meta) / 1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.4s var(--ease),
+    translate 0.4s var(--ease);
 }
 
-.fan__card:focus-visible {
-  outline: 3px solid var(--c-red);
-  outline-offset: 3px;
+.poster__btn:hover .poster__frame img,
+.poster__btn:focus-visible .poster__frame img {
+  scale: 1.03;
 }
 
-@keyframes fan-in {
-  from {
-    transform: translate(0, 60px) rotate(0deg) scale(0.85);
-    opacity: 0;
+.poster__btn:hover .poster__open,
+.poster__btn:focus-visible .poster__open {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.poster__caption {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.poster__name {
+  font: 500 1.25rem / 1.2 var(--serif);
+}
+
+.poster__btn:hover .poster__name {
+  color: var(--shu);
+}
+
+@media (max-width: 900px) {
+  .shelf__title,
+  .shelf__head :global(.muted) {
+    grid-column: 1 / -1;
+  }
+
+  .poster:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .poster:nth-child(2) {
+    grid-column: 1 / 7;
+    margin-top: 0;
+  }
+
+  .poster:nth-child(3) {
+    grid-column: 7 / 13;
+    margin-top: var(--s5);
   }
 }
 
-.caption {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.caption__title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
-}
-
-.folders {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem;
-}
-
-.folder {
-  --back: color-mix(in srgb, var(--front), #1c1613 22%);
-  position: relative;
-  width: 210px;
-  height: 160px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  text-align: left;
-  transition: translate 0.5s cubic-bezier(0.34, 1.4, 0.5, 1);
-}
-
-.folder:hover,
-.folder[aria-pressed='true'] {
-  translate: 0 -6px;
-}
-
-.folder:focus-visible {
-  outline: 3px solid var(--c-red);
-  outline-offset: 4px;
-}
-
-.folder__tab,
-.folder__back,
-.folder__paper,
-.folder__front {
-  position: absolute;
-}
-
-.folder__tab {
-  left: 0;
-  top: 0;
-  width: 88px;
-  height: 26px;
-  border-radius: 10px 10px 0 0;
-  background: var(--back);
-}
-
-.folder__back {
-  inset: 18px 0 0;
-  border-radius: 0 12px 12px 12px;
-  background: var(--back);
-}
-
-.folder__paper {
-  left: 14px;
-  right: 14px;
-  top: 30px;
-  height: 56px;
-  border-radius: 4px;
-  background:
-    var(--peek, none) center top / cover,
-    var(--c-paper);
-  box-shadow: inset 0 0 0 1px rgba(28, 22, 19, 0.12);
-  transition: top 0.4s var(--ease-out);
-}
-
-.folder[aria-pressed='true'] .folder__paper {
-  top: 4px;
-}
-
-.folder__front {
-  inset: 48px 0 0;
-  border-radius: 12px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.2rem;
-  background: var(--front);
-  color: var(--fg);
-  box-shadow:
-    0 20px 34px -22px rgba(28, 22, 19, 0.55),
-    inset 0 0 0 1px rgba(232, 213, 207, 0.6);
-}
-
-.folder__front :global(.jp) {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-.folder__file {
-  font-family: var(--font-condensed);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-}
-
-/* ---------- Dialog ---------- */
 .overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(28, 22, 19, 0.55);
-  backdrop-filter: blur(3px);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
   animation: fade 0.3s ease both;
 }
 
@@ -202,7 +156,7 @@
   translate: -50% -50%;
   padding: clamp(1.4rem, 3vw, 2.6rem);
   background: var(--c-paper);
-  box-shadow: 0 40px 100px -40px rgba(28, 22, 19, 0.7);
+  border-top: 2px solid var(--shu);
   animation: pop 0.45s var(--ease-out) both;
 }
 
@@ -249,20 +203,19 @@
 .dialog__title {
   margin-top: 0.6rem;
   font-family: var(--font-serif);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.8rem, 3.6vw, 2.8rem);
   line-height: 1.05;
 }
 
 .dialog__close {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1.5px solid var(--c-ink);
-  background: var(--c-paper);
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--ink);
   cursor: pointer;
-  font-size: 1rem;
+  font: 500 var(--t-meta) / 1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .dialog__close:focus-visible,
@@ -270,7 +223,7 @@
 .thumb:focus-visible,
 .piece:focus-visible,
 .manual:focus-visible {
-  outline: 3px solid var(--c-red);
+  outline: 2px solid var(--c-red);
   outline-offset: 3px;
 }
 
@@ -287,8 +240,8 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.35rem 0.9rem 0.35rem 0.35rem;
-  border: 1.5px solid var(--c-line);
-  border-radius: 999px;
+  border: 1px solid var(--c-line);
+  border-radius: 0;
   background: var(--c-paper);
   color: var(--c-ink);
   font: inherit;
@@ -305,15 +258,15 @@
 }
 
 .piece[aria-pressed='true'] {
-  border-color: var(--c-red-fill);
-  background: var(--c-red-fill);
-  color: var(--c-on-red);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .piece__cover {
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 0;
   object-fit: cover;
   object-position: top;
 }
@@ -350,10 +303,10 @@
 
 .info__list dt {
   font-family: var(--font-condensed);
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
+  font-size: var(--t-meta);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--c-red);
+  color: var(--ink-2);
 }
 
 .info__list dd {
@@ -391,8 +344,8 @@
   width: 48px;
   height: 48px;
   padding: 0;
-  border-radius: 50%;
-  border: 1.5px solid var(--c-ink);
+  border-radius: 0;
+  border: 1px solid var(--c-ink);
   background: var(--c-paper);
   color: var(--c-ink);
   cursor: pointer;
@@ -418,30 +371,26 @@
   position: absolute;
   inset: 0;
   background: var(--c-rose);
-  rotate: 4deg;
-  translate: 12px 8px;
+  translate: 10px 8px;
 }
 
 .stack__sheet + .stack__sheet {
   background: var(--c-blush);
-  rotate: 2deg;
-  translate: 6px 4px;
+  translate: 5px 4px;
 }
 
 .slide {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  box-shadow:
-    0 30px 60px -30px rgba(28, 22, 19, 0.5),
-    inset 0 0 0 1px var(--c-rose);
+  box-shadow: inset 0 0 0 1px var(--c-line);
   animation: slide-in 0.45s var(--ease-out) both;
 }
 
 @keyframes slide-in {
   from {
     opacity: 0;
-    transform: translateX(24px) rotate(1.5deg);
+    transform: translateX(24px);
   }
 }
 
@@ -620,7 +569,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fan__card,
   .slide,
   .overlay,
   .dialog {
@@ -643,12 +591,6 @@
 }
 
 @media (max-width: 720px) {
-  .fan {
-    height: 260px;
-    scale: 0.5;
-    margin: -60px 0;
-  }
-
   .pieces {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -659,11 +601,6 @@
 
   .piece {
     flex: none;
-  }
-
-  .folder {
-    width: 150px;
-    height: 124px;
   }
 
   .palette {

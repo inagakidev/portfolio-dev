@@ -4,8 +4,7 @@ import pt from './locales/pt';
 import ja from './locales/ja';
 import { SUPPORTED_LANGUAGES } from './index';
 import { projects } from '../data/projects';
-import { aboutFolders, aboutJourney, aboutProcess, aboutStudying } from '../data/about';
-import { indexEntries } from '../data/sections';
+import { aboutJourney, aboutProcess, aboutStudying, stackGroups } from '../data/about';
 import { sections } from '../data/sections';
 import { contactLinks } from '../data/profile';
 
@@ -72,19 +71,16 @@ describe('dados com tradução', () => {
       `projects.list.${id}.category`,
       `projects.list.${id}.description`,
     ]),
-    ...aboutFolders.flatMap(({ id }) => [
-      `about.folders.${id}.title`,
-      `about.folders.${id}.short`,
-      `about.folders.${id}.desc`,
-    ]),
+    'about.folders.journey.title',
+    'about.folders.process.title',
+    'about.folders.process.desc',
+    'about.folders.studying.title',
+    'about.folders.studying.desc',
     ...aboutJourney.flatMap((id) => [`about.journey.${id}.title`, `about.journey.${id}.text`]),
     ...aboutProcess.map((id) => `about.process.${id}`),
-    ...aboutStudying.flatMap(({ id }) => [
-      `about.studying.${id}.name`,
-      `about.studying.${id}.text`,
-    ]),
+    ...aboutStudying.flatMap((id) => [`about.studying.${id}.name`, `about.studying.${id}.text`]),
     ...sections.flatMap(({ id }) => [`${id}.eyebrow`, `nav.${id}`]),
-    ...indexEntries.map(({ labelKey }) => labelKey),
+    ...stackGroups.map(({ id }) => `stack.groups.${id}`),
     ...contactLinks.map(({ id }) => `contact.${id}`),
   ];
 

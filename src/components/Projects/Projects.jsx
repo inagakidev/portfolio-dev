@@ -1,220 +1,111 @@
-import { useEffect, useRef, useState } from 'react';
-import * as Tabs from '@radix-ui/react-tabs';
-import { useTranslation, Trans } from 'react-i18next';
+import { useRef } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { TbArrowUpRight } from 'react-icons/tb';
 import { projects } from '../../data/projects';
-import { initProjectAnimations } from '../../animations/projectAnimations';
+import { initReveal } from '../../animations/reveal';
 import { useAnimation } from '../../hooks/useAnimation';
-import { ScrollTrigger } from '../../lib/gsap';
-import MarketingDrawer from '../Marketing/MarketingDrawer';
-import SakuraBlossom from '../Decorative/SakuraBlossom';
+import MarketingShelf from '../Marketing/MarketingShelf';
 import ResponsiveImage from '../ui/ResponsiveImage';
 import SectionHead from '../ui/SectionHead';
 import styles from './Projects.module.css';
 
-function ProjectItem({ project, index }) {
+// Um projeto como página de livro de arte: imagem grande numa moldura de
+// papel e a ficha técnica ao lado. Os projetos alternam de lado.
+function Work({ project, flip }) {
   const { t } = useTranslation();
-  const words = project.title.split(' ');
-  const flip = index % 2 === 1;
+  const title = project.title.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
   return (
-    <article
-      className={`${styles.project} ${flip ? styles['project--flip'] : ''}`}
-      data-project
-      id={project.id}
-    >
-      <div className={styles.project__ghost} data-anim="ghost" aria-hidden="true">
-        {project.number}
-      </div>
-
-      <header className={styles.project__head}>
-        <p className={`eyebrow ${styles.project__eyebrow}`} data-anim="num">
-          {t('projects.projectLabel', { num: project.number })}
-          <span className={styles.project__year}>({project.year})</span>
-        </p>
-        <div className={styles.project__titlewrap}>
-          <h3 className={styles.project__title} data-anim="title">
-            {words.map((word) => (
-              <span key={word}>{word}</span>
-            ))}
-          </h3>
-        </div>
-        <span className={`jp ${styles.project__jp}`} data-anim="num" aria-hidden="true">
-          {project.jp}
+    <article className={`grid ${styles.work}`} data-flip={flip || undefined} id={project.id}>
+      <a
+        href={project.links.url}
+        target="_blank"
+        rel="noreferrer"
+        className={styles.media}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        <span className={styles.frame} data-reveal="image">
+          <ResponsiveImage
+            image={project.image}
+            alt=""
+            className={styles.img}
+            sizes="(max-width: 900px) 100vw, 62vw"
+          />
         </span>
-      </header>
+        <span className={styles.hover}>
+          {t('projects.visit')}
+          <TbArrowUpRight />
+        </span>
+      </a>
 
-      <div className={styles.project__body}>
-        <div className={styles.project__media} data-anim="image">
-          {project.links.url && (
-            <a
-              href={project.links.url}
-              target="_blank"
-              rel="noreferrer"
-              className={styles.project__preview}
-              tabIndex={-1}
-              aria-hidden="true"
-              data-cursor
-            >
-              <span className={styles.project__badge}>
-                {t('projects.visit')}
-                <TbArrowUpRight />
-              </span>
-            </a>
-          )}
-          {project.image && (
-            <ResponsiveImage
-              image={project.image}
-              alt={t('projects.imageAlt', { title: project.title })}
-              className={styles.project__img}
-              sizes="(max-width: 960px) 100vw, 50vw"
-            />
-          )}
-          <div className={styles.shoji} aria-hidden="true">
-            <div
-              className={`${styles.shoji__panel} ${styles['shoji__panel--left']}`}
-              data-anim="shoji-panel"
-            />
-            <div
-              className={`${styles.shoji__panel} ${styles['shoji__panel--right']}`}
-              data-anim="shoji-panel"
-            />
+      <div className={styles.info} data-reveal="stagger">
+        <span className={styles.num}>{project.number}</span>
+        <h3 className={styles.title}>
+          {title}
+          <span className="label jp" lang="ja">
+            {project.jp}
+          </span>
+        </h3>
+        <p className={styles.desc}>{t(`projects.list.${project.id}.description`)}</p>
+        <dl className={styles.spec}>
+          <div>
+            <dt className="label">{t('projects.spec.type')}</dt>
+            <dd>{t(`projects.list.${project.id}.category`)}</dd>
           </div>
-        </div>
-
-        <div className={styles.project__meta} data-anim="text">
-          <p className={styles.project__category}>{t(`projects.list.${project.id}.category`)}</p>
-          <p className={styles.project__desc}>{t(`projects.list.${project.id}.description`)}</p>
-          <ul className={styles.project__techs} aria-label={t('projects.techsAria')}>
-            {project.techs.map((tech) => (
-              <li key={tech} className={styles.project__tech}>
-                {tech}
-              </li>
-            ))}
-          </ul>
-          <div className={styles.project__links}>
-            {project.links.url ? (
-              <a
-                href={project.links.url}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--solid"
-                data-cursor
-              >
-                <span className="btn__fill" />
-                {t('projects.visit')}
-                <span aria-hidden="true">
-                  <TbArrowUpRight />
-                </span>
-              </a>
-            ) : null}
-            {project.links.github ? (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--outline"
-              >
-                <span className="btn__fill" />
-                {t('projects.github')}
-              </a>
-            ) : null}
+          <div>
+            <dt className="label">{t('projects.spec.stack')}</dt>
+            <dd aria-label={t('projects.techsAria')}>{project.techs.join(' / ')}</dd>
           </div>
-        </div>
+          <div>
+            <dt className="label">{t('projects.spec.year')}</dt>
+            <dd>{project.year}</dd>
+          </div>
+        </dl>
+        <a
+          href={project.links.url}
+          target="_blank"
+          rel="noreferrer"
+          className="link link--up"
+          aria-label={`${t('projects.visit')}: ${title}`}
+        >
+          {t('projects.visit')}
+          <TbArrowUpRight aria-hidden="true" />
+        </a>
       </div>
     </article>
   );
 }
 
-const TAB_HASHES = { '#projects-dev': 'dev', '#projects-marketing': 'marketing' };
-const TABS = [
-  { id: 'dev', jp: '開発' },
-  { id: 'marketing', jp: 'マーケティング' },
-];
-
-// Os links do índice (#projects-dev, #projects-marketing) escolhem a aba e
-// rolam até a seção.
-function useTabFromHash(sectionRef) {
-  const [tab, setTab] = useState(() => TAB_HASHES[window.location.hash] ?? 'dev');
-
-  useEffect(() => {
-    const sync = () => {
-      const next = TAB_HASHES[window.location.hash];
-      if (!next) return;
-      setTab(next);
-      // Rola depois do refresh do ScrollTrigger que a troca de aba dispara:
-      // o refresh restaura a posição e cortaria uma rolagem já em andamento.
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() =>
-          sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-        ),
-      );
-    };
-    sync();
-    window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
-  }, [sectionRef]);
-
-  return [tab, setTab];
-}
-
 export default function Projects() {
   const { t } = useTranslation();
   const ref = useRef(null);
-  useAnimation(ref, initProjectAnimations);
-  const [tab, setTab] = useTabFromHash(ref);
-
-  // A aba escondida muda a altura da página: os gatilhos de scroll precisam
-  // recalcular as posições.
-  useEffect(() => {
-    ScrollTrigger.refresh();
-  }, [tab]);
+  useAnimation(ref, initReveal);
 
   return (
-    <section ref={ref} id="projects" className={`section ${styles.projects}`}>
-      <SakuraBlossom size={120} className={styles.sakura} />
-
-      <div className="section__inner">
+    <section ref={ref} id="projects" className="section">
+      <div className="wrap">
         <SectionHead id="projects" />
 
-        <h2 className={`section-heading ${styles.heading}`}>
-          <span data-anim="heading">
-            <Trans i18nKey="projects.h1a" />
-          </span>
-          <span data-anim="heading">
-            <Trans i18nKey="projects.h1b" components={{ em: <em /> }} />
-          </span>
-        </h2>
-
-        <div className={styles.intro} data-anim="heading">
-          <p>{t('projects.intro')}</p>
+        <div className={`grid ${styles.head}`}>
+          <h2 className="h2" data-reveal="lines">
+            <span className="line-mask">
+              <span>
+                <Trans i18nKey="projects.h1a" />{' '}
+                <Trans i18nKey="projects.h1b" components={{ em: <em /> }} />
+              </span>
+            </span>
+          </h2>
+          <p className="muted" data-reveal="fade">
+            {t('projects.intro')}
+          </p>
         </div>
 
-        <Tabs.Root value={tab} onValueChange={setTab}>
-          <Tabs.List className={styles.tabs} aria-label={t('projects.tabsAria')}>
-            {TABS.map(({ id, jp }) => (
-              <Tabs.Trigger key={id} value={id} className={styles.tab} data-tab={id}>
-                <span className="jp" lang="ja" aria-hidden="true">
-                  {jp}
-                </span>
-                {t(`projects.tabs.${id}`)}
-              </Tabs.Trigger>
-            ))}
-          </Tabs.List>
+        {projects.map((project, i) => (
+          <Work key={project.id} project={project} flip={i % 2 === 1} />
+        ))}
 
-          {/* forceMount: a aba de dev guarda o estado das animações de scroll. */}
-          <Tabs.Content value="dev" forceMount className={styles.panel} data-panel="dev">
-            <div className={styles.list}>
-              {projects.map((project, i) => (
-                <ProjectItem key={project.id} project={project} index={i} />
-              ))}
-            </div>
-          </Tabs.Content>
-
-          <Tabs.Content value="marketing" className={styles.panel} data-panel="marketing">
-            <MarketingDrawer />
-          </Tabs.Content>
-        </Tabs.Root>
+        <MarketingShelf />
       </div>
     </section>
   );

@@ -1,0 +1,138 @@
+/* Stack como índice de livro: grupos numerados, nomes em mincho, fios. */
+.stack {
+  background: var(--paper-2);
+}
+
+.head {
+  grid-column: 1 / 6;
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s3));
+}
+
+.head p {
+  max-width: 34ch;
+}
+
+.groups {
+  grid-column: 7 / 13;
+}
+
+.group {
+  padding-block: var(--s2) var(--s3);
+  border-top: 1px solid var(--line-strong);
+}
+
+.group + .group {
+  border-top-color: var(--line);
+}
+
+.group__head {
+  display: grid;
+  grid-template-columns: 4ch 1fr auto;
+  gap: var(--s2);
+  font-weight: 400;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--s2);
+  padding-left: calc(4ch + var(--s2));
+}
+
+.items li {
+  font: 500 clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem) / 1.25 var(--serif);
+  letter-spacing: -0.01em;
+  transition: color 0.3s var(--ease);
+}
+
+.items li:not(:last-child)::after {
+  content: '/';
+  margin-inline: 0.35em;
+  color: var(--line);
+  font-weight: 400;
+}
+
+.items li:hover {
+  color: var(--shu);
+}
+
+/* ---------- Estudando agora ---------- */
+
+.studying {
+  margin-top: var(--s6);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  row-gap: var(--s3);
+}
+
+.studying__head {
+  grid-column: 1 / 4;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.studying__head p {
+  font-size: 0.95rem;
+}
+
+.studying__list {
+  grid-column: 4 / 13;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+.studying__list li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.studying__list :global(.muted) {
+  font-size: 0.9rem;
+}
+
+.studying__name {
+  font: 500 1.35rem / 1.15 var(--serif);
+}
+
+.studying__more {
+  grid-column: 4 / 13;
+}
+
+@media (max-width: 900px) {
+  .head,
+  .groups,
+  .studying__head,
+  .studying__list,
+  .studying__more {
+    grid-column: 1 / -1;
+  }
+
+  .head {
+    position: static;
+    margin-bottom: var(--s5);
+  }
+
+  .studying__list {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--s3);
+  }
+}
+
+@media (max-width: 520px) {
+  .items {
+    padding-left: 0;
+  }
+
+  .studying__list {
+    grid-template-columns: 1fr;
+  }
+}

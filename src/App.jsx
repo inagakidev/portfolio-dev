@@ -3,15 +3,13 @@ import IntroScreen from './components/IntroScreen/IntroScreen';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
+import Stack from './components/Stack/Stack';
 import Projects from './components/Projects/Projects';
 import Contact from './components/Contact/Contact';
-import CustomCursor from './components/CustomCursor/CustomCursor';
 import ScrollProgress from './components/ScrollProgress/ScrollProgress';
-import { useNavState } from './hooks/useNavState';
 
 export default function App() {
   const { t } = useTranslation();
-  const nav = useNavState();
 
   return (
     <>
@@ -20,11 +18,11 @@ export default function App() {
         {t('common.skipToContent')}
       </a>
       <ScrollProgress />
-      <CustomCursor />
-      <Navbar theme={nav.theme} hidden={nav.hidden} solid={nav.solid} />
+      <Navbar />
       <main id="main">
-        <Hero onNavUpdate={nav.onHeroProgress} onNavLeave={nav.onHeroLeave} />
+        <Hero />
         <About />
+        <Stack />
         <Projects />
         <Contact />
       </main>

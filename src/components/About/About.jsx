@@ -1,124 +1,112 @@
-import { useCallback, useRef, useState } from 'react';
-import { useTranslation, Trans } from 'react-i18next';
-import { aboutFolders } from '../../data/about';
-import { initAboutAnimations } from '../../animations/sectionAnimations';
+import { useRef } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import { aboutJourney, aboutJourneyNow, aboutProcess } from '../../data/about';
+import { ensoImage } from '../../data/images';
+import { initReveal } from '../../animations/reveal';
 import { useAnimation } from '../../hooks/useAnimation';
-import { prefersReducedMotion } from '../../utils/motion';
+import ResponsiveImage from '../ui/ResponsiveImage';
 import SectionHead from '../ui/SectionHead';
-import AboutCollage from './AboutCollage';
-import AboutFolder from './AboutFolder';
-import AboutWindow from './AboutWindow';
 import GithubContributions from './GithubContributions';
 import styles from './About.module.css';
 
-// Tempo da capa da pasta abrindo antes de a janela aparecer.
-const FOLDER_OPEN_MS = 260;
-
-// Centro do elemento em relação ao centro da tela: a janela sai da pasta
-// clicada e volta para ela ao fechar.
-function offsetFromCenter(el) {
-  if (!el) return { x: 0, y: 0 };
-  const r = el.getBoundingClientRect();
-  return {
-    x: Math.round(r.left + r.width / 2 - window.innerWidth / 2),
-    y: Math.round(r.top + r.height / 2 - window.innerHeight / 2),
-  };
-}
+const nowIndex = aboutJourney.indexOf(aboutJourneyNow);
 
 export default function About() {
   const { t } = useTranslation();
   const ref = useRef(null);
-  useAnimation(ref, initAboutAnimations);
-
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(aboutFolders[0].id);
-  const [opening, setOpening] = useState(null);
-  const [origin, setOrigin] = useState({ x: 0, y: 0 });
-  const folderRefs = useRef({});
-
-  const openFolder = useCallback((id, el) => {
-    setActive(id);
-    setOrigin(offsetFromCenter(el));
-    if (prefersReducedMotion()) {
-      setOpen(true);
-      return;
-    }
-    setOpening(id);
-    window.setTimeout(() => {
-      setOpening(null);
-      setOpen(true);
-    }, FOLDER_OPEN_MS);
-  }, []);
-
-  const changeFolder = useCallback((id) => {
-    setActive(id);
-    setOrigin(offsetFromCenter(folderRefs.current[id]));
-  }, []);
-
-  const close = useCallback(() => {
-    setOrigin(offsetFromCenter(folderRefs.current[active]));
-    setOpen(false);
-  }, [active]);
+  useAnimation(ref, initReveal);
 
   return (
-    <section ref={ref} id="about" className={`section ${styles.about}`}>
-      <div className="section__inner">
-        <div className={styles.top}>
-          <div className={styles.text}>
-            <SectionHead id="about" />
+    <section ref={ref} id="about" className="section">
+      <div className="wrap">
+        <SectionHead id="about" />
 
-            <h2 className={`section-heading ${styles.heading}`}>
-              <span data-anim="heading">
-                <Trans i18nKey="about.h1a" components={{ em: <em /> }} />
+        <div className={`grid ${styles.spread}`}>
+          <div className={styles.text}>
+            <h2 className="h2" data-reveal="lines">
+              <span className="line-mask">
+                <span>
+                  <Trans i18nKey="about.h1a" />
+                </span>
               </span>
-              <span data-anim="heading">
-                <Trans i18nKey="about.h1b" components={{ em: <em /> }} />
+              <span className="line-mask">
+                <span>
+                  <Trans i18nKey="about.h1b" components={{ em: <em /> }} />
+                </span>
               </span>
             </h2>
 
-            <p className={styles.para} data-anim="para">
-              <Trans i18nKey="about.intro" components={{ b: <strong /> }} />
+            <p className={`lead ${styles.intro}`} data-reveal="fade">
+              <Trans i18nKey="about.intro" components={{ b: <b /> }} />
             </p>
+
+            <div className={styles.block}>
+              <h3 className="label label--ink">{t('about.folders.journey.title')}</h3>
+              <ol className={styles.journey} data-reveal="stagger">
+                {aboutJourney.map((id, i) => (
+                  <li
+                    key={id}
+                    className={styles.step}
+                    data-state={i < nowIndex ? 'done' : i === nowIndex ? 'now' : 'next'}
+                  >
+                    <span className={styles.step__num}>{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <p className={styles.step__title}>
+                        {t(`about.journey.${id}.title`)}
+                        {i === nowIndex && (
+                          <span className={styles.now}>
+                            <span className="status-dot" aria-hidden="true" />
+                            {t('about.journeyNow')}
+                          </span>
+                        )}
+                      </p>
+                      <p className={styles.step__text}>{t(`about.journey.${id}.text`)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
 
-          <AboutCollage />
+          <figure className={styles.figure}>
+            <div className={styles.frame} data-reveal="image">
+              <ResponsiveImage
+                image={ensoImage}
+                alt={t('about.illustrationAlt')}
+                className={styles.frame__img}
+                sizes="(max-width: 900px) 90vw, 36vw"
+              />
+            </div>
+            <figcaption className={styles.caption}>
+              <span className="label label--ink">Fig. 02</span>
+              <span className="label">{t('about.illustration')}</span>
+            </figcaption>
+          </figure>
         </div>
 
-        <div className={styles.explore}>
-          <p className={`${styles.hand} ${styles.hint}`} aria-hidden="true">
-            {t('about.hint')}
-            <svg viewBox="0 0 80 64">
-              <path d="M4 10 C 30 2 62 12 64 50 M52 40 L64 54 L74 40" />
-            </svg>
-          </p>
-          <ul className={styles.folders} aria-label={t('about.foldersAria')}>
-            {aboutFolders.map((folder, i) => (
-              <li key={folder.id} data-anim="folder">
-                <AboutFolder
-                  folder={folder}
-                  index={i}
-                  opening={opening === folder.id}
-                  onOpen={openFolder}
-                  ref={(el) => {
-                    folderRefs.current[folder.id] = el;
-                  }}
-                />
+        <div className={`grid ${styles.process}`}>
+          <div className={styles.process__head}>
+            <h3 className="label label--ink">{t('about.folders.process.title')}</h3>
+            <p className="muted">{t('about.folders.process.desc')}</p>
+          </div>
+          <ol className={styles.process__list} data-reveal="stagger">
+            {aboutProcess.map((id, i) => (
+              <li key={id}>
+                <span className={styles.step__num}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={styles.process__name}>{t(`about.process.${id}`)}</span>
               </li>
             ))}
-          </ul>
+          </ol>
+          <p className={`label ${styles.process__note}`}>
+            <span aria-hidden="true">↺ </span>
+            {t('about.processNote')}
+          </p>
         </div>
 
-        <GithubContributions />
+        <div data-reveal="fade">
+          <GithubContributions />
+        </div>
       </div>
-
-      <AboutWindow
-        open={open}
-        active={active}
-        origin={origin}
-        onChange={changeFolder}
-        onClose={close}
-        onCloseFocus={() => folderRefs.current[active]?.focus({ preventScroll: true })}
-      />
     </section>
   );
 }

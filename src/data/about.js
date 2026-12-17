@@ -1,48 +1,20 @@
-import {
-  SiClaude,
-  SiCss,
-  SiGit,
-  SiGithub,
-  SiHtml5,
-  SiJavascript,
-  SiLaravel,
-  SiPhp,
-  SiPython,
-} from 'react-icons/si';
-import { PiCube, PiCursorClick, PiDatabase, PiRobot } from 'react-icons/pi';
-
-// Estrutura das pastas do About. Os textos ficam no i18n (about.*);
-// aqui só ids, ordem, ícones, o kanji e o desenho (FolderArt) de cada pasta.
-export const aboutFolders = [
-  { id: 'skills', kanji: '技', illustration: 'laptop' },
-  { id: 'journey', kanji: '道', illustration: 'torii' },
-  { id: 'process', kanji: '工', illustration: 'notebook' },
-  { id: 'studying', kanji: '学', illustration: 'books' },
-].map((folder, i) => ({ ...folder, number: String(i + 1).padStart(2, '0') }));
-
-export const aboutSkills = [
-  { id: 'html', name: 'HTML', Icon: SiHtml5 },
-  { id: 'css', name: 'CSS', Icon: SiCss },
-  { id: 'js', name: 'JavaScript', Icon: SiJavascript },
-  { id: 'python', name: 'Python', Icon: SiPython },
-  { id: 'sql', name: 'SQL', Icon: PiDatabase },
-  { id: 'git', name: 'Git', Icon: SiGit },
-  { id: 'github', name: 'GitHub', Icon: SiGithub },
-  { id: 'php', name: 'PHP', Icon: SiPhp },
-  { id: 'laravel', name: 'Laravel', Icon: SiLaravel },
-  { id: 'claude', name: 'Claude', Icon: SiClaude },
-];
+// Estrutura do About e da Stack. Os textos ficam no i18n (about.*, stack.*).
 
 export const aboutJourney = ['marketing', 'transition', 'learning', 'next'];
 
-export const aboutProcess = ['understand', 'research', 'plan', 'build', 'test'];
-
-export const aboutStudying = [
-  { id: 'product', Icon: PiCube },
-  { id: 'ux', Icon: PiCursorClick },
-  { id: 'agents', Icon: PiRobot },
-  { id: 'php', Icon: SiPhp },
-];
-
 // Etapa em que a Amanda está agora: as anteriores contam como feitas.
 export const aboutJourneyNow = 'learning';
+
+export const aboutProcess = ['understand', 'research', 'plan', 'build', 'test'];
+
+// Tecnologias reais, agrupadas pelo papel no projeto. React, GSAP e
+// ScrollTrigger vêm dos projetos (data/projects.js); Figma, das peças de
+// marketing (data/marketing.js).
+export const stackGroups = [
+  { id: 'web', items: ['HTML', 'CSS', 'JavaScript'] },
+  { id: 'interface', items: ['React', 'GSAP', 'ScrollTrigger'] },
+  { id: 'backend', items: ['PHP', 'Laravel', 'Python', 'SQL'] },
+  { id: 'workflow', items: ['Git', 'GitHub', 'Figma', 'Claude'] },
+];
+
+export const aboutStudying = ['product', 'ux', 'agents', 'php'];
