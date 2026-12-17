@@ -268,23 +268,19 @@
   }
 }
 
-/* ---------- Rascunho B: parallax do mouse ----------
-   A cena inteira anda pra um lado e a foto, dentro do anel, pro outro.
-   (O GSAP zera o translate dos elementos que ele anima, por isso o
-   movimento fica na .scene e na imagem, que ele não toca.) */
-:global([data-hero-variant*='b']) .scene {
+/* Parallax do mouse (Hero define --mx/--my, de -1 a 1): a cena inteira anda
+   pra um lado e a foto, dentro do anel, pro outro. O GSAP zera o translate
+   dos elementos que ele anima, por isso o movimento fica na .scene e na
+   imagem, que ele não toca. */
+.scene,
+.portrait__img {
+  transition: translate 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scene {
   translate: calc(var(--mx, 0) * -12px) calc(var(--my, 0) * -9px);
-  transition: translate 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-:global([data-hero-variant*='b']) .portrait__img {
+.portrait__img {
   translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 8px);
-  transition: translate 1s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :global([data-hero-variant*='b']) .scene,
-  :global([data-hero-variant*='b']) .portrait__img {
-    translate: none;
-  }
 }

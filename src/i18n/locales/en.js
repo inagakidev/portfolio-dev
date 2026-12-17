@@ -25,11 +25,6 @@ const en = {
     contact: 'Contact',
   },
   hero: {
-    roles: {
-      dev: 'Front-end Developer',
-      design: 'Graphic Designer',
-      marketing: 'Digital Marketing',
-    },
     coverAria: 'Cover',
     kicker: 'Portfolio · {{year}}',
     available: 'Available for work',

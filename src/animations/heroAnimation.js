@@ -1,4 +1,5 @@
 import { gsap } from '../lib/gsap';
+import { INTRO_REVEAL_EVENT, isIntroPlaying } from '../utils/intro';
 
 // Progresso do scroll a partir do qual o índice (pasta) abre sozinho.
 const REVEAL_OPEN_AT = 0.7;
@@ -48,6 +49,15 @@ export function initHeroAnimation({
         { opacity: 1, y: 0, scale: 1, duration: 1.4, stagger: 0.18, ease: 'power3.out' },
         0.1,
       );
+
+    // Na primeira visita a abertura cobre a tela: a entrada espera ela abrir.
+    if (isIntroPlaying()) {
+      intro.pause(0);
+      const play = () => intro.play();
+      window.addEventListener(INTRO_REVEAL_EVENT, play, { once: true });
+      return () => window.removeEventListener(INTRO_REVEAL_EVENT, play);
+    }
+    return undefined;
   });
 
   mm.add('(prefers-reduced-motion: reduce)', () => {
