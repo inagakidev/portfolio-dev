@@ -25,6 +25,11 @@ const ja = {
     contact: 'お問い合わせ',
   },
   hero: {
+    roles: {
+      dev: 'フロントエンド開発者',
+      design: 'グラフィックデザイナー',
+      marketing: 'デジタルマーケティング',
+    },
     coverAria: '表紙',
     kicker: 'ポートフォリオ · {{year}}',
     available: 'お仕事のご相談受付中',

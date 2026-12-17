@@ -25,6 +25,11 @@ const pt = {
     contact: 'Contato',
   },
   hero: {
+    roles: {
+      dev: 'Desenvolvedora Front-end',
+      design: 'Designer gráfica',
+      marketing: 'Marketing digital',
+    },
     coverAria: 'Capa',
     kicker: 'Portfólio · {{year}}',
     available: 'Disponível para trabalho',
