@@ -1,0 +1,308 @@
+.stage {
+  /* Largura da árvore. O anel interno fica em (63.71%, 56.60%) da imagem,
+     com raio de 28.66% da largura; tudo abaixo deriva desses números. */
+  --tree: min(54vw, 90svh);
+  --ring-x: 33.3%;
+  --ring-y: 56%;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--nav-h) calc(var(--gutter) + 2.5rem) 6vh 60%;
+}
+
+.scene {
+  position: absolute;
+  left: calc(var(--ring-x) - var(--tree) * 0.6371);
+  top: calc(var(--ring-y) - var(--tree) * 0.5568);
+  width: var(--tree);
+  aspect-ratio: 1600 / 1574;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scene__tree,
+.scene__treeImg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* No escuro, um sol vermelho atrás do ensō faz o anel e o tronco pretos
+   aparecerem em silhueta. É arte, não fundo de texto. */
+:global([data-theme='dark']) .scene::before {
+  content: '';
+  position: absolute;
+  left: 29.9%;
+  top: 22.2%;
+  width: 67.6%;
+  height: 68.7%;
+  border-radius: 50%;
+  z-index: -1;
+  /* sol chapado: sem o brilho em volta, a silhueta do ensō fica mais nítida */
+  background: #a3001d;
+}
+
+:global([data-theme='dark']) .circle {
+  box-shadow: inset 0 0 0 1px rgba(255, 92, 116, 0.4);
+}
+
+.circleWrap {
+  position: absolute;
+  left: 35.05%;
+  top: 27.47%;
+  width: 57.32%;
+  aspect-ratio: 1;
+}
+
+/* O disco vermelho começa invisível dentro do anel; é ele que cresce no scroll. */
+.circle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--g-red);
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.portrait {
+  position: absolute;
+  inset: 0;
+}
+
+.portrait__clip,
+.portrait__pop {
+  position: absolute;
+  inset: 0;
+}
+
+.portrait__clip {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.portrait__pop {
+  clip-path: inset(-60% -40% 50% -40%);
+}
+
+.portrait__img {
+  position: absolute;
+  /* a foto termina antes da borda do círculo: esfuma a lateral direita do quimono */
+  -webkit-mask-image: linear-gradient(to right, #000 82%, transparent 99%);
+  mask-image: linear-gradient(to right, #000 82%, transparent 99%);
+  left: -11%;
+  top: -23%;
+  width: 82.4%;
+  max-width: none;
+  height: auto;
+}
+
+.reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--g-red);
+  color: var(--c-on-red);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 1rem) var(--gutter) 4rem;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.reveal__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-areas:
+    'head stage'
+    'copy stage';
+  align-content: center;
+  align-items: end;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: clamp(1.4rem, 3vh, 2.2rem);
+}
+
+.reveal__head {
+  grid-area: head;
+  /* o título se mede pela coluna, pra não invadir a pasta ao lado */
+  container-type: inline-size;
+}
+
+.reveal__label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.reveal__label :global(.jp) {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.reveal__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: min(6.8rem, 12.4cqi);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  margin-top: clamp(1.2rem, 3vh, 2.4rem);
+}
+
+.reveal__title em {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.reveal__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 3.5vh;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.reveal__arrow {
+  animation: bounce 1.8s var(--ease-io) infinite;
+  font-size: 1.1rem;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .cover {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .reveal {
+    display: none;
+  }
+
+  .reveal__arrow {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .reveal__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'stage'
+      'copy';
+    align-items: start;
+  }
+}
+
+@media (max-width: 1180px) {
+  .cover {
+    padding-left: 57%;
+    padding-right: var(--gutter);
+  }
+}
+
+@media (max-width: 860px) {
+  /* Celular e tablet em pé: a árvore em cima, o texto embaixo. */
+  .stage {
+    --tree: min(92vw, 48svh);
+    --ring-x: 50%;
+    /* centra árvore + texto (~290px) na altura da tela */
+    --stack-top: max(var(--nav-h), calc(50svh - var(--tree) * 0.48 - 140px));
+  }
+
+  .scene {
+    top: var(--stack-top);
+  }
+
+  .cover {
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: calc(var(--stack-top) + var(--tree) * 0.96) var(--gutter) 3vh;
+  }
+}
+
+@media (max-width: 720px) {
+  .reveal__title {
+    font-size: clamp(1.5rem, 10vw, 2.5rem);
+  }
+}
+
+/* Parallax do mouse (Hero define --mx/--my, de -1 a 1): a cena inteira anda
+   pra um lado e a foto, dentro do anel, pro outro. O GSAP zera o translate
+   dos elementos que ele anima, por isso o movimento fica na .scene e na
+   imagem, que ele não toca. */
+.scene,
+.portrait__img {
+  transition: translate 1.4s var(--ease-soft);
+}
+
+.scene {
+  translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -7px);
+}
+
+.portrait__img {
+  translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 8px);
+}
+
+/* ---------- variant B ----------
+   A cena vai para a direita e o nome, em escala de cartaz, passa por trás
+   dos galhos (o texto está numa camada abaixo da cena). O disco continua
+   crescendo do mesmo anel: coverScale mede a posição real. */
+@media (min-width: 861px) {
+  .stage[data-variant='b'] {
+    --tree: min(52vw, 88svh);
+    --ring-x: 70%;
+    --ring-y: 55%;
+  }
+
+  .stage[data-variant='b'] .cover {
+    padding: var(--nav-h) var(--gutter) 6vh calc(var(--gutter) + 1.5rem);
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1180px) {
+  .stage[data-variant='b'] .cover {
+    padding-left: var(--gutter);
+  }
+}

@@ -1,0 +1,325 @@
+.hero {
+  position: relative;
+  height: 200vh;
+  background: var(--c-paper);
+}
+
+/* ---------- texto (variant A) ---------- */
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  white-space: nowrap;
+  color: var(--c-ink-soft);
+  margin-bottom: clamp(1.2rem, 3vh, 1.8rem);
+}
+
+.kicker :global(.jp) {
+  color: var(--c-ink);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+/* O nome é o elemento principal: uma família, dois pesos. Amanda em tinta,
+   Inagaki em itálico vermelho (a assinatura do site) e sem os kana empilhados
+   no meio, que quebravam a leitura do nome em quatro linhas. */
+.name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-serif);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  font-size: clamp(3rem, min(8vw, 12.5svh), 8.4rem);
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  /* o itálico passa um pouco da caixa: espaço para não cortar o "g" */
+  padding: 0 0.08em 0.12em 0;
+  margin-bottom: -0.12em;
+}
+
+.first,
+.last {
+  display: block;
+}
+
+.first {
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.last {
+  padding-left: 0.55em;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--c-red);
+}
+
+.kana {
+  margin-top: clamp(0.9rem, 2vh, 1.3rem);
+  padding-left: calc(0.55 * clamp(3rem, min(8vw, 12.5svh), 8.4rem));
+  font-size: 0.8rem;
+  letter-spacing: 0.42em;
+  color: var(--c-ink-soft);
+}
+
+.lead {
+  margin-top: clamp(1.8rem, 5vh, 3rem);
+  max-width: 30rem;
+}
+
+.role {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  font-size: 0.82rem;
+  color: var(--c-ink);
+}
+
+.intro {
+  margin-top: 0.7rem;
+  color: var(--c-ink-soft);
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.action {
+  margin-top: clamp(1.6rem, 4vh, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.ghost {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  font-size: 0.72rem;
+  color: var(--c-ink-soft);
+}
+
+/* Ponto de status: respira devagar, sem o halo que o fazia parecer um alerta. */
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-red);
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.vertical {
+  position: absolute;
+  right: calc(var(--gutter) * 0.55);
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-size: 0.8rem;
+  letter-spacing: 0.6em;
+  color: var(--c-ink-soft);
+  opacity: 0.7;
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 4vh;
+  left: 60%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--c-ink-soft);
+}
+
+.scrollHint__line {
+  width: 56px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  animation: hint 3.2s var(--ease-soft) infinite;
+}
+
+@keyframes hint {
+  0% {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+  50.01% {
+    transform-origin: 100% 50%;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+  }
+}
+
+/* ---------- variant B: o nome em escala de cartaz ---------- */
+
+.hero[data-variant='b'] .kicker {
+  margin-bottom: clamp(0.6rem, 1.5vh, 1rem);
+}
+
+.hero[data-variant='b'] .name {
+  font-size: clamp(3.4rem, min(10.4vw, 17.5svh), 11.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+}
+
+.hero[data-variant='b'] .last {
+  padding-left: 0.3em;
+}
+
+.hero[data-variant='b'] .kana {
+  padding-left: calc(0.3 * clamp(3.4rem, min(10.4vw, 17.5svh), 11.5rem));
+}
+
+.hero[data-variant='b'] .lead {
+  margin-top: clamp(1.6rem, 4vh, 2.4rem);
+  max-width: 26rem;
+}
+
+.hero[data-variant='b'] .vertical {
+  right: auto;
+  left: calc(var(--gutter) * 0.45);
+}
+
+.hero[data-variant='b'] .scrollHint {
+  left: auto;
+  right: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+
+  .scrollHint__line,
+  .dot {
+    animation: none;
+  }
+
+  .scrollHint__line {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 1100px), (max-height: 700px) {
+  .intro {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .vertical {
+    display: none;
+  }
+
+  .scrollHint {
+    left: 57%;
+  }
+}
+
+@media (max-height: 620px) {
+  .scrollHint {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .kicker,
+  .vertical,
+  .scrollHint,
+  .meta {
+    display: none;
+  }
+
+  .name {
+    font-size: clamp(2.8rem, min(15vw, 8svh), 4.6rem);
+    align-items: center;
+  }
+
+  .last {
+    padding-left: 0;
+  }
+
+  .kana {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .lead {
+    margin-top: 1rem;
+  }
+
+  .action {
+    margin-top: 1.3rem;
+    align-items: center;
+  }
+
+  .cta {
+    justify-content: center;
+  }
+
+  .hero[data-variant='b'] .name,
+  .hero[data-variant='b'] .kana {
+    align-self: stretch;
+  }
+
+  .hero[data-variant='b'] .name {
+    font-size: clamp(3.4rem, 19vw, 6rem);
+    align-items: flex-start;
+  }
+
+  .hero[data-variant='b'] .last {
+    padding-left: 0.5em;
+  }
+
+  .hero[data-variant='b'] .kana {
+    padding-left: 0;
+    text-align: left;
+  }
+
+  .hero[data-variant='b'] .lead,
+  .hero[data-variant='b'] .action {
+    align-self: stretch;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .hero[data-variant='b'] .cta {
+    justify-content: flex-start;
+  }
+}

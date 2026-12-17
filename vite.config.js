@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -5,6 +6,12 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
+      // poc/refino.html: POC de refino visual, isolada do site (só existe
+      // nesta branch de avaliação; não é linkada de lugar nenhum).
+      input: {
+        main: fileURLToPath(new URL('index.html', import.meta.url)),
+        refino: fileURLToPath(new URL('poc/refino.html', import.meta.url)),
+      },
       output: {
         codeSplitting: {
           groups: [

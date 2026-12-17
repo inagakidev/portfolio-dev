@@ -1,0 +1,379 @@
+.sakura {
+  position: absolute;
+  top: 6%;
+  right: 3%;
+  color: var(--c-rose);
+  opacity: 0.9;
+  transform: rotate(18deg);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6ch;
+  align-items: baseline;
+  margin-bottom: 1.4rem;
+}
+
+.intro {
+  max-width: 62ch;
+  color: var(--c-ink-soft);
+  font-weight: 300;
+  margin-bottom: clamp(3.5rem, 8vh, 6rem);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.2rem, 9vh, 5.5rem);
+}
+
+.project {
+  position: relative;
+  padding-top: 2rem;
+}
+
+.project__head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 1.5rem;
+  margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
+}
+
+.project__eyebrow {
+  grid-column: 1 / -1;
+  color: var(--c-ink-soft);
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.project__year {
+  color: var(--c-red);
+}
+
+.project__titlewrap {
+  overflow: hidden;
+  padding-bottom: 0.15em;
+}
+
+.project__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6.4vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+}
+
+.project__title span {
+  display: block;
+}
+
+.project__jp {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0.2rem;
+  color: var(--c-ink-soft);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  letter-spacing: 0.4em;
+}
+
+/* O número sai da marca d'água rosada e entra na composição: mesmo
+   tamanho de leitura do título, em vermelho, alinhado à direita. */
+.project__num {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: end;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 1;
+  color: var(--c-red);
+}
+
+.project__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(1.8rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.project--flip .project__body {
+  direction: rtl;
+}
+
+.project--flip .project__body > * {
+  direction: ltr;
+}
+
+.project__media {
+  position: relative;
+  overflow: hidden;
+  /* passe-partout de papel: o print vira uma peça emoldurada, na mesma
+     família das pastas e da polaroid, em vez de um card com sombra */
+  padding: clamp(10px, 1.4vw, 20px);
+  background: var(--c-paper-deep);
+  border-radius: var(--radius);
+  will-change: transform;
+}
+
+.project__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: scale 1.2s var(--ease-soft);
+}
+
+/* O print inteiro leva ao site; no hover ele aproxima e aparece o selo. */
+.project__preview {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--c-ink) 0%, transparent);
+  transition: background 0.5s var(--ease-out);
+}
+
+.project__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8em 1.4em;
+  border-radius: var(--radius);
+  background: var(--c-red-fill);
+  color: var(--c-on-red);
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 0 10px;
+  scale: 0.9;
+  transition:
+    opacity 0.4s var(--ease-out),
+    translate 0.5s var(--ease-out),
+    scale 0.5s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .project__media:hover .project__img {
+    scale: 1.02;
+  }
+
+  .project__media:hover .project__preview {
+    background: color-mix(in srgb, var(--c-ink) 16%, transparent);
+  }
+
+  .project__media:hover .project__badge {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.shoji {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.shoji__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--c-paper-deep);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(28, 22, 19, 0.16) 0 1.5px,
+      transparent 1.5px calc(100% / 3)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(28, 22, 19, 0.16) 0 1.5px,
+      transparent 1.5px calc(100% / 4)
+    );
+  box-shadow: inset 0 0 0 1px rgba(28, 22, 19, 0.18);
+}
+
+.shoji__panel--left {
+  left: 0;
+}
+
+.shoji__panel--right {
+  right: 0;
+}
+
+.project__media :global(.project-mockup) {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.project__category {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  font-size: 0.78rem;
+  color: var(--c-red);
+}
+
+.project__desc {
+  color: var(--c-ink-soft);
+  font-weight: 300;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.75;
+  max-width: 46ch;
+}
+
+.project__techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.7rem;
+}
+
+/* Stack como texto, não como pílulas: é informação, não botão. */
+.project__tech {
+  font-family: var(--font-condensed);
+  font-size: 0.74rem;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+
+.project__tech:not(:last-child)::after {
+  content: '/';
+  margin-left: 0.7rem;
+  color: var(--c-ink-soft);
+  opacity: 0.6;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 960px) {
+  .project__body,
+  .project--flip .project__body {
+    grid-template-columns: 1fr;
+    direction: ltr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sakura {
+    width: 80px;
+    top: 4%;
+  }
+
+  .project__head {
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
+  }
+}
+
+/* Abas em forma de pasta: Desenvolvimento / Marketing.
+   Papel branco com borda fina e sombra vermelha deslocada, como os cartões
+   do Sobre; a aba ativa é branca e emenda no painel. */
+.tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding-left: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.6rem 0.8rem;
+  border: 0;
+  white-space: nowrap;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  background: var(--c-paper-deep);
+  color: var(--c-ink-soft);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.tab:hover {
+  color: var(--c-ink);
+}
+
+.tab :global(.jp) {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  color: var(--c-red);
+}
+
+@media (max-width: 600px) {
+  .tab {
+    padding: 0.8rem 1.1rem 0.7rem;
+    letter-spacing: 0.16em;
+  }
+
+  .tab :global(.jp) {
+    display: none;
+  }
+}
+
+/* A aba ativa desce 1px por cima da borda do painel para emendar nele. */
+.tab[data-state='active'] {
+  margin-bottom: -1px;
+  padding-bottom: calc(0.8rem + 1px);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  box-shadow: 0 0 0 1px var(--c-line);
+  clip-path: inset(-2px -2px 0 -2px);
+}
+
+/* Por dentro: o recorte que emenda a aba no painel cortaria o contorno de fora. */
+.tab:focus-visible {
+  outline: 3px solid var(--c-red);
+  outline-offset: -6px;
+}
+
+.panel {
+  border-radius: 0 4px 4px 4px;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--c-paper);
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    var(--shadow-paper);
+}
+
+.panel[data-state='inactive'] {
+  display: none;
+}
+
+.panel:focus-visible {
+  outline: 3px solid var(--c-red);
+  outline-offset: 3px;
+}

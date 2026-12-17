@@ -1,0 +1,61 @@
+/* Refino global da POC. Carregado só por poc/refino.html, depois do
+   index.css: sobrescreve tokens e classes globais sem tocar no original.
+
+   Regras:
+   1. O vermelho continua o mesmo (#bc002d), mas chapado. O gradiente radial
+      --g-red pintava disco, capítulo, polaroid e sol com o mesmo brilho
+      "3D"; chapado, ele lê como tinta de hanko, que é a referência.
+   2. Uma luz, uma sombra: --shadow-paper substitui as sombras empilhadas.
+   3. Cantos: 2px em tudo que é peça (botão, selo, cartão). Pílula só onde
+      o elemento é de fato um ponto (status).
+   4. Caixa-alta condensada com 0.18em, não 0.34em: continua sendo rótulo,
+      mas para de disputar com o título. */
+:root {
+  --g-red: var(--c-red);
+  --radius: 2px;
+  --shadow-paper: 0 1px 0 rgba(28, 22, 19, 0.05), 0 18px 32px -22px rgba(28, 22, 19, 0.38);
+  --track: 0.18em;
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  --g-red: #2a0b12;
+  --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.4), 0 18px 32px -22px rgba(0, 0, 0, 0.8);
+}
+
+.eyebrow {
+  letter-spacing: var(--track);
+}
+
+.btn {
+  border-radius: var(--radius);
+  letter-spacing: var(--track);
+  --pad-x: 1.6em;
+}
+
+.btn .btn__fill {
+  transition: transform 0.55s var(--ease-soft);
+}
+
+.btn--solid:hover,
+.btn--outline:hover {
+  transform: none;
+}
+
+/* Selo do número da seção: mesmo hanko, sem o borrão e a sombra interna,
+   que faziam o carimbo parecer desfocado. */
+.section-head__num {
+  box-shadow: none;
+  opacity: 1;
+  border-radius: var(--radius);
+}
+
+.section-head__num::before {
+  display: none;
+}
+
+.section-heading {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.04;
+}
