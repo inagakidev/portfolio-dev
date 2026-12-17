@@ -25,8 +25,7 @@ const en = {
     contact: 'Contact',
   },
   hero: {
-    mottoBefore: 'Interfaces with',
-    mottoAfter: '',
+    motto: 'Interfaces with <w/>',
     mottoWords: ['motion', 'detail', 'intent', 'typography', 'care'],
     mottoSr: 'Interfaces with motion, detail, intent, typography and care.',
     coverAria: 'Cover',

@@ -25,8 +25,7 @@ const ja = {
     contact: 'お問い合わせ',
   },
   hero: {
-    mottoBefore: '',
-    mottoAfter: 'のあるインターフェース',
+    motto: '<w/>のあるインターフェース',
     mottoWords: ['動き', '細部', '意図', '文字', '心'],
     mottoSr: '動き、細部、意図、文字、心のあるインターフェース。',
     coverAria: '表紙',

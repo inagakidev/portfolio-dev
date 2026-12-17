@@ -16,6 +16,8 @@ const WORD_VARIANT = new URLSearchParams(window.location.search).get('word') ===
 export default function Hero({ onNavUpdate, onNavLeave }) {
   const { t, i18n } = useTranslation();
   const words = t('hero.mottoWords', { returnObjects: true });
+  // <w/> marca onde entra a palavra que troca
+  const [before, after = ''] = t('hero.motto').split('<w/>');
   const sectionRef = useRef(null);
   const nav = useMemo(
     () => ({ onUpdate: onNavUpdate, onLeave: onNavLeave, onLeaveBack: onNavLeave }),
@@ -75,10 +77,9 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
           <p className={styles.motto}>
             <span className="visually-hidden">{t('hero.mottoSr')}</span>
             <span aria-hidden="true">
-              {t('hero.mottoBefore')}
-              {t('hero.mottoBefore') ? ' ' : null}
+              {before}
               <MorphWord key={i18n.language} words={words} variant={WORD_VARIANT} />
-              {t('hero.mottoAfter')}
+              {after}
             </span>
           </p>
           <p className={styles.role}>{t('hero.role')}</p>
