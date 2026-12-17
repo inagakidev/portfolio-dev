@@ -1,0 +1,193 @@
+/* POC — direção "Kami / 紙": minimalismo editorial japonês.
+   Tudo aqui é rascunho para comparar composições; nada é importado pelo site. */
+
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Paleta */
+  --paper: #f3efe7; /* 紙 papel, fundo dominante */
+  --paper-2: #e9e3d7; /* papel dobrado: blocos e molduras */
+  --ink: #1b1916; /* 墨 preto suave */
+  --ink-2: #6b645b; /* cinza quente: texto secundário (5.0:1 no papel) */
+  --line: #d6cec0; /* divisória fina */
+  --shu: #c8341c; /* 朱 vermelhão, só pontual (5.3:1 no papel) */
+  --ai: #2f3d52; /* 藍 índigo, complementar e raríssimo */
+
+  /* Tipos */
+  --serif: 'Shippori Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Escala (razão ~1.333, display livre) */
+  --t-meta: 0.6875rem; /* 11px, caixa alta mono */
+  --t-small: 0.8125rem;
+  --t-body: 1rem;
+  --t-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --t-h3: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --t-h2: clamp(2.5rem, 1.8rem + 3vw, 4.75rem);
+  --t-display: clamp(4rem, 1rem + 13vw, 14rem);
+
+  /* Grid: 12 colunas, margem generosa, base 8 */
+  --margin: clamp(20px, 4.5vw, 72px);
+  --gap: clamp(12px, 1.6vw, 24px);
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 40px;
+  --s5: 64px;
+  --s6: 104px;
+  --s7: 168px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  /* textura de papel: ruído finíssimo, quase invisível */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding-inline: var(--margin);
+}
+
+/* Rótulo editorial: mono, caixa alta, tracking controlado */
+.meta {
+  font: 500 var(--t-meta) / 1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.meta--ink {
+  color: var(--ink);
+}
+.shu {
+  color: var(--shu);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+/* Selo (hanko): quadrado vermelho, kanji em papel */
+.hanko {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  background: var(--shu);
+  color: var(--paper);
+  font: 600 1rem/1 var(--serif);
+  border-radius: 2px;
+}
+
+/* Link editorial: sublinhado fino que cresce, seta que desliza */
+.link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  text-decoration: none;
+  font: 500 var(--t-small) / 1 var(--sans);
+  letter-spacing: 0.02em;
+  padding-bottom: 6px;
+  background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+.link span {
+  transition: translate 0.4s var(--ease);
+}
+.link:hover {
+  background-image: linear-gradient(var(--shu), var(--shu));
+}
+.link:hover span {
+  translate: 4px 0;
+}
+
+/* Nav do POC */
+.nav {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 22px var(--margin);
+  align-items: baseline;
+}
+.nav__mark {
+  grid-column: 1 / 4;
+  font: 600 0.95rem/1 var(--serif);
+  text-decoration: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.nav__mark i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--shu);
+}
+.nav ol {
+  grid-column: 5 / 11;
+  display: flex;
+  gap: clamp(16px, 2.4vw, 40px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav ol a {
+  text-decoration: none;
+  font: 500 var(--t-small) / 1 var(--sans);
+}
+.nav ol a b {
+  font: 500 var(--t-meta) / 1 var(--mono);
+  color: var(--ink-2);
+  margin-right: 6px;
+}
+.nav__lang {
+  grid-column: 11 / 13;
+  justify-self: end;
+}
+@media (max-width: 760px) {
+  .nav ol {
+    display: none;
+  }
+  .nav__mark {
+    grid-column: 1 / 8;
+  }
+  .nav__lang {
+    grid-column: 8 / 13;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
