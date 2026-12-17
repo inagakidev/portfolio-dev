@@ -1,0 +1,36 @@
+/* A folha: o About sobe por cima do capítulo vermelho (que segue preso
+   atrás, no fim do hero) com a borda de cima curva. --curve vai de 18vh a 0
+   enquanto a folha sobe; a curva é uma elipse larga, não um semicírculo. */
+.sheet {
+  --curve: 0vh;
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  margin-top: -100dvh;
+  background: var(--c-paper);
+  border-radius: 50% 50% 0 0 / var(--curve) var(--curve) 0 0;
+}
+
+.sheet[data-reduced] {
+  margin-top: 0;
+  border-radius: 0;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.16em 0;
+  margin-bottom: -0.16em;
+}
+
+.line > span {
+  display: block;
+}
+
+/* --fill vai de 0 a 1 com o scroll. Começa em 22%: a frase é legível desde
+   o início, o scroll só a "escreve". A opacidade mantém as cores do site
+   (tinta no texto, vermelho no negrito). */
+.word {
+  --fill: 1;
+  opacity: calc(0.22 + var(--fill) * 0.78);
+}

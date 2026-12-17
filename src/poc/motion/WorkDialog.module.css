@@ -1,0 +1,67 @@
+/* O modal nasce do card clicado: começa pequeno no centro do card (--ox,
+   --oy) e assenta no meio da tela. Fechar faz o caminho de volta. O seletor
+   duplo ganha do `animation` do módulo do Marketing sem depender da ordem. */
+.dialog.dialog {
+  transform-origin: 50% 50%;
+  animation: rise 0.6s var(--ease-soft) both;
+}
+
+.dialog.dialog[data-state='closed'] {
+  animation: sink 0.32s var(--ease-io) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(var(--ox), var(--oy)) scale(0.32);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sink {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--ox), var(--oy)) scale(0.32);
+  }
+}
+
+/* Projeto de dev: a tela grande em cima, o texto embaixo. */
+.shot {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--c-paper-deep);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.meta {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: clamp(1.2rem, 3vh, 2rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog.dialog,
+  .dialog.dialog[data-state='closed'] {
+    animation: none;
+  }
+}
+
+:global(html[data-poc-reduced]) .dialog.dialog,
+:global(html[data-poc-reduced]) .dialog.dialog[data-state='closed'] {
+  animation: none;
+}

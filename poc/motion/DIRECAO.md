@@ -118,7 +118,7 @@ São quatro gestos, cada um com um papel só (`src/poc/motion/tokens.js`):
 - **O círculo é a transição.**
   - O disco do anel abre o portfólio.
   - Um sol pequeno nasce embaixo do título do contato e o fecha.
-  - Entre os dois, a galeria sobe como uma **folha de papel** com a borda curva.
+  - Entre os dois, o Sobre sobe como uma **folha de papel** com a borda curva.
 - **Amplitudes pequenas:**
   - cursor: de 9 a 20px;
   - pássaros: ±6px e ±3°;

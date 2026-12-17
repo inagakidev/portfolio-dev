@@ -17,6 +17,7 @@ import { Chars } from './split';
 import { BIRDS, PETALS, holeMask, pieceStyle } from './enso';
 import { DEPTH, DUR, EASE, STAGGER } from './tokens';
 import { hasFinePointer, isReducedMotion } from './env';
+import { INTRO_REVEAL_EVENT, isIntroPlaying } from '../../utils/intro';
 
 const REVEAL_OPEN_AT = 0.7;
 const SCENE_SIZES = '(max-width: 860px) 90vw, 56vw';
@@ -33,7 +34,7 @@ function Piece({ b, kind, i }) {
   );
 }
 
-export default function HeroCine() {
+export default function HeroCine({ onNavUpdate, onNavLeave }) {
   const { t } = useTranslation();
   const sectionRef = useRef(null);
   const [folderOpen, setFolderOpen] = useState(false);
@@ -52,9 +53,17 @@ export default function HeroCine() {
     const portraitImgs = q(`.${ct.portrait__img}`);
     const [cover] = q(`.${ct.cover}`);
 
+    let waitIntro = null;
     const ctx = gsap.context(() => {
       // ---------- 1. Entrada: o ensō é pintado, a foto abre, o nome sobe ----------
       const intro = gsap.timeline({ defaults: { ease: EASE.settle }, delay: 0.2 });
+      // Na primeira visita a tela de abertura cobre a página: a entrada
+      // espera a cortina abrir, como no site.
+      if (isIntroPlaying()) {
+        intro.pause(0);
+        waitIntro = () => intro.play();
+        window.addEventListener(INTRO_REVEAL_EVENT, waitIntro, { once: true });
+      }
 
       intro
         // O pincel gira a partir do topo do anel, no sentido do traço: a árvore
@@ -240,12 +249,18 @@ export default function HeroCine() {
           scrub: 0.6,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
+            // Mesma regra do site: a navbar some enquanto o disco cresce e
+            // volta ao normal fora do hero (um refresh também chama onUpdate).
+            if (self.isActive) onNavUpdate?.(self.progress);
+            else onNavLeave?.();
             const next = self.progress >= REVEAL_OPEN_AT;
             if (next !== open) {
               open = next;
               setFolderOpen(next);
             }
           },
+          onLeave: () => onNavLeave?.(),
+          onLeaveBack: () => onNavLeave?.(),
         },
       });
 
@@ -291,10 +306,11 @@ export default function HeroCine() {
     });
 
     return () => {
+      if (waitIntro) window.removeEventListener(INTRO_REVEAL_EVENT, waitIntro);
       ctx.revert();
       mm.revert();
     };
-  }, [reduced]);
+  }, [reduced, onNavUpdate, onNavLeave]);
 
   return (
     <section
@@ -341,7 +357,7 @@ export default function HeroCine() {
 
           <div className={hero.action} data-exit-fade>
             <div className={hero.cta} data-cta>
-              <a href="#work" className="btn btn--solid">
+              <a href="#projects" className="btn btn--solid">
                 <span className="btn__fill" />
                 {t('hero.viewWork')}
                 <TbArrowRight aria-hidden="true" />

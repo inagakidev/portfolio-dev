@@ -1,10 +1,12 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { TbArrowUpRight } from 'react-icons/tb';
+import { TbArrowUpRight, TbPlus } from 'react-icons/tb';
 import { gsap } from '../../lib/gsap';
 import { projects } from '../../data/projects';
 import { marketingBrands } from '../../data/marketing';
 import ResponsiveImage from '../../components/ui/ResponsiveImage';
+import SectionHead from '../../components/ui/SectionHead';
+import WorkDialog from './WorkDialog';
 import s from './SelectedWork.module.css';
 import { DESKTOP_QUERY, MOBILE_QUERY, isReducedMotion } from './env';
 import { DUR, EASE } from './tokens';
@@ -20,8 +22,9 @@ function useItems() {
     title: p.title,
     jp: p.jp,
     year: p.year,
+    number: p.number,
     meta: t(`projects.list.${p.id}.category`),
-    href: p.links.url,
+    project: p,
     image: p.image,
     alt: t('projects.imageAlt', { title: p.title }),
   }));
@@ -34,7 +37,7 @@ function useItems() {
       jp: b.jp,
       year: b.year,
       meta: pick(b.role, lang),
-      href: '/#projects',
+      brand: b,
       tone: b.tone,
       image: { src: piece.slides?.[0]?.image ?? piece.cover, width: 1080, height: 1350 },
       alt: piece.slides?.[0]?.alt ? pick(piece.slides[0].alt, lang) : b.title,
@@ -48,31 +51,62 @@ export default function SelectedWork() {
   const items = useItems();
   const sectionRef = useRef(null);
   const [active, setActive] = useState(0);
+  const [openItem, setOpenItem] = useState(null);
+  const [piece, setPiece] = useState({ piece: 0, slide: 0 });
+  const [origin, setOrigin] = useState({ x: 0, y: 0 });
+  const slideRef = useRef(null);
   const reduced = isReducedMotion();
+
+  const openCard = (item, el) => {
+    const r = el.getBoundingClientRect();
+    setOrigin({
+      x: Math.round(r.left + r.width / 2 - window.innerWidth / 2),
+      y: Math.round(r.top + r.height / 2 - window.innerHeight / 2),
+    });
+    // A marca abre na peça que o card mostra (o primeiro carrossel).
+    const shown =
+      item.kind === 'marketing' ? item.brand.pieces.findIndex((p) => p.slides?.length) : 0;
+    setPiece({ piece: Math.max(0, shown), slide: 0 });
+    setOpenItem(item);
+  };
+
+  // Os links do índice (#projects-dev, #projects-marketing) rolam até o
+  // ponto do trilho em que aquele grupo está na tela.
+  const goTo = useCallback(
+    (kind) => {
+      const index = items.findIndex((item) => item.kind === kind);
+      const st = slideRef.current;
+      const section = sectionRef.current;
+      if (st && window.matchMedia(DESKTOP_QUERY).matches) {
+        const progress = index / (items.length - 1);
+        window.scrollTo({ top: st.start + (st.end - st.start) * progress, behavior: 'smooth' });
+      } else {
+        const card = section?.querySelectorAll('[data-card]')[index];
+        (index > 0 ? card : section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [items],
+  );
+
+  useEffect(() => {
+    const kinds = { '#projects-dev': 'dev', '#projects-marketing': 'marketing' };
+    const sync = () => {
+      const kind = kinds[window.location.hash];
+      if (kind) requestAnimationFrame(() => goTo(kind));
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, [goTo]);
 
   useLayoutEffect(() => {
     if (reduced) return undefined;
     const section = sectionRef.current;
     const q = gsap.utils.selector(section);
-    const [sheet] = q('[data-sheet]');
     const [pin] = q('[data-pin]');
     const [track] = q('[data-track]');
     const cards = q('[data-card]');
     const mm = gsap.matchMedia(section);
-
-    // A folha de papel sobe por cima do capítulo vermelho com a borda de cima
-    // curva e se aplaina ao encostar no topo (vale para os dois tamanhos).
-    mm.add('all', () => {
-      gsap.fromTo(
-        sheet,
-        { '--curve': '18vh' },
-        {
-          '--curve': '0vh',
-          ease: 'none',
-          scrollTrigger: { trigger: section, start: 'top bottom', end: 'top top', scrub: true },
-        },
-      );
-    });
 
     // ---------- Desktop: trilho horizontal preso ----------
     mm.add(DESKTOP_QUERY, () => {
@@ -167,6 +201,7 @@ export default function SelectedWork() {
           },
         },
       });
+      slideRef.current = slide.scrollTrigger;
 
       // Cada projeto seguinte se abre por uma janela que cresce do centro, e a
       // imagem dentro dela anda um pouco mais devagar que o trilho.
@@ -261,7 +296,10 @@ export default function SelectedWork() {
       });
     });
 
-    return () => mm.revert();
+    return () => {
+      slideRef.current = null;
+      mm.revert();
+    };
   }, [reduced]);
 
   const total = String(items.length).padStart(2, '0');
@@ -269,20 +307,17 @@ export default function SelectedWork() {
   return (
     <section
       ref={sectionRef}
-      id="work"
+      id="projects"
       className={s.work}
       aria-labelledby="work-title"
       data-reduced={reduced ? '' : undefined}
     >
-      <div className={s.sheet} data-sheet>
+      <div className={s.sheet}>
         <div className={s.pin} data-pin>
           <header className={s.head} data-head>
-            <p className={`eyebrow ${s.eyebrow}`} data-chrome>
-              <span className="jp" lang="ja">
-                作品
-              </span>
-              {t('projects.eyebrow')}
-            </p>
+            <div className={s.eyebrow} data-chrome>
+              <SectionHead id="projects" />
+            </div>
             <h2 id="work-title" className={s.title}>
               <span className={s.line}>
                 <span data-line>{t('projects.h1a')}</span>
@@ -319,10 +354,13 @@ export default function SelectedWork() {
                   item.tone ? { '--tone-bg': item.tone.bg, '--tone-fg': item.tone.fg } : undefined
                 }
               >
-                <a
+                <button
+                  type="button"
                   className={s.link}
-                  href={item.href}
-                  {...(item.kind === 'dev' ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  onClick={(e) => openCard(item, e.currentTarget.querySelector('[data-media]'))}
+                  aria-haspopup="dialog"
+                  aria-label={`${item.title} · ${item.meta} · ${t('projects.marketing.openProject')}`}
+                  data-cursor
                 >
                   <span className={s.media} data-media>
                     <span className={s.img} data-img>
@@ -334,7 +372,7 @@ export default function SelectedWork() {
                       />
                     </span>
                     <span className={s.view} aria-hidden="true">
-                      <TbArrowUpRight />
+                      {item.kind === 'dev' ? <TbArrowUpRight /> : <TbPlus />}
                     </span>
                   </span>
                   <span className={s.caption} data-caption>
@@ -349,12 +387,20 @@ export default function SelectedWork() {
                       {item.meta} · {item.year}
                     </span>
                   </span>
-                </a>
+                </button>
               </li>
             ))}
           </ol>
         </div>
       </div>
+
+      <WorkDialog
+        item={openItem}
+        piece={piece}
+        origin={origin}
+        onPiece={setPiece}
+        onClose={() => setOpenItem(null)}
+      />
     </section>
   );
 }

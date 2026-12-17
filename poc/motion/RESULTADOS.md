@@ -19,6 +19,35 @@ Abra **http://localhost:5173/poc/motion.html**.
 
 > A página não entra no `npm run build`: a POC nunca chega ao deploy.
 
+## Estrutura da página
+
+É o site inteiro, na mesma ordem do `App.jsx`:
+
+1. tela de abertura;
+2. navbar (some no disco e fica branca no vermelho);
+3. Hero;
+4. Sobre;
+5. Projetos;
+6. Contato.
+
+O cursor personalizado, a barra de progresso e o "pular para o conteúdo" também
+estão lá. Os links do menu e da pasta do capítulo (Sobre, Desenvolvimento,
+Marketing, Contato) funcionam. Desenvolvimento e Marketing levam ao ponto do
+trilho em que aquele grupo aparece.
+
+O que mudou em relação ao site:
+
+- **Hero:** experimento A.
+- **Sobre:** é o original completo (colagem, pastas com janela, gráfico do
+  GitHub). Mudam três coisas:
+  - a seção sobe como folha sobre o capítulo vermelho;
+  - o título entra por máscara de linha;
+  - o parágrafo se escreve com a leitura.
+- **Projetos:** a galeria (experimento B) no lugar das abas, com os modais.
+- **Contato:** o original completo (marquee, e-mail letra a letra, copiar
+  e-mail, redes, rodapé com relógio de Tóquio e "voltar ao topo"), dentro do
+  sol que nasce (C).
+
 ## O que foi feito
 
 ### A. Hero cinematográfico (prioridade)
@@ -37,11 +66,9 @@ Abra **http://localhost:5173/poc/motion.html**.
 
 **Desktop:**
 
-1. **Abertura.** A galeria sobe por cima do capítulo vermelho como uma folha
-   de papel com a borda de cima curva, que se aplaina ao chegar ao topo.
-   - O primeiro projeto vem **em tela cheia** e **recua até o lugar dele** na
-     fila. O título "Projetos selecionados" e o contador chegam no fim desse
-     recuo.
+1. **Abertura.** O primeiro projeto entra **em tela cheia** e, quando a seção
+   prende, **recua até o lugar dele** na fila. O título "Projetos selecionados"
+   e o contador chegam no fim desse recuo.
 2. **Trilho horizontal preso.** O scroll vertical move a fila.
    - Os próximos cards abrem por uma **janela que cresce do centro**
      (clip-path inset).
@@ -58,47 +85,75 @@ Abra **http://localhost:5173/poc/motion.html**.
 marketing (He4rt Conf, Pub e Ink), cada uma com a primeira peça sobre a cor da
 marca.
 
+**Modais.** Todo card abre um modal que **nasce do card clicado**: começa
+pequeno no centro do card e assenta no meio da tela. Ao fechar, faz o caminho
+de volta.
+
+- **Dev:** a tela do projeto, a categoria, a descrição, as tecnologias e os
+  botões "Ver ao vivo" e "Código".
+- **Marketing:** o mesmo modal do site, com:
+  - as peças da marca;
+  - a ficha (cliente, ano, papel, ferramentas, formato);
+  - o carrossel e o manual de identidade.
+
+  Ele abre já na peça que o card mostra.
+
 **Celular.** Lista vertical, sem trilho e sem scroll lateral. Cada card abre
 pela janela (inset 10%→0) e a imagem desce de 1.16 para 1 no scroll.
 
 ### C. Transições entre seções
 
-- **Vermelho → papel.** É a folha curva da galeria descrita em B.
-- **A frase se escreve.** O texto do About sai de 22% para 100% de tinta,
-  palavra por palavra, com o scroll. "design" e "código" terminam em vermelho
-  itálico.
+- **Vermelho → papel.** O Sobre sobe por cima do capítulo vermelho como uma
+  folha de papel com a borda de cima curva, que se aplaina ao chegar ao topo.
+- **A frase se escreve.** O parágrafo do Sobre sai de 22% para 100% de tinta,
+  palavra por palavra, com o scroll, e mantém as cores do site ("design" e
+  "código" em vermelho).
   - A frase é legível desde o início; o scroll só a "escreve".
-  - O título entra por máscara de linha e o leque (sensu) gira até abrir junto
-    com a leitura.
+  - O título entra por máscara de linha. As animações originais do Sobre
+    (polaroid, profundidade da colagem e pastas) continuam.
 - **Papel → vermelho: o sol nasce.** Um disco vermelho pequeno sobe do pé da
   tela até logo abaixo do título do contato e depois cresce até virar a seção.
   - São duas camadas iguais: tinta no papel embaixo e branco no vermelho em
     cima, recortado pelo círculo. **Onde o sol passa, o título já troca de
     cor.**
-  - No fim entram o texto, o e-mail e as redes.
+  - Depois entram o texto, o e-mail letra a letra, os botões e o rodapé.
+  - Quando o vermelho cobre a tela, a navbar fica branca.
+  - No celular o contato é mais alto que a tela, então o bloco preso encosta
+    pela base e nada fica cortado.
   - No escuro, o sol usa o vinho do disco do capítulo (`--g-red`), seguindo a
     regra de não pintar áreas grandes de vermelho no tema escuro.
 
 ## Arquivos
 
-| Arquivo                                       | Papel                                                                     |
-| --------------------------------------------- | ------------------------------------------------------------------------- |
-| `poc/motion.html`                             | entrada isolada (fontes e script de tema iguais ao `index.html`)          |
-| `src/poc/motion/main.jsx`                     | bootstrap: CSS global + i18n do site                                      |
-| `src/poc/motion/MotionPoc.jsx`                | sequência das seções; refresh após fontes e `load`                        |
-| `src/poc/motion/HeroCine.jsx/.module.css`     | experimento A                                                             |
-| `src/poc/motion/SelectedWork.jsx/.module.css` | experimento B                                                             |
-| `src/poc/motion/Statement.jsx/.module.css`    | C: frase que se escreve                                                   |
-| `src/poc/motion/ContactRise.jsx/.module.css`  | C: o sol do contato                                                       |
-| `src/poc/motion/enso.js`                      | caixas medidas dos pássaros e pétalas e a máscara com furos               |
-| `src/poc/motion/tokens.js`                    | curvas, durações, staggers e profundidade                                 |
-| `src/poc/motion/split.jsx`, `words.js`        | divisão acessível em letras e palavras                                    |
-| `src/poc/motion/env.js`                       | movimento reduzido (sistema ou `?reduced=1`), ponteiro fino e breakpoints |
-| `src/poc/motion/Toolbar.jsx/.module.css`      | barra da POC                                                              |
+| Arquivo                                       | Papel                                                                                                          |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `poc/motion.html`                             | entrada isolada (fontes e script de tema iguais ao `index.html`)                                               |
+| `src/poc/motion/main.jsx`                     | bootstrap: CSS global + i18n do site                                                                           |
+| `src/poc/motion/MotionPoc.jsx`                | o site completo: abertura, navbar, cursor, progresso e seções; refresh após fontes, `load` e mudança de altura |
+| `src/poc/motion/AboutPoc.jsx/.module.css`     | Sobre original + folha, título com máscara e frase que se escreve (C)                                          |
+| `src/poc/motion/WorkDialog.jsx/.module.css`   | modal dos cards (dev e marketing), nascendo do card                                                            |
+| `src/poc/motion/HeroCine.jsx/.module.css`     | experimento A                                                                                                  |
+| `src/poc/motion/SelectedWork.jsx/.module.css` | experimento B                                                                                                  |
+| `src/poc/motion/ContactRise.jsx/.module.css`  | C: o sol do contato                                                                                            |
+| `src/poc/motion/enso.js`                      | caixas medidas dos pássaros e pétalas e a máscara com furos                                                    |
+| `src/poc/motion/tokens.js`                    | curvas, durações, staggers e profundidade                                                                      |
+| `src/poc/motion/split.jsx`, `words.js`        | divisão acessível em letras e palavras                                                                         |
+| `src/poc/motion/env.js`                       | movimento reduzido (sistema ou `?reduced=1`), ponteiro fino e breakpoints                                      |
+| `src/poc/motion/Toolbar.jsx/.module.css`      | barra da POC                                                                                                   |
 
-**Componentes do site usados como estão:** `Navbar`, `FallingPetals`,
-`RevealFolder` e `ResponsiveImage`, além dos dados (`profile`, `projects`,
-`marketing`, `images`) e do i18n.
+**Componentes do site usados como estão:**
+
+- **Globais:** `IntroScreen`, `Navbar` (com `useNavState`), `CustomCursor`,
+  `ScrollProgress`.
+- **Sobre:** `AboutCollage`, `AboutFolder`, `AboutWindow`,
+  `GithubContributions`, `SectionHead`.
+- **Marketing:** `CarouselViewer`, `IdentityBoard`.
+- **Outros:** `TokyoClock`, `FallingPetals`, `RevealFolder`,
+  `ResponsiveImage`.
+
+Também vêm do site as animações do Sobre (`initAboutAnimations`), os dados e o
+i18n. Os módulos CSS do Hero, CircleTransition, About, Projects, Marketing e
+Contact são importados só para leitura.
 
 ## Decisões técnicas
 
@@ -119,21 +174,30 @@ pela janela (inset 10%→0) e a imagem desce de 1.16 para 1 no scroll.
   - As letras são agrupadas por palavra com `nowrap`, porque letras soltas em
     inline-block deixavam a linha quebrar no meio da palavra
     ("SELECIONADO / S.").
+- **Medidas que mudam depois.** Quando a altura da página muda (o card do
+  GitHub carregando ou falhando, imagens lazy), um `ResizeObserver` no `main`
+  chama `ScrollTrigger.refresh()` com debounce. Sem isso o fim do sol ficava
+  depois do fim da página e ele não chegava a cobrir.
+- **Contato em duas camadas.** A camada de papel tem o mesmo conteúdo,
+  invisível fora do título, para o título ficar na mesma altura nas duas.
+  Cada camada tem o próprio `z-index`, porque o `z-index` do `.inner` do site
+  fazia a camada de papel aparecer por cima do vermelho.
 - **Peças da ilustração.** Cada pássaro e pétala é uma janela com a imagem
   inteira posicionada dentro. A base leva uma máscara com
   `mask-composite: exclude` que fura os mesmos retângulos.
 
 ## Comparação com o original
 
-|                     | Original                             | POC                                                       |
-| ------------------- | ------------------------------------ | --------------------------------------------------------- |
-| **Entrada da cena** | fade + scale .985 de tudo junto      | o ensō pintado em giro e depois a foto abrindo em círculo |
-| **Nome**            | duas linhas sobem juntas             | letra a letra, sobrenome depois                           |
-| **Ilustração**      | estática (mais pétalas CSS por cima) | pássaros e pétalas do próprio desenho em movimento        |
-| **Mouse**           | cena e foto em `translate`           | três camadas com profundidades diferentes; o texto parado |
-| **Saída do hero**   | fade dos blocos                      | o nome sai pela máscara                                   |
-| **Projetos**        | abas, grade e pastas                 | folha que sobe, zoom-out e trilho preso                   |
-| **Contato**         | entra por scroll normal              | o sol nasce e o título troca de cor onde ele passa        |
+|                     | Original                             | POC                                                            |
+| ------------------- | ------------------------------------ | -------------------------------------------------------------- |
+| **Entrada da cena** | fade + scale .985 de tudo junto      | o ensō pintado em giro e depois a foto abrindo em círculo      |
+| **Nome**            | duas linhas sobem juntas             | letra a letra, sobrenome depois                                |
+| **Ilustração**      | estática (mais pétalas CSS por cima) | pássaros e pétalas do próprio desenho em movimento             |
+| **Mouse**           | cena e foto em `translate`           | três camadas com profundidades diferentes; o texto parado      |
+| **Saída do hero**   | fade dos blocos                      | o nome sai pela máscara                                        |
+| **Sobre**           | título desliza, parágrafo sobe       | folha sobre o vermelho, máscara de linha, frase que se escreve |
+| **Projetos**        | abas, grade e pastas                 | zoom-out, trilho preso e modal que nasce do card               |
+| **Contato**         | entra por scroll normal              | o sol nasce e o título troca de cor onde ele passa             |
 
 **Identidade.**
 
