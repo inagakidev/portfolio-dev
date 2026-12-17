@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { monthLabels, normalize, toWeeks, weekdayLabels } from './contributions';
+import { monthLabels, normalize, streaks, toWeeks, weekdayLabels } from './contributions';
 
 function day(date, count = 0, level = 0) {
   return { date, count, level };
@@ -57,5 +57,30 @@ describe('monthLabels', () => {
 describe('weekdayLabels', () => {
   it('devolve segunda, quarta e sexta no idioma pedido', () => {
     expect(weekdayLabels('en').map((w) => w.label)).toEqual(['Mon', 'Wed', 'Fri']);
+  });
+});
+
+describe('streaks', () => {
+  const make = (counts) =>
+    counts.map((count, i) => ({
+      date: `2026-01-${String(i + 1).padStart(2, '0')}`,
+      count,
+      level: 0,
+    }));
+
+  it('acha a maior sequência e a atual', () => {
+    expect(streaks(make([1, 2, 0, 3, 1, 1, 0, 2, 2]))).toEqual({ longest: 3, current: 2 });
+  });
+
+  it('não zera a atual só porque hoje ainda não teve contribuição', () => {
+    expect(streaks(make([0, 1, 1, 0]))).toEqual({ longest: 2, current: 2 });
+  });
+
+  it('zera a atual depois de dois dias parados', () => {
+    expect(streaks(make([1, 1, 0, 0]))).toEqual({ longest: 2, current: 0 });
+  });
+
+  it('lista vazia', () => {
+    expect(streaks([])).toEqual({ longest: 0, current: 0 });
   });
 });

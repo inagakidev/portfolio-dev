@@ -67,3 +67,19 @@ export function weekdayLabels(locale = 'en') {
     label: format.format(new Date(Date.UTC(2024, 0, 7 + weekday))).replace('.', ''),
   }));
 }
+
+// Sequências de dias seguidos com contribuição. A atual termina no último
+// dia da lista; se hoje ainda está zerado, conta até ontem (o dia não acabou).
+export function streaks(days) {
+  let longest = 0;
+  let run = 0;
+  for (const day of days) {
+    run = day.count > 0 ? run + 1 : 0;
+    longest = Math.max(longest, run);
+  }
+  let current = 0;
+  let i = days.length - 1;
+  if (i >= 0 && days[i].count === 0) i -= 1;
+  for (; i >= 0 && days[i].count > 0; i -= 1) current += 1;
+  return { longest, current };
+}
