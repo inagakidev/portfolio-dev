@@ -248,13 +248,32 @@
   }
 }
 
+/* No celular o link sai do cabeçalho e fecha o bloco, depois do calendário,
+   largo e fácil de tocar com o polegar. */
 @media (max-width: 600px) {
-  .head {
+  .github {
+    display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: center;
+  }
+
+  .head {
+    display: contents;
+  }
+
+  .card,
+  .error {
+    grid-column: 1 / -1;
+    margin-top: 1.4rem;
   }
 
   .link {
+    order: 1;
     grid-column: 1 / -1;
-    justify-self: start;
+    justify-content: center;
+    margin-top: 1rem;
+    padding: 0.95em 1.2em;
+    font-size: 0.95rem;
   }
 }
