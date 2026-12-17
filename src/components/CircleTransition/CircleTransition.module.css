@@ -52,12 +52,12 @@
   height: 68.7%;
   border-radius: 50%;
   z-index: -1;
-  background: radial-gradient(circle at 40% 35%, #d40f2f, #a3001d 60%, #6a0013);
-  box-shadow: 0 0 140px 10px rgba(200, 0, 40, 0.28);
+  /* sol chapado: sem o brilho em volta, a silhueta do ensō fica mais nítida */
+  background: #a3001d;
 }
 
 :global([data-theme='dark']) .circle {
-  box-shadow: inset 0 0 0 1.5px rgba(255, 92, 116, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 92, 116, 0.4);
 }
 
 .circleWrap {
@@ -274,11 +274,11 @@
    imagem, que ele não toca. */
 .scene,
 .portrait__img {
-  transition: translate 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: translate 1.4s var(--ease-soft);
 }
 
 .scene {
-  translate: calc(var(--mx, 0) * -12px) calc(var(--my, 0) * -9px);
+  translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -7px);
 }
 
 .portrait__img {

@@ -63,7 +63,7 @@
   margin-bottom: clamp(0.8rem, 2vh, 1.2rem);
   font-family: var(--font-condensed);
   font-size: 0.8rem;
-  letter-spacing: 0.22em;
+  letter-spacing: var(--track);
   text-transform: uppercase;
 }
 
@@ -374,8 +374,8 @@
   }
 }
 
-/* No escuro: vinho quase preto, com o brilho e a linha vermelha no topo. */
+/* No escuro: vinho quase preto, chapado, com a linha vermelha no topo. */
 :global([data-theme='dark']) .contact {
-  background: radial-gradient(ellipse at 85% 10%, #3d0c18, transparent 55%), var(--c-surface-red);
+  background: var(--c-surface-red);
   box-shadow: inset 0 2px 0 var(--c-red-fill);
 }

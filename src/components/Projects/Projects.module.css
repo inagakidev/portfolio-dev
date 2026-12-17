@@ -33,21 +33,6 @@
   padding-top: 2rem;
 }
 
-.project__ghost {
-  position: absolute;
-  top: -1.2rem;
-  right: 0;
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: clamp(6rem, 16vw, 13rem);
-  line-height: 1;
-  color: var(--c-red);
-  opacity: 0.1;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
-
 .project__head {
   position: relative;
   z-index: 1;
@@ -76,10 +61,10 @@
 
 .project__title {
   font-family: var(--font-serif);
-  font-weight: 700;
+  font-weight: 500;
   font-size: clamp(2.4rem, 6.4vw, 5.4rem);
   line-height: 0.98;
-  letter-spacing: 0.015em;
+  letter-spacing: -0.01em;
   color: var(--c-ink);
 }
 
@@ -91,16 +76,29 @@
   grid-column: 1 / -1;
   justify-self: start;
   margin-top: 0.2rem;
-  color: var(--c-red-soft);
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
-  letter-spacing: 0.3em;
+  color: var(--c-ink-soft);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  letter-spacing: 0.4em;
+}
+
+/* O número sai da marca d'água rosada e entra na composição: mesmo
+   tamanho de leitura do título, em vermelho, alinhado à direita. */
+.project__num {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: end;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 1;
+  color: var(--c-red);
 }
 
 .project__body {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: clamp(1.8rem, 5vw, 4.5rem);
   align-items: center;
 }
@@ -116,8 +114,11 @@
 .project__media {
   position: relative;
   overflow: hidden;
-  border-radius: 6px;
-  box-shadow: 0 40px 80px -50px rgba(28, 22, 19, 0.45);
+  /* passe-partout de papel: o print vira uma peça emoldurada, na mesma
+     família das pastas e da polaroid, em vez de um card com sombra */
+  padding: clamp(10px, 1.4vw, 20px);
+  background: var(--c-paper-deep);
+  border-radius: var(--radius);
   will-change: transform;
 }
 
@@ -125,7 +126,7 @@
   width: 100%;
   height: auto;
   display: block;
-  transition: scale 0.8s var(--ease-out);
+  transition: scale 1.2s var(--ease-soft);
 }
 
 /* O print inteiro leva ao site; no hover ele aproxima e aparece o selo. */
@@ -148,8 +149,8 @@
   background: var(--c-red-fill);
   color: var(--c-on-red);
   font-family: var(--font-condensed);
-  font-size: 0.8rem;
-  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  letter-spacing: var(--track);
   text-transform: uppercase;
   opacity: 0;
   translate: 0 10px;
@@ -162,7 +163,7 @@
 
 @media (hover: hover) {
   .project__media:hover .project__img {
-    scale: 1.045;
+    scale: 1.02;
   }
 
   .project__media:hover .project__preview {
@@ -226,7 +227,7 @@
 .project__category {
   font-family: var(--font-condensed);
   text-transform: uppercase;
-  letter-spacing: 0.28em;
+  letter-spacing: var(--track);
   font-size: 0.78rem;
   color: var(--c-red);
 }
@@ -234,26 +235,28 @@
 .project__desc {
   color: var(--c-ink-soft);
   font-weight: 300;
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
-  line-height: 1.8;
-  max-width: 48ch;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.75;
+  max-width: 46ch;
 }
 
 .project__techs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
+/* Tags em pílula, como os botões, mas só com contorno fino: continuam
+   lendo como informação, não como ação. */
 .project__tech {
   font-family: var(--font-condensed);
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--track);
   text-transform: uppercase;
   color: var(--c-ink);
-  border: 1px solid color-mix(in srgb, var(--c-ink) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c-ink) 24%, transparent);
   border-radius: 999px;
-  padding: 0.5em 1.1em;
+  padding: 0.45em 1em;
 }
 
 .project__links {
@@ -269,27 +272,17 @@
     grid-template-columns: 1fr;
     direction: ltr;
   }
-
-  .project__ghost {
-    right: -2vw;
-  }
 }
 
 @media (max-width: 600px) {
-  .project__ghost {
-    font-size: clamp(4.5rem, 22vw, 7rem);
-    top: -0.8rem;
-    right: -2vw;
-  }
-
   .sakura {
     width: 80px;
     top: 4%;
   }
 
   .project__head {
-    grid-template-columns: 1fr;
-    gap: 0.2rem 0;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
   }
 }
 
@@ -312,11 +305,11 @@
   padding: 0.9rem 1.6rem 0.8rem;
   border: 0;
   white-space: nowrap;
-  border-radius: 14px 14px 0 0;
+  border-radius: 4px 4px 0 0;
   cursor: pointer;
   font-family: var(--font-condensed);
   font-size: 0.8rem;
-  letter-spacing: 0.22em;
+  letter-spacing: var(--track);
   text-transform: uppercase;
   background: var(--c-paper-deep);
   color: var(--c-ink-soft);
@@ -365,12 +358,12 @@
 }
 
 .panel {
-  border-radius: 0 20px 20px 20px;
+  border-radius: 0 4px 4px 4px;
   padding: clamp(1.5rem, 4vw, 3.5rem);
   background: var(--c-paper);
   box-shadow:
     0 0 0 1px var(--c-line),
-    8px 8px 0 color-mix(in srgb, var(--c-red) 16%, transparent);
+    var(--shadow-paper);
 }
 
 .panel[data-state='inactive'] {

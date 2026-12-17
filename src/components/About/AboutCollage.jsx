@@ -47,9 +47,6 @@ export default function AboutCollage() {
       <Layer depth={7} className={styles.tree}>
         <Art image={collageImages.sakuraTorii} className={styles.tree__img} />
       </Layer>
-      <Layer depth={10} className={styles.sheet}>
-        <span className={styles.sheet__paper} />
-      </Layer>
       <Layer depth={12} className={styles.fan}>
         <Art image={collageImages.sensu} className={styles.fan__img} />
       </Layer>

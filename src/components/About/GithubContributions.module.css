@@ -18,7 +18,7 @@
   place-items: center;
   width: 3.4rem;
   height: 3.4rem;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--c-blush);
   color: var(--c-red);
   font-family: var(--font-serif);
@@ -30,7 +30,7 @@
 .eyebrow {
   font-family: var(--font-condensed);
   font-size: 0.75rem;
-  letter-spacing: 0.26em;
+  letter-spacing: var(--track);
   text-transform: uppercase;
   color: var(--c-red);
 }
@@ -94,9 +94,8 @@
 .card {
   padding: clamp(1rem, 2.6vw, 1.8rem) clamp(1rem, 2.6vw, 1.8rem) 1.1rem;
   border: 1px solid var(--c-line);
-  border-radius: 18px;
+  border-radius: 4px;
   background: var(--c-paper);
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--c-red) 16%, transparent);
 }
 
 .scroll {
@@ -232,7 +231,7 @@
 .error {
   padding: 1.4rem;
   border: 1px dashed var(--c-line);
-  border-radius: 18px;
+  border-radius: 4px;
   color: var(--c-ink-soft);
 }
 
@@ -249,13 +248,32 @@
   }
 }
 
+/* No celular o link sai do cabeçalho e fecha o bloco, depois do calendário,
+   largo e fácil de tocar com o polegar. */
 @media (max-width: 600px) {
-  .head {
+  .github {
+    display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: center;
+  }
+
+  .head {
+    display: contents;
+  }
+
+  .card,
+  .error {
+    grid-column: 1 / -1;
+    margin-top: 1.4rem;
   }
 
   .link {
+    order: 1;
     grid-column: 1 / -1;
-    justify-self: start;
+    justify-content: center;
+    margin-top: 1rem;
+    padding: 0.95em 1.2em;
+    font-size: 0.95rem;
   }
 }
