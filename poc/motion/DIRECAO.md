@@ -79,11 +79,11 @@ escuro, raio de 2px, tracking .18em) e foram seguidas daqui.
 As três foram abertas e capturadas: screenshots em sequência de scroll e
 leitura do JS servido. Onde algo não carregou, isso está dito.
 
-| Referência | O que foi observado de fato | O que serve para cá |
-|---|---|---|
-| **tashfix.com** | **Libs:** GSAP + ScrollTrigger e three.js/vanta.<br><br>**Sequência:**<br>• Loader com contador de % sobre uma grade.<br>• Hero com retrato grande e "face morph".<br>• Seção *zoom-out* presa: a foto emoldurada encolhe enquanto um texto gigante vazado corre atrás.<br>• Wipe diagonal de navy para branco.<br>• Galeria horizontal presa (pin, scrub 0) com paginação.<br>• A última imagem expande em tela cheia.<br><br>**Durações:** curtas, de 0.15 a 0.8s, com power1/power2. | A ideia de uma **imagem que recua de tela cheia para o lugar dela** e o **trilho horizontal preso** com contador. |
-| **linpengwork.com** | **Libs:** sem GSAP, animações em CSS, com Roboto Condensed.<br><br>**Sequência:**<br>• Abertura vermelha em tela cheia, com um mascote num círculo pequeno que cresce no scroll e revela a página.<br>• "Think in systems / Design for outcomes / Build to ship" preenche palavra por palavra no scroll.<br>• Hovers com mola via `linear()` em 0.9s.<br>• Entrada no rodapé vermelho por uma **borda curva**. | O **preenchimento de texto palavra a palavra** e a **borda curva** entre áreas de cor. O círculo que cresce já é a linguagem do site, o que confirma o caminho. |
-| **jitter.video** | **Observado:**<br>• Cards empilhando presos no scroll.<br>• Carrossel de templates.<br>• Uma palavra destacada como "adesivo" numa citação.<br><br>**Não carregou:** o hero e os vídeos, nem com os CDNs liberados. Por isso a análise é limitada e nada foi inferido do que não apareceu. | Pouco aplicável: é site de produto, de ritmo comercial. Serviu como contraexemplo de excesso. |
+| Referência          | O que foi observado de fato                                                                                                                                                                                                                                                                                                                                                                                                                                                             | O que serve para cá                                                                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **tashfix.com**     | **Libs:** GSAP + ScrollTrigger e three.js/vanta.<br><br>**Sequência:**<br>• Loader com contador de % sobre uma grade.<br>• Hero com retrato grande e "face morph".<br>• Seção _zoom-out_ presa: a foto emoldurada encolhe enquanto um texto gigante vazado corre atrás.<br>• Wipe diagonal de navy para branco.<br>• Galeria horizontal presa (pin, scrub 0) com paginação.<br>• A última imagem expande em tela cheia.<br><br>**Durações:** curtas, de 0.15 a 0.8s, com power1/power2. | A ideia de uma **imagem que recua de tela cheia para o lugar dela** e o **trilho horizontal preso** com contador.                                               |
+| **linpengwork.com** | **Libs:** sem GSAP, animações em CSS, com Roboto Condensed.<br><br>**Sequência:**<br>• Abertura vermelha em tela cheia, com um mascote num círculo pequeno que cresce no scroll e revela a página.<br>• "Think in systems / Design for outcomes / Build to ship" preenche palavra por palavra no scroll.<br>• Hovers com mola via `linear()` em 0.9s.<br>• Entrada no rodapé vermelho por uma **borda curva**.                                                                          | O **preenchimento de texto palavra a palavra** e a **borda curva** entre áreas de cor. O círculo que cresce já é a linguagem do site, o que confirma o caminho. |
+| **jitter.video**    | **Observado:**<br>• Cards empilhando presos no scroll.<br>• Carrossel de templates.<br>• Uma palavra destacada como "adesivo" numa citação.<br><br>**Não carregou:** o hero e os vídeos, nem com os CDNs liberados. Por isso a análise é limitada e nada foi inferido do que não apareceu.                                                                                                                                                                                              | Pouco aplicável: é site de produto, de ritmo comercial. Serviu como contraexemplo de excesso.                                                                   |
 
 **O que não foi copiado:**
 
@@ -100,12 +100,12 @@ Nada disso é da identidade da Amanda.
 O movimento deve parecer feito com pincel e papel, não com software.
 São quatro gestos, cada um com um papel só (`src/poc/motion/tokens.js`):
 
-| Gesto | Uso | Curva | Tempo |
-|---|---|---|---|
-| **Pincel** | algo é desenhado ou descoberto: o ensō, as máscaras | `power2.inOut` | 1.8–2.0s |
-| **Assentar** | texto e peças chegando | `expo.out` (o mesmo desenho do `--ease-soft` do site) | 0.6–1.3s |
-| **Vento** | o ambiente vivo: pássaros e pétalas | `sine.inOut`, períodos de 2.6–6s dessincronizados | contínuo |
-| **Hanko** | confirmação curta, como o carimbo | `back.out(1.6)` | 0.3–0.7s |
+| Gesto        | Uso                                                 | Curva                                                 | Tempo    |
+| ------------ | --------------------------------------------------- | ----------------------------------------------------- | -------- |
+| **Pincel**   | algo é desenhado ou descoberto: o ensō, as máscaras | `power2.inOut`                                        | 1.8–2.0s |
+| **Assentar** | texto e peças chegando                              | `expo.out` (o mesmo desenho do `--ease-soft` do site) | 0.6–1.3s |
+| **Vento**    | o ambiente vivo: pássaros e pétalas                 | `sine.inOut`, períodos de 2.6–6s dessincronizados     | contínuo |
+| **Hanko**    | confirmação curta, como o carimbo                   | `back.out(1.6)`                                       | 0.3–0.7s |
 
 **Regras:**
 

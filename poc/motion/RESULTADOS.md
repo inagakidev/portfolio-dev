@@ -23,15 +23,15 @@ Abra **http://localhost:5173/poc/motion.html**.
 
 ### A. Hero cinematográfico (prioridade)
 
-| Momento | O que acontece | Por quê |
-|---|---|---|
-| 0–2.0s | **O ensō é pintado.** Uma máscara cônica gira a partir do topo do anel, no sentido do traço, com borda macia de 40°. Os galhos da esquerda são a última parte alcançada e "florescem" no fim. | Substitui o fade da cena. O anel é a assinatura do site; ele aparecer como um traço é o gesto mais justificado possível. |
-| 0.55s | **A foto abre num círculo** de dentro do anel (clip-path circle 0→78%) e assenta de 1.14 para 1. A cabeça, que sai do anel, é a última a aparecer. | O retrato "atravessa" o ensō, a mesma ideia da composição atual. |
-| 0.45s / 0.72s | **"Amanda" sobe letra a letra** pela máscara da linha (stagger .035). Depois vem **"Inagaki"**, com um leve skew que se desfaz, como assinatura. | Dois tempos dão hierarquia ao nome e sobrenome, coisa que o original não fazia (as duas linhas subiam juntas). |
-| 1.25s em diante | Kana um a um, depois texto, depois botões (hanko: back.out). Por fim o status, o texto vertical caindo caractere a caractere e a dica de scroll. | Hierarquia clara: ninguém entra junto com o nome. |
-| contínuo | **Vento:**<br>• Os três pássaros planam (±6px, ±3°) e batem as asas em rajadas curtas e raras, cada um no seu tempo.<br>• Quatro pétalas soltas balançam. | Dá vida à ilustração sem editar o asset. As peças são recortes da própria imagem, então o traço é o original. |
-| mouse | **Profundidade em três camadas:**<br>• cena: −9px;<br>• foto dentro do anel: +12px, em sentido oposto, para o anel parecer uma janela;<br>• pássaros: −20px. | Profundidade real em vez de deslocar tudo junto. O texto fica parado. |
-| scroll | O nome **sai pela mesma máscara** por onde entrou, os blocos sobem e o disco cresce como no original. O título do capítulo **sobe letra a letra**. | Coerência: entra e sai pelo mesmo caminho. |
+| Momento         | O que acontece                                                                                                                                                                                | Por quê                                                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 0–2.0s          | **O ensō é pintado.** Uma máscara cônica gira a partir do topo do anel, no sentido do traço, com borda macia de 40°. Os galhos da esquerda são a última parte alcançada e "florescem" no fim. | Substitui o fade da cena. O anel é a assinatura do site; ele aparecer como um traço é o gesto mais justificado possível. |
+| 0.55s           | **A foto abre num círculo** de dentro do anel (clip-path circle 0→78%) e assenta de 1.14 para 1. A cabeça, que sai do anel, é a última a aparecer.                                            | O retrato "atravessa" o ensō, a mesma ideia da composição atual.                                                         |
+| 0.45s / 0.72s   | **"Amanda" sobe letra a letra** pela máscara da linha (stagger .035). Depois vem **"Inagaki"**, com um leve skew que se desfaz, como assinatura.                                              | Dois tempos dão hierarquia ao nome e sobrenome, coisa que o original não fazia (as duas linhas subiam juntas).           |
+| 1.25s em diante | Kana um a um, depois texto, depois botões (hanko: back.out). Por fim o status, o texto vertical caindo caractere a caractere e a dica de scroll.                                              | Hierarquia clara: ninguém entra junto com o nome.                                                                        |
+| contínuo        | **Vento:**<br>• Os três pássaros planam (±6px, ±3°) e batem as asas em rajadas curtas e raras, cada um no seu tempo.<br>• Quatro pétalas soltas balançam.                                     | Dá vida à ilustração sem editar o asset. As peças são recortes da própria imagem, então o traço é o original.            |
+| mouse           | **Profundidade em três camadas:**<br>• cena: −9px;<br>• foto dentro do anel: +12px, em sentido oposto, para o anel parecer uma janela;<br>• pássaros: −20px.                                  | Profundidade real em vez de deslocar tudo junto. O texto fica parado.                                                    |
+| scroll          | O nome **sai pela mesma máscara** por onde entrou, os blocos sobem e o disco cresce como no original. O título do capítulo **sobe letra a letra**.                                            | Coerência: entra e sai pelo mesmo caminho.                                                                               |
 
 ### B. Trabalhos selecionados (galeria)
 
@@ -81,20 +81,20 @@ pela janela (inset 10%→0) e a imagem desce de 1.16 para 1 no scroll.
 
 ## Arquivos
 
-| Arquivo | Papel |
-|---|---|
-| `poc/motion.html` | entrada isolada (fontes e script de tema iguais ao `index.html`) |
-| `src/poc/motion/main.jsx` | bootstrap: CSS global + i18n do site |
-| `src/poc/motion/MotionPoc.jsx` | sequência das seções; refresh após fontes e `load` |
-| `src/poc/motion/HeroCine.jsx/.module.css` | experimento A |
-| `src/poc/motion/SelectedWork.jsx/.module.css` | experimento B |
-| `src/poc/motion/Statement.jsx/.module.css` | C: frase que se escreve |
-| `src/poc/motion/ContactRise.jsx/.module.css` | C: o sol do contato |
-| `src/poc/motion/enso.js` | caixas medidas dos pássaros e pétalas e a máscara com furos |
-| `src/poc/motion/tokens.js` | curvas, durações, staggers e profundidade |
-| `src/poc/motion/split.jsx`, `words.js` | divisão acessível em letras e palavras |
-| `src/poc/motion/env.js` | movimento reduzido (sistema ou `?reduced=1`), ponteiro fino e breakpoints |
-| `src/poc/motion/Toolbar.jsx/.module.css` | barra da POC |
+| Arquivo                                       | Papel                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------------- |
+| `poc/motion.html`                             | entrada isolada (fontes e script de tema iguais ao `index.html`)          |
+| `src/poc/motion/main.jsx`                     | bootstrap: CSS global + i18n do site                                      |
+| `src/poc/motion/MotionPoc.jsx`                | sequência das seções; refresh após fontes e `load`                        |
+| `src/poc/motion/HeroCine.jsx/.module.css`     | experimento A                                                             |
+| `src/poc/motion/SelectedWork.jsx/.module.css` | experimento B                                                             |
+| `src/poc/motion/Statement.jsx/.module.css`    | C: frase que se escreve                                                   |
+| `src/poc/motion/ContactRise.jsx/.module.css`  | C: o sol do contato                                                       |
+| `src/poc/motion/enso.js`                      | caixas medidas dos pássaros e pétalas e a máscara com furos               |
+| `src/poc/motion/tokens.js`                    | curvas, durações, staggers e profundidade                                 |
+| `src/poc/motion/split.jsx`, `words.js`        | divisão acessível em letras e palavras                                    |
+| `src/poc/motion/env.js`                       | movimento reduzido (sistema ou `?reduced=1`), ponteiro fino e breakpoints |
+| `src/poc/motion/Toolbar.jsx/.module.css`      | barra da POC                                                              |
 
 **Componentes do site usados como estão:** `Navbar`, `FallingPetals`,
 `RevealFolder` e `ResponsiveImage`, além dos dados (`profile`, `projects`,
@@ -125,15 +125,15 @@ pela janela (inset 10%→0) e a imagem desce de 1.16 para 1 no scroll.
 
 ## Comparação com o original
 
-| | Original | POC |
-|---|---|---|
-| **Entrada da cena** | fade + scale .985 de tudo junto | o ensō pintado em giro e depois a foto abrindo em círculo |
-| **Nome** | duas linhas sobem juntas | letra a letra, sobrenome depois |
-| **Ilustração** | estática (mais pétalas CSS por cima) | pássaros e pétalas do próprio desenho em movimento |
-| **Mouse** | cena e foto em `translate` | três camadas com profundidades diferentes; o texto parado |
-| **Saída do hero** | fade dos blocos | o nome sai pela máscara |
-| **Projetos** | abas, grade e pastas | folha que sobe, zoom-out e trilho preso |
-| **Contato** | entra por scroll normal | o sol nasce e o título troca de cor onde ele passa |
+|                     | Original                             | POC                                                       |
+| ------------------- | ------------------------------------ | --------------------------------------------------------- |
+| **Entrada da cena** | fade + scale .985 de tudo junto      | o ensō pintado em giro e depois a foto abrindo em círculo |
+| **Nome**            | duas linhas sobem juntas             | letra a letra, sobrenome depois                           |
+| **Ilustração**      | estática (mais pétalas CSS por cima) | pássaros e pétalas do próprio desenho em movimento        |
+| **Mouse**           | cena e foto em `translate`           | três camadas com profundidades diferentes; o texto parado |
+| **Saída do hero**   | fade dos blocos                      | o nome sai pela máscara                                   |
+| **Projetos**        | abas, grade e pastas                 | folha que sobe, zoom-out e trilho preso                   |
+| **Contato**         | entra por scroll normal              | o sol nasce e o título troca de cor onde ele passa        |
 
 **Identidade.**
 
@@ -159,6 +159,7 @@ pela janela (inset 10%→0) e a imagem desce de 1.16 para 1 no scroll.
 
    B é a maior mudança de estrutura: substituiria as abas e pastas da seção
    Projetos. Vale decidir antes se o marketing continua em pastas.
+
 3. **Galeria:** o clique poderia expandir o card até a tela cheia (o caminho
    inverso da abertura) antes de abrir o Dialog do projeto.
 4. **Entrada:** se a abertura do site (`portfolio.introShown`) continuar, a
