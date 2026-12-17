@@ -1,0 +1,194 @@
+.contact {
+  position: relative;
+  z-index: 2;
+  /* trilho: o sol leva ~1,5 tela para nascer e cobrir */
+  height: 250vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 1rem) var(--gutter) 4.5rem;
+}
+
+.paper {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+/* O sol: a camada vermelha recortada por um círculo que o scroll controla. */
+.red {
+  --r: 78vmax;
+  --cy: 50%;
+  background: var(--c-surface-red);
+  color: var(--c-on-red);
+  clip-path: circle(var(--r) at 50% var(--cy));
+}
+
+/* No escuro o vermelho não vira área grande (regra do site); o sol usa o
+   vinho do disco do capítulo, que ainda se destaca do fundo. */
+:global([data-theme='dark']) .red {
+  background: var(--g-red);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.title {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 6.6rem);
+  line-height: 0.98;
+}
+
+.titleLine {
+  display: block;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.paper .title em {
+  color: var(--c-red);
+}
+
+.red .title em {
+  color: rgba(250, 248, 244, 0.92);
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.note {
+  margin-top: clamp(1.2rem, 3vh, 2rem);
+  max-width: 46ch;
+  font-weight: 300;
+  color: rgba(250, 248, 244, 0.94);
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: clamp(1.6rem, 4vh, 2.6rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 0.2rem;
+  transition: background-size 0.6s var(--ease-soft);
+}
+
+.mail svg {
+  transition: transform 0.5s var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mail:hover {
+    background-size: 30% 1px;
+  }
+
+  .mail:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+.mail:focus-visible,
+.links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2.6rem;
+  margin: clamp(1.8rem, 4.5vh, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.links__label {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.footer {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 4.2rem;
+  font-size: 0.72rem;
+  opacity: 0.7;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .contact {
+    height: 210vh;
+  }
+
+  .footer {
+    bottom: 4.6rem;
+  }
+}
+
+/* Movimento reduzido: sem sol, a seção vermelha aparece inteira. */
+.contact[data-reduced] {
+  height: auto;
+}
+
+.contact[data-reduced] .sticky {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+}
+
+.contact[data-reduced] .paper {
+  display: none;
+}
+
+.contact[data-reduced] .red {
+  position: relative;
+  min-height: 100vh;
+  clip-path: none;
+}

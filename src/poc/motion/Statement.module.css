@@ -1,0 +1,93 @@
+.statement {
+  position: relative;
+  z-index: 2;
+  background: var(--c-paper);
+  padding: clamp(6rem, 18vh, 11rem) var(--gutter) clamp(6rem, 20vh, 12rem);
+  overflow: hidden;
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--c-ink-soft);
+}
+
+.title {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.4vw, 4.2rem);
+  line-height: 1;
+  color: var(--c-ink);
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-red);
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.16em 0;
+  margin-bottom: -0.16em;
+}
+
+.line > span {
+  display: block;
+}
+
+/* A frase: corpo grande, serifada, uma ideia por vez. */
+.text {
+  margin-top: clamp(2.4rem, 7vh, 4.5rem);
+  max-width: 24ch;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  line-height: 1.28;
+}
+
+/* --fill vai de 0 a 1 com o scroll. Começa em 22% de tinta, não em zero:
+   a frase é legível desde o início, o scroll só a "escreve". */
+.word {
+  --fill: 1;
+  color: color-mix(in srgb, var(--c-ink) calc(22% + var(--fill) * 78%), transparent);
+}
+
+.strong {
+  font-style: italic;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--c-red) calc(22% + var(--fill) * 78%), transparent);
+}
+
+.fan {
+  position: absolute;
+  right: clamp(-2rem, 2vw, 4rem);
+  bottom: 8%;
+  width: clamp(120px, 15vw, 220px);
+  height: auto;
+  transform-origin: 50% 90%;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .text {
+    max-width: none;
+  }
+
+  .fan {
+    width: 96px;
+    right: -14px;
+    bottom: 3%;
+    opacity: 0.9;
+  }
+}
