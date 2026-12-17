@@ -199,6 +199,10 @@ const en = {
     instagram: 'Instagram',
     footerCopy: '© {{year}} Amanda Inagaki · All rights reserved',
     footerNote: 'Built with intention',
+    status: 'Open to new conversations',
+    copy: 'Copy email',
+    copied: 'Copied!',
+    socialsAria: 'Social links',
     backToTop: 'Back to top',
   },
 };

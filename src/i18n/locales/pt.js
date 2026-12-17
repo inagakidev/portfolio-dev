@@ -202,6 +202,10 @@ const pt = {
     instagram: 'Instagram',
     footerCopy: '© {{year}} Amanda Inagaki · Todos os direitos reservados',
     footerNote: 'Feito com intenção',
+    status: 'Aberta a novas conversas',
+    copy: 'Copiar e-mail',
+    copied: 'Copiado!',
+    socialsAria: 'Redes',
     backToTop: 'Voltar ao topo',
   },
 };
