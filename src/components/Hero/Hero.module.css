@@ -36,9 +36,9 @@
 .line {
   display: block;
   overflow: hidden;
-  /* o itálico passa um pouco da caixa: espaço para não cortar o "g" */
-  padding: 0 0.08em 0.12em 0;
-  margin-bottom: -0.12em;
+  /* a máscara precisa caber o itálico e a descendente do "g" */
+  padding: 0 0.08em 0.3em 0;
+  margin-bottom: -0.3em;
 }
 
 .first,

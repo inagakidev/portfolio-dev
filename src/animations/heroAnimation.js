@@ -30,7 +30,7 @@ export function initHeroAnimation({
       )
       .fromTo(
         cover.querySelectorAll('[data-hero-line]'),
-        { yPercent: 105 },
+        { yPercent: 140 },
         { yPercent: 0, duration: 1.3, stagger: 0.12 },
         0.25,
       )
