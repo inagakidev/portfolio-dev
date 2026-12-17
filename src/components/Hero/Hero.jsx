@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { TbArrowRight } from 'react-icons/tb';
 import { useTranslation } from 'react-i18next';
 import { profile } from '../../data/profile';
@@ -13,6 +13,30 @@ export default function Hero({ onNavUpdate, onNavLeave }) {
     () => ({ onUpdate: onNavUpdate, onLeave: onNavLeave, onLeaveBack: onNavLeave }),
     [onNavUpdate, onNavLeave],
   );
+
+  // A cena acompanha o mouse em camadas: a árvore com o anel anda pra um lado
+  // e a foto, dentro do anel, pro outro. Só com mouse e sem reduzir movimento;
+  // o CSS lê --mx/--my (de -1 a 1) em CircleTransition.module.css.
+  useEffect(() => {
+    const query = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    );
+    if (!query.matches) return undefined;
+    const el = sectionRef.current;
+    let frame = 0;
+    const move = (event) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty('--mx', ((event.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+        el.style.setProperty('--my', ((event.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+      });
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', move);
+    };
+  }, []);
 
   return (
     <section ref={sectionRef} id="top" className={styles.hero} aria-label={t('hero.coverAria')}>

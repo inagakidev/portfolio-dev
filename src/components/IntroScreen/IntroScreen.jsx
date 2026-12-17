@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { gsap, ScrollTrigger } from '../../lib/gsap';
 import { profile } from '../../data/profile';
 import { prefersReducedMotion } from '../../utils/motion';
 import { useScrollLock } from '../../hooks/useScrollLock';
+import { markIntroPlaying, revealPage } from '../../utils/intro';
 import styles from './IntroScreen.module.css';
 
 const STORAGE_KEY = 'portfolio.introShown';
@@ -35,12 +36,19 @@ export default function IntroScreen() {
 
   useScrollLock(visible && !done);
 
+  // Layout effect: roda antes dos efeitos que montam as animações do Hero.
+  useLayoutEffect(() => {
+    if (visible) markIntroPlaying();
+    return revealPage;
+  }, [visible]);
+
   useEffect(() => {
     if (!visible) return;
 
     markIntroSeen();
 
     const finish = () => {
+      revealPage();
       setDone(true);
       ScrollTrigger.refresh();
     };
@@ -65,7 +73,8 @@ export default function IntroScreen() {
           ease: 'power4.inOut',
         },
         '-=0.15',
-      );
+      )
+      .call(revealPage, null, '<');
 
     return () => {
       tl.kill();
