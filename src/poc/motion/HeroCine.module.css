@@ -1,0 +1,130 @@
+/* Só o que o motion acrescenta. Layout, tipografia e geometria do anel vêm
+   de Hero.module.css e CircleTransition.module.css, sem alteração. */
+
+/* Mais trilho que o original (200vh): o disco cobre a tela no primeiro 100vh,
+   o capítulo respira um pouco e a galeria sobe por cima dele, ainda preso. */
+.hero {
+  height: 320vh;
+}
+
+.stage {
+  /* o stage do site é sticky; aqui ele fica preso até a galeria cobrir */
+  z-index: 0;
+}
+
+/* ---------- letras ---------- */
+
+.word {
+  /* o span da linha vira o "trilho" das letras */
+  white-space: nowrap;
+}
+
+.char {
+  display: inline-block;
+}
+
+.kanaChar,
+.vChar {
+  display: inline-block;
+}
+
+/* Máscara só na base da linha: as letras sobem de baixo, e o título pode
+   passar um pouco da coluna sem ser cortado na lateral. */
+.mask {
+  display: block;
+  white-space: nowrap;
+  clip-path: inset(-1em -2em 0 -1em);
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.contents {
+  display: contents;
+}
+
+/* ---------- pincel do ensō ---------- */
+
+/* Varredura cônica com borda macia, centrada no anel (63.71%, 56.60%).
+   --sweep vai de -40deg a 400deg na entrada; depois a máscara sai. */
+.brush {
+  position: absolute;
+  inset: 0;
+  --sweep: 400deg;
+  -webkit-mask-image: conic-gradient(
+    from -12deg at 63.71% 56.6%,
+    #000 0deg,
+    #000 var(--sweep),
+    transparent calc(var(--sweep) + 40deg)
+  );
+  mask-image: conic-gradient(
+    from -12deg at 63.71% 56.6%,
+    #000 0deg,
+    #000 var(--sweep),
+    transparent calc(var(--sweep) + 40deg)
+  );
+}
+
+.brush[data-painted] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.base {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- peças soltas (pássaros e pétalas) ---------- */
+
+.birds {
+  position: absolute;
+  inset: 0;
+}
+
+.piece {
+  position: absolute;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.piece__img {
+  position: absolute;
+  display: block;
+}
+
+.piece__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A foto abre num círculo; o clip fica num wrapper próprio para não brigar
+   com o recorte do retrato (clip + pop) que o site já faz. */
+.portraitReveal {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- movimento reduzido (sistema ou ?reduced=1) ---------- */
+
+.hero[data-reduced] {
+  height: auto;
+}
+
+.hero[data-reduced] .stage {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+
+.static {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    height: 280vh;
+  }
+}
