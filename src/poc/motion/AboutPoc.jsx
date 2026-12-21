@@ -33,7 +33,9 @@ function offsetFromCenter(el) {
   };
 }
 
-export default function AboutPoc() {
+// `sheet` e `scrubText` desligam a folha e o parágrafo escrito pelo scroll:
+// a direção C usa o About depois dos projetos, sem capítulo atrás dele.
+export default function AboutPoc({ sheet = true, scrubText = true }) {
   const { t } = useTranslation();
   const ref = useRef(null);
   const sheetRef = useRef(null);
@@ -78,18 +80,19 @@ export default function AboutPoc() {
   useLayoutEffect(() => {
     if (reduced) return undefined;
     const section = ref.current;
-    const sheet = sheetRef.current;
     const q = gsap.utils.selector(section);
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        sheet,
-        { '--curve': '18vh' },
-        {
-          '--curve': '0vh',
-          ease: 'none',
-          scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top top', scrub: true },
-        },
-      );
+      const sheetEl = sheetRef.current;
+      if (sheet)
+        gsap.fromTo(
+          sheetEl,
+          { '--curve': '18vh' },
+          {
+            '--curve': '0vh',
+            ease: 'none',
+            scrollTrigger: { trigger: sheetEl, start: 'top bottom', end: 'top top', scrub: true },
+          },
+        );
       gsap.fromTo(
         q('[data-line]'),
         { yPercent: 110 },
@@ -101,29 +104,46 @@ export default function AboutPoc() {
           scrollTrigger: { trigger: q('[data-line]')[0], start: 'top 85%' },
         },
       );
-      gsap.fromTo(
-        q('[data-word]'),
-        { '--fill': 0 },
-        {
-          '--fill': 1,
-          ease: 'none',
-          stagger: 0.12,
-          scrollTrigger: {
-            trigger: q('[data-statement]')[0],
-            start: 'top 82%',
-            end: 'bottom 52%',
-            scrub: 0.5,
+      if (scrubText)
+        gsap.fromTo(
+          q('[data-word]'),
+          { '--fill': 0 },
+          {
+            '--fill': 1,
+            ease: 'none',
+            stagger: 0.12,
+            scrollTrigger: {
+              trigger: q('[data-statement]')[0],
+              start: 'top 82%',
+              end: 'bottom 52%',
+              scrub: 0.5,
+            },
           },
-        },
-      );
+        );
+      else
+        gsap.fromTo(
+          q('[data-statement]'),
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: DUR.ui,
+            ease: EASE.settle,
+            scrollTrigger: { trigger: q('[data-statement]')[0], start: 'top 85%' },
+          },
+        );
     }, section);
     return () => ctx.revert();
-  }, [reduced]);
+  }, [reduced, sheet, scrubText]);
 
   const words = toWords(t('about.intro'));
 
   return (
-    <div ref={sheetRef} className={s.sheet} data-reduced={reduced ? '' : undefined}>
+    <div
+      ref={sheetRef}
+      className={sheet ? s.sheet : undefined}
+      data-reduced={reduced ? '' : undefined}
+    >
       <section ref={ref} id="about" className={`section ${styles.about}`}>
         <div className="section__inner">
           <div className={styles.top}>
@@ -145,7 +165,7 @@ export default function AboutPoc() {
 
               <p className={styles.para} data-statement>
                 {words.map(({ word, strong }, i) => (
-                  <span key={i} className={s.word} data-word>
+                  <span key={i} className={scrubText ? s.word : undefined} data-word>
                     {strong ? <strong>{word}</strong> : word}{' '}
                   </span>
                 ))}

@@ -10,7 +10,7 @@ import HeroCine from './HeroCine';
 import AboutPoc from './AboutPoc';
 import SelectedWork from './SelectedWork';
 import ContactRise from './ContactRise';
-import Toolbar from './Toolbar';
+import DirecaoBar from '../direcoes/DirecaoBar';
 import { isReducedMotion } from './env';
 
 // O site inteiro, na mesma ordem do App: abertura, navbar, hero, sobre,
@@ -74,7 +74,7 @@ export default function MotionPoc() {
         <SelectedWork />
         <ContactRise onCovered={setContactCovered} />
       </main>
-      <Toolbar />
+      <DirecaoBar current="b" />
     </>
   );
 }

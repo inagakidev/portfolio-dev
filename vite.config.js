@@ -2,8 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 
-// A POC de motion (poc/motion.html) só entra no build dos previews da Vercel.
-// Em produção (VERCEL_ENV=production) e no build local ela fica de fora.
+// Os protótipos (poc/*.html) só entram no build dos previews da Vercel.
+// Em produção (VERCEL_ENV=production) e no build local eles ficam de fora.
 const withPoc = process.env.VERCEL_ENV === 'preview' || process.env.BUILD_POC === '1';
 const html = (path) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -12,7 +12,12 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       ...(withPoc && {
-        input: { main: html('./index.html'), motion: html('./poc/motion.html') },
+        input: {
+          main: html('./index.html'),
+          motion: html('./poc/motion.html'),
+          direcaoA: html('./poc/direcao-a.html'),
+          direcaoC: html('./poc/direcao-c.html'),
+        },
       }),
       output: {
         codeSplitting: {

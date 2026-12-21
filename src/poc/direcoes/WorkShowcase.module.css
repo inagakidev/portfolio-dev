@@ -1,0 +1,321 @@
+/* A folha sobe por cima do capítulo vermelho, que segue preso atrás. */
+.sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  margin-top: -100dvh;
+  background: var(--c-paper);
+}
+
+.sheet[data-reduced] {
+  margin-top: 0;
+}
+
+.flat {
+  position: relative;
+  background: var(--c-paper);
+}
+
+/* A borda curva é uma elipse acima da folha. Achatar com scaleY não repinta
+   a folha inteira, como faria animar o border-radius dela. */
+.cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 16vh;
+  margin-bottom: -1px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--c-paper);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.sheet[data-reduced] .cap {
+  display: none;
+}
+
+.work {
+  --section-py: clamp(4.5rem, 12vh, 7rem);
+}
+
+.title {
+  margin-top: clamp(1.5rem, 4vh, 3rem);
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.16em 0;
+  margin-bottom: -0.16em;
+}
+
+.line > span {
+  display: block;
+}
+
+/* Rótulo de cada frente: kana, nome e contagem numa linha fina. */
+.group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin-top: clamp(3.5rem, 9vh, 6rem);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-ink);
+}
+
+.group :global(.jp) {
+  color: var(--c-red);
+  font-size: 0.95rem;
+}
+
+.group__count {
+  margin-left: auto;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--c-red);
+}
+
+/* ---------- Desenvolvimento ---------- */
+.devList {
+  display: grid;
+  gap: clamp(3.5rem, 10vh, 7rem);
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+}
+
+.dev {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  align-items: center;
+}
+
+.dev[data-flip] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.dev[data-flip] .media {
+  order: 2;
+}
+
+.media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1600 / 900;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--c-line-soft);
+  cursor: pointer;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.img :global(picture),
+.img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--c-surface-red);
+  transform-origin: 50% 0;
+}
+
+.sheet[data-reduced] .veil,
+.flat[data-reduced] .veil {
+  display: none;
+}
+
+.view {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-size: 1.2rem;
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.4s var(--ease-soft),
+    opacity 0.3s;
+}
+
+.media:hover .view,
+.media:focus-visible .view {
+  transform: none;
+  opacity: 1;
+}
+
+.info {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.num {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1;
+  color: var(--c-red);
+}
+
+.num span {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  letter-spacing: var(--track);
+  color: var(--c-ink-soft);
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.name :global(.jp) {
+  display: block;
+  margin-top: 0.7em;
+  font-size: 0.72rem;
+  letter-spacing: 0.5em;
+  color: var(--c-ink-soft);
+}
+
+.cat {
+  color: var(--c-red);
+}
+
+.desc {
+  max-width: 44ch;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--c-ink-soft);
+}
+
+/* ---------- Marketing ---------- */
+.brands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+}
+
+.brand__btn {
+  display: grid;
+  gap: 0.7rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.poster {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--tone-bg);
+  transition: transform 0.6s var(--ease-soft);
+}
+
+.poster :global(picture),
+.poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-soft);
+}
+
+.brand__btn:hover .poster,
+.brand__btn:focus-visible .poster {
+  transform: translateY(-8px) rotate(-1.2deg);
+}
+
+.brand__btn:hover .poster img {
+  transform: scale(1.04);
+}
+
+.brand__name {
+  margin-top: 0.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.brand__name :global(.jp) {
+  margin-left: 0.8em;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--c-ink-soft);
+}
+
+.brand__meta {
+  color: var(--c-ink-soft);
+  font-size: 0.7rem;
+}
+
+@media (max-width: 860px) {
+  .dev,
+  .dev[data-flip] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dev[data-flip] .media {
+    order: 0;
+  }
+
+  .view {
+    transform: none;
+    opacity: 1;
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  /* No celular as marcas viram um trilho de arrastar, com a próxima
+     aparecendo na borda: rolagem nativa, sem prender o scroll da página. */
+  .brands {
+    display: flex;
+    gap: 0.9rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .brands::-webkit-scrollbar {
+    display: none;
+  }
+
+  .brand {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (hover: none) {
+  .brand__btn:hover .poster {
+    transform: none;
+  }
+}

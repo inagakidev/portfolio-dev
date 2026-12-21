@@ -1,0 +1,67 @@
+.bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  z-index: 300;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+  background: rgba(28, 22, 19, 0.92);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.btn {
+  flex: none;
+  padding: 0.6em 1em;
+  border-radius: 999px;
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+}
+
+.btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn[aria-current='page'] {
+  color: #fff;
+  background: #bc002d;
+}
+
+.sep {
+  flex: none;
+  width: 1px;
+  height: 1.2em;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* No celular a barra encolhe para A · B · C · Site, num canto, para não
+   cobrir os botões do hero. */
+@media (max-width: 860px) {
+  .bar {
+    left: auto;
+    right: 10px;
+    bottom: 10px;
+    transform: none;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .btn {
+    padding: 0.55em 0.85em;
+  }
+}

@@ -122,7 +122,8 @@ function ProjectBody({ project }) {
 // Um modal para os dois tipos de trabalho. `item` é o card aberto (ou null);
 // `origin` é o deslocamento do centro do card até o centro da tela, para o
 // modal nascer de onde foi clicado.
-export default function WorkDialog({ item, piece, origin, onPiece, onClose }) {
+// `returnFocus` é quem abriu o modal: o foco volta para ele ao fechar.
+export default function WorkDialog({ item, piece, origin, onPiece, onClose, returnFocus }) {
   const { t } = useTranslation();
   const open = item !== null;
 
@@ -133,6 +134,11 @@ export default function WorkDialog({ item, piece, origin, onPiece, onClose }) {
         <Dialog.Content
           className={`${mk.dialog} ${s.dialog}`}
           style={{ '--ox': `${origin.x}px`, '--oy': `${origin.y}px` }}
+          onCloseAutoFocus={(event) => {
+            if (!returnFocus?.current) return;
+            event.preventDefault();
+            returnFocus.current.focus({ preventScroll: true });
+          }}
         >
           {item ? (
             <>

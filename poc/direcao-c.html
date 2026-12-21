@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Protótipo da direção C (híbrida): página isolada.
+         Só entra no build dos previews (ver vite.config.js). -->
+    <meta name="robots" content="noindex" />
+    <!-- Aplica o tema antes da primeira pintura (escolha salva ou a do sistema),
+         para o site não "piscar" claro ao abrir no escuro. Ver src/theme/theme.js. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark')
+            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+          if (t === 'dark')
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0b0b');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Oswald:wght@400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&family=Zen+Kurenaido&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Oswald:wght@400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&family=Zen+Kurenaido&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Oswald:wght@400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&family=Zen+Kurenaido&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <title>Direção C · Híbrida — Amanda Inagaki</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/poc/direcoes/main-c.jsx"></script>
+  </body>
+</html>

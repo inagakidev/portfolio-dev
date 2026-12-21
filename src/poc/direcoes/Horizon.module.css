@@ -1,0 +1,22 @@
+.horizon {
+  position: relative;
+  height: 62vh;
+  overflow: hidden;
+  background: var(--c-paper);
+  /* cola no contato: sem fresta de 1px entre o disco e a seção */
+  margin-bottom: -1px;
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 34vmin;
+  aspect-ratio: 1;
+  margin-left: -17vmin;
+  border-radius: 50%;
+  /* mesma cor do contato nos dois temas, para a emenda não aparecer */
+  background: var(--c-surface-red);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}

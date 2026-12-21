@@ -57,7 +57,10 @@ export default function SelectedWork() {
   const slideRef = useRef(null);
   const reduced = isReducedMotion();
 
-  const openCard = (item, el) => {
+  const triggerRef = useRef(null);
+
+  const openCard = (item, el, trigger) => {
+    triggerRef.current = trigger;
     const r = el.getBoundingClientRect();
     setOrigin({
       x: Math.round(r.left + r.width / 2 - window.innerWidth / 2),
@@ -357,7 +360,9 @@ export default function SelectedWork() {
                 <button
                   type="button"
                   className={s.link}
-                  onClick={(e) => openCard(item, e.currentTarget.querySelector('[data-media]'))}
+                  onClick={(e) =>
+                    openCard(item, e.currentTarget.querySelector('[data-media]'), e.currentTarget)
+                  }
                   aria-haspopup="dialog"
                   aria-label={`${item.title} · ${item.meta} · ${t('projects.marketing.openProject')}`}
                   data-cursor
@@ -400,6 +405,7 @@ export default function SelectedWork() {
         origin={origin}
         onPiece={setPiece}
         onClose={() => setOpenItem(null)}
+        returnFocus={triggerRef}
       />
     </section>
   );
