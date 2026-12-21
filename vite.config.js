@@ -17,6 +17,7 @@ export default defineConfig({
           motion: html('./poc/motion.html'),
           direcaoA: html('./poc/direcao-a.html'),
           direcaoC: html('./poc/direcao-c.html'),
+          motionLab: html('./poc/motion-lab.html'),
         },
       }),
       output: {
