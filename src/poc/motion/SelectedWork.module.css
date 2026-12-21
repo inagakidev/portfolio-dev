@@ -1,0 +1,350 @@
+/* Experimento B: galeria de trabalhos.
+   Desktop: trilho horizontal preso, controlado pelo scroll vertical.
+   Celular (≤860px): lista vertical comum; nada de scroll lateral. */
+
+.work {
+  position: relative;
+  z-index: 2;
+}
+
+.sheet {
+  background: var(--c-paper);
+}
+
+.pin {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.2rem, 3.4vh, 2.4rem);
+  padding: calc(var(--nav-h) + 0.5rem) 0 clamp(2rem, 6vh, 3.5rem);
+  overflow: hidden;
+}
+
+/* ---------- cabeçalho ---------- */
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'eyebrow counter'
+    'title counter';
+  align-items: end;
+  column-gap: 2rem;
+  padding: 0 var(--gutter);
+}
+
+.eyebrow {
+  grid-area: eyebrow;
+}
+
+.title {
+  grid-area: title;
+  margin-top: 0.6rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+  line-height: 0.98;
+  color: var(--c-ink);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.28em;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-red);
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.16em 0;
+  margin-bottom: -0.16em;
+}
+
+.line > span {
+  display: block;
+}
+
+.counter {
+  grid-area: counter;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+  color: var(--c-ink-soft);
+}
+
+.counter__now {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--c-ink);
+}
+
+/* O número da vez rola como um contador mecânico, com um leve excesso. */
+.counter__reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--i, 0) * -1.1em));
+  transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.counter__sep {
+  opacity: 0.5;
+}
+
+.progress {
+  grid-column: 1 / -1;
+  margin-top: 0.6rem;
+  height: 2px;
+  width: 9rem;
+  background: var(--c-line);
+  overflow: hidden;
+}
+
+.progress__bar {
+  display: block;
+  height: 100%;
+  background: var(--c-red);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ---------- trilho ---------- */
+
+.track {
+  --h: min(52vh, 29vw);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.6rem, 3.4vw, 3.4rem);
+  padding: 0 var(--gutter);
+  width: max-content;
+  list-style: none;
+  margin: 0;
+  will-change: transform;
+}
+
+.card {
+  position: relative;
+  flex: none;
+  /* mesma proporção das telas (1600x764): a imagem entra inteira */
+  width: calc(var(--h) * 2.09);
+}
+
+.card_tall {
+  width: calc(var(--h) * 0.8);
+}
+
+.link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible .media {
+  box-shadow: var(--focus-ring);
+}
+
+.media {
+  position: relative;
+  display: block;
+  height: var(--h);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--tone-bg, var(--c-paper-deep));
+  transform-origin: 50% 50%;
+  will-change: transform, clip-path;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  display: block;
+  transition: scale 1s var(--ease-soft);
+}
+
+/* Peças de marketing ficam inteiras sobre a cor da marca, sem corte. */
+.card_tall .img img {
+  object-fit: contain;
+}
+
+.view {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--c-red-fill);
+  color: var(--c-on-red);
+  font-size: 1.2rem;
+  scale: 0.4;
+  opacity: 0;
+  transition:
+    scale 0.5s cubic-bezier(0.34, 1.5, 0.64, 1),
+    opacity 0.25s ease,
+    rotate 0.5s var(--ease-soft);
+  rotate: -45deg;
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'num name'
+    'num meta';
+  column-gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.num {
+  grid-area: num;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--c-red);
+  padding-top: 0.3rem;
+}
+
+.name {
+  grid-area: name;
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+  color: var(--c-ink);
+  background: linear-gradient(var(--c-red), var(--c-red)) 0 100% / 0% 1px no-repeat;
+  justify-self: start;
+  transition: background-size 0.6s var(--ease-soft);
+}
+
+.jp {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--c-ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.meta {
+  grid-area: meta;
+  margin-top: 0.25rem;
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  font-size: 0.7rem;
+  color: var(--c-ink-soft);
+}
+
+/* Hover só onde existe hover de verdade. */
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .img img {
+    scale: 1.035;
+  }
+
+  .link:hover .view {
+    scale: 1;
+    opacity: 1;
+    rotate: 0deg;
+  }
+
+  .link:hover .name {
+    background-size: 100% 1px;
+  }
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 860px) {
+  .pin {
+    height: auto;
+    padding: clamp(4rem, 12vh, 6rem) 0 4rem;
+    gap: 2.2rem;
+  }
+
+  .head {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'eyebrow'
+      'title';
+  }
+
+  .counter {
+    display: none;
+  }
+
+  .track {
+    --h: auto;
+    flex-direction: column;
+    width: auto;
+    gap: 2.6rem;
+  }
+
+  .card,
+  .card_tall {
+    width: 100%;
+  }
+
+  .media {
+    height: auto;
+    aspect-ratio: 1600 / 764;
+  }
+
+  .card_tall .media {
+    aspect-ratio: 4 / 5;
+    max-height: 72svh;
+  }
+}
+
+/* ---------- movimento reduzido ---------- */
+
+.work[data-reduced] .counter {
+  display: none;
+}
+
+.work[data-reduced] .pin {
+  height: auto;
+  padding-top: calc(var(--nav-h) + 3rem);
+}
+
+.work[data-reduced] .track {
+  flex-wrap: wrap;
+  width: auto;
+}
+
+.work[data-reduced] .counter__reel,
+.work[data-reduced] .img img,
+.work[data-reduced] .view {
+  transition: none;
+}

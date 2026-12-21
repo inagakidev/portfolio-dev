@@ -1,0 +1,82 @@
+/* O sol do contato. O bloco preso tem a altura do contato do site (pode ser
+   maior que a tela no celular: aí --stick é negativo e ele encosta pela
+   base). O trilho embaixo dá o tempo de scroll para o sol nascer e crescer. */
+.contact {
+  position: relative;
+  z-index: 2;
+  background: var(--c-paper);
+}
+
+.sticky {
+  position: sticky;
+  top: var(--stick, 0px);
+  overflow: hidden;
+}
+
+.track {
+  height: 150vh;
+  height: 150dvh;
+}
+
+.layer {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* As duas camadas têm o mesmo conteúdo; o papel fica embaixo, no mesmo
+   lugar, e o vermelho por cima, recortado pelo círculo. */
+.paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+.red {
+  position: relative;
+  z-index: 1;
+  --r: 200vmax;
+  --cy: 50%;
+  clip-path: circle(var(--r) at 50% var(--cy));
+}
+
+/* No escuro o vermelho não vira área grande (regra do site); o sol usa o
+   vinho do disco do capítulo, que ainda se destaca do fundo. */
+:global([data-theme='dark']) .red {
+  background: var(--g-red);
+}
+
+/* O inner do site tem min-height de tela; aqui ele só ocupa o que sobra
+   acima do rodapé, para contato e rodapé caberem juntos no bloco preso. */
+.inner.inner {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 3rem;
+}
+
+/* agrupa o resto do contato sem mudar o fluxo do .inner do site */
+.group {
+  display: contents;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+/* Movimento reduzido: sem sol, a seção vermelha aparece inteira. */
+.contact[data-reduced] .track,
+.contact[data-reduced] .paper {
+  display: none;
+}
+
+.contact[data-reduced] .sticky {
+  position: relative;
+  top: 0;
+}
+
+.contact[data-reduced] .red {
+  clip-path: none;
+}
